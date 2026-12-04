@@ -1,0 +1,25 @@
+{
+ "l1": 12,
+ "l2": 23718,
+ "l3": 46444,
+ "corpus": 0,
+ "pool": [],
+ "boundaries": [],
+ "probe_queue": 0,
+ "probe_keys": 0,
+ "switch_catalog": [],
+ "src_yield": {
+  "torchfuzz": 0.1399,
+  "opinfo": 1.0
+ },
+ "counts": {
+  "pass": 94167,
+  "candidate_numeric": 1476,
+  "eager_invalid": 2033,
+  "unsupported": 1916,
+  "timeout": 278,
+  "candidate_crash": 127,
+  "gen_failed": 3
+ },
+ "seconds": 184608.66300439835
+}

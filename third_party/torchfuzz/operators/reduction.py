@@ -58,6 +58,10 @@ _BOOL_OR_NUMERIC_INPUT_DTYPES: tuple[torch.dtype, ...] = (
     *_NUMERIC_INPUT_DTYPES_NO_BOOL,
 )
 
+_ALL_ANY_BOOL_INPUT_DTYPES: tuple[torch.dtype, ...] = tuple(
+    dtype for dtype in _BOOL_OR_NUMERIC_INPUT_DTYPES if dtype != torch.uint8
+)
+
 
 def _contiguous_stride(size: tuple[int, ...]) -> tuple[int, ...]:
     """Standard row-major contiguous strides for ``size``."""
@@ -423,10 +427,24 @@ class VarOperator(_FullOrKeepdimReductionBase):
         return base[:-1] + f", correction={correction})"
 
 
-class AllOperator(_FullOrKeepdimReductionBase):
-    allowed_output_dtypes = (torch.bool,)
-    input_dtype_pool = _BOOL_OR_NUMERIC_INPUT_DTYPES
+class _AllAnyReductionBase(_FullOrKeepdimReductionBase):
+    """Boolean reductions whose output dtype follows the input dtype rule.
+
+    PyTorch preserves ``uint8`` for ``all`` and ``any``; every other
+    supported input dtype produces ``bool``. Keep the output contract and
+    sampled input dtype coupled so generated graphs honor their TensorSpec.
+    """
+
+    allowed_output_dtypes = (torch.bool, torch.uint8)
     supports_keepdim_false = True
+
+    def _pick_input_dtype(self, output_dtype: torch.dtype) -> torch.dtype:
+        if output_dtype == torch.uint8:
+            return torch.uint8
+        return random.choice(_ALL_ANY_BOOL_INPUT_DTYPES)
+
+
+class AllOperator(_AllAnyReductionBase):
 
     def __init__(self) -> None:
         super().__init__("torch.all")
@@ -436,10 +454,7 @@ class AllOperator(_FullOrKeepdimReductionBase):
         return self.name
 
 
-class AnyOperator(_FullOrKeepdimReductionBase):
-    allowed_output_dtypes = (torch.bool,)
-    input_dtype_pool = _BOOL_OR_NUMERIC_INPUT_DTYPES
-    supports_keepdim_false = True
+class AnyOperator(_AllAnyReductionBase):
 
     def __init__(self) -> None:
         super().__init__("torch.any")

@@ -1,0 +1,79 @@
+{
+ "argv": [
+  "llm/controller.py",
+  "--arm",
+  "B",
+  "--python",
+  "/data1/tzh/conda-envs/main_eval_cu132_1125/bin/python",
+  "--gpus",
+  "12,13,10,11",
+  "--per-gpu",
+  "2",
+  "--seconds",
+  "2000000",
+  "--seed",
+  "2026",
+  "--budget",
+  "100000",
+  "--turns",
+  "1500",
+  "--cost-cap",
+  "120",
+  "--min-turn-interval",
+  "0",
+  "--resume-from",
+  "/data1/tzh/new_experiments/main_eval_v1/runs/B_s2026",
+  "--resume-turn",
+  "758",
+  "--out",
+  "/data1/tzh/new_experiments/main_eval_v1/runs/B_s2026_r2",
+  "--cov"
+ ],
+ "arm": {
+  "name": "llm_B",
+  "feedback": false,
+  "p_mutate": 0.0,
+  "op_pool": "full",
+  "condition": {
+   "p_native": 1.0,
+   "p_log": 0.0,
+   "max_rank": 3,
+   "max_numel": 4194304
+  },
+  "modes": {
+   "dynamic": 1.0
+  }
+ },
+ "arm_sha256": "89a1e9c97c0911ea06798b0663ed235de717cbad38f8718593cb19839c4fa2e9",
+ "code_sha256": {
+  "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "campaign.py": "72a56b3234454b186c079200ecc81b939e4ebb83c6adfe3308382b2e559fa647",
+  "conditions.py": "09edb7bded4d023c0afb367055439c3673163ecfc704c1224284142c4f6bf360",
+  "coverage.py": "b453927ac703d7b99683418e1e421ae4bc9d60b0a79d89dcfb88c9408bfafb49",
+  "generate.py": "6bdaadbaf217ec8a1f24493e7f02cfc34714e9b130a141a5305204af29d1ec93",
+  "livecov.py": "6429b69545fea4400788f0e1466727cb6f15a87346ba4bd0adc2628ac73a8813",
+  "minimize.py": "b03977d582839ed7d80ce76b8dedd68307fa3c32d2d6d2354ed30fca1deaabe1",
+  "observe.py": "022fa007d573aec4b39ff903e97c53206d2b5bc121c24ce4d4fc9be80923636e",
+  "opinfo_src.py": "8500e00d8bd12437fb430d579f027f520086bc4d49405a2e47fa2aa6a0d35bd0",
+  "replay.py": "d967aebbacec80064d2389d885c6f625a08f88df1e739f3155a7ae3e2067fca7",
+  "triage.py": "1f6873fbe02e8a809e53c39a54a69c8cc2e3c8931f934d0241669ac6019dfb81",
+  "values.py": "7ba4bcce5cac9f5d2f901ec06ad31aa5ba1bb15fc5fbebadc1f3529cc8a676d9",
+  "worker.py": "b64ba19c3b8cdf0b0bfa53251e337ca3b4d8d8139ce1137d7918a749ccd3961d"
+ },
+ "code_root": "/data1/tzh/new_experiments/main_eval_v1/runs/B_s2026_r2/code",
+ "start": 1795833493.7701125,
+ "model": "claude-opus-5-5",
+ "effort": "low",
+ "turns": 1500,
+ "budget": 100000,
+ "cost_cap": 120.0,
+ "min_turn_interval": 0.0,
+ "model_arm": "B",
+ "base_url": "https://api.88api.ai",
+ "fill": false,
+ "llm_code_sha256": {
+  "controller.py": "e526ad568c6cb37fd94f2e1fdde365e01a6f921f1df9279d744a12558fc20f16",
+  "prompts.py": "7c16ed0ffdf38b1725bc20b83ef8f8e8942a6aee21762cdb9cd20d9d628a0b48"
+ },
+ "system_prompt": "You are running a functional-correctness testing campaign against the PyTorch compiler (torch.compile with\nthe Inductor backend). The goal is to find programs for which the compiled version behaves differently from\neager PyTorch: a compile-time crash, wrong forward values, or wrong gradients. Such bugs usually live in the\ncode Inductor generates (Triton kernels, fusion, scheduling, lowering, compiled autograd graphs). You may draw\non any published approach to testing deep-learning compilers in what you write or request.\n\nEnvironment (fixed): PyTorch 2.16 nightly, CUDA, one NVIDIA Tesla T4 (sm_75). The GPU compiler does not\nsupport bfloat16 or float8 on this device; do not use them.\n\nBudget: the campaign has 1500 turns and a total budget of 100000 executed programs. In each turn\nyou may write up to 8 programs yourself and request up to 100 programs from the generator tool described\nbelow. Each turn shows the remaining budget. Spend it in whatever mix you judge most effective.\n\nContract for programs you write (each is one self-contained Python module):\n- `import torch` at the top; tensors on CUDA (`torch.set_default_device('cuda')` is allowed).\n- `def fuzzed_program(...)` takes tensors (and optionally Python scalars) and returns a tensor or a\n  tuple/list of tensors.\n- A module-level tuple `args` holds the inputs, built deterministically (call torch.manual_seed first).\n  Do not set requires_grad; the harness enables it on floating inputs when gradients are checked.\n- No randomness inside fuzzed_program (no dropout, rand, randperm, bernoulli, multinomial, ...), no in-place\n  mutation of inputs, no printing, file or network access; each tensor under 4 million elements.\n- Any public torch / torch.nn.functional / torch.fft / torch.linalg operator is allowed.\n- Choose an execution mode per program: \"static\" (shapes specialized), \"dynamic\" (dynamic shapes), or\n  \"inference\" (both runs under torch.inference_mode, forward only).\n\nHow the harness judges every program, whichever source it comes from:\n- Eager forward must succeed first; otherwise the program is rejected as invalid input.\n- Forward outputs and input gradients (random cotangent) are compared against eager, judged relative to a\n  float64 reference; integer outputs must match exactly. A compile error while eager succeeds is a crash.\n- Every mismatch or crash is re-run in a fresh process; only reproducible ones count. Distinct root causes,\n  not raw alarms, are what the campaign is scored on, so avoid spending budget on near-duplicates of failures\n  already found.\n\nGenerator tool: TorchFuzz (the PyTorch project's own random program generator, used as released).\nA request takes:\n- count: number of programs (0-100);\n- supported_ops: optional list of operator names from the TorchFuzz operator list below to restrict\n  generation to (empty = TorchFuzz default operator set);\n- max_depth: optional graph depth 1-6 (empty = TorchFuzz default).\nEach TorchFuzz program is executed with TorchFuzz's own check (dynamic shapes, fullgraph). For tool batches\nyou receive aggregate results: status counts and the failure messages observed.\n\nTorchFuzz operator list: torch.Tensor.new_full, torch.Tensor.new_ones, torch.Tensor.new_zeros, torch.Tensor.view, torch.abs, torch.absolute, torch.acos, torch.acosh, torch.add, torch.addcdiv, torch.addcmul, torch.addmm, torch.all, torch.amax, torch.amin, torch.aminmax, torch.angle, torch.any, torch.arange, torch.arccos, torch.arccosh, torch.arcsin, torch.arcsinh, torch.arctan, torch.arctan2, torch.arctanh, torch.argmax, torch.argmin, torch.argsort, torch.asin, torch.asinh, torch.atan, torch.atan2, torch.atanh, torch.bitwise_and, torch.bitwise_left_shift, torch.bitwise_not, torch.bitwise_or, torch.bitwise_right_shift, torch.bitwise_xor, torch.bmm, torch.cat, torch.ceil, torch.chunk, torch.clamp, torch.clamp_max, torch.clamp_min, torch.conj_physical, torch.copysign, torch.cos, torch.cosh, torch.count_nonzero, torch.cummax, torch.cummin, torch.cumprod, torch.cumsum, torch.deg2rad, torch.digamma, torch.div, torch.divide, torch.eq, torch.erf, torch.erfc, torch.erfinv, torch.exp, torch.exp2, torch.expand, torch.expm1, torch.fill, torch.fix, torch.flatten, torch.flip, torch.floor, torch.floor_divide, torch.fmax, torch.fmin, torch.fmod, torch.frac, torch.full, torch.full_like, torch.gather, torch.ge, torch.greater, torch.greater_equal, torch.gt, torch.heaviside, torch.hypot, torch.i0, torch.igamma, torch.index_select, torch.isfinite, torch.isinf, torch.isnan, torch.isneginf, torch.isposinf, torch.ldexp, torch.le, torch.lerp, torch.less, torch.less_equal, torch.lgamma, torch.log, torch.log10, torch.log1p, torch.log2, torch.logaddexp, torch.logaddexp2, torch.logcumsumexp, torch.logical_and, torch.logical_not, torch.logical_or, torch.logical_xor, torch.logit, torch.lt, torch.masked_fill, torch.masked_select, torch.matmul, torch.max, torch.maximum, torch.mean, torch.median, torch.min, torch.minimum, torch.mm, torch.mode, torch.mul, torch.multiply, torch.nan_to_num, torch.nansum, torch.ne, torch.neg, torch.negative, torch.nextafter, torch.nn.functional.batch_norm, torch.nn.functional.binary_cross_entropy, torch.nn.functional.binary_cross_entropy_with_logits, torch.nn.functional.celu, torch.nn.functional.cross_entropy, torch.nn.functional.elu, torch.nn.functional.embedding, torch.nn.functional.gelu, torch.nn.functional.group_norm, torch.nn.functional.hardswish, torch.nn.functional.hardtanh, torch.nn.functional.hinge_embedding_loss, torch.nn.functional.huber_loss, torch.nn.functional.layer_norm, torch.nn.functional.leaky_relu, torch.nn.functional.linear, torch.nn.functional.logsigmoid, torch.nn.functional.margin_ranking_loss, torch.nn.functional.mish, torch.nn.functional.mse_loss, torch.nn.functional.multi_head_attention_forward, torch.nn.functional.nll_loss, torch.nn.functional.prelu, torch.nn.functional.relu, torch.nn.functional.relu6, torch.nn.functional.rms_norm, torch.nn.functional.scaled_dot_product_attention, torch.nn.functional.selu, torch.nn.functional.silu, torch.nn.functional.smooth_l1_loss, torch.nn.functional.soft_margin_loss, torch.nn.functional.softmax, torch.nn.functional.softplus, torch.nn.functional.softshrink, torch.nn.functional.threshold, torch.nonzero, torch.not_equal, torch.ones, torch.ones_like, torch.pow, torch.prod, torch.rad2deg, torch.real, torch.reciprocal, torch.remainder, torch.reshape, torch.round, torch.rsqrt, torch.rsub, torch.sgn, torch.sigmoid, torch.sign, torch.signbit, torch.sin, torch.sinc, torch.sinh, torch.special.bessel_j0, torch.special.bessel_j1, torch.special.bessel_y0, torch.special.bessel_y1, torch.special.chebyshev_polynomial_t, torch.special.chebyshev_polynomial_u, torch.special.i0e, torch.split, torch.sqrt, torch.square, torch.squeeze, torch.stack, torch.sub, torch.subtract, torch.sum, torch.tan, torch.tanh, torch.true_divide, torch.trunc, torch.unique, torch.unsqueeze, torch.var, torch.var_mean, torch.where, torch.xlogy, torch.zeros, torch.zeros_like\n\nOutput only the JSON object requested by the response format. Keep each rationale to one sentence."
+}

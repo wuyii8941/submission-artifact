@@ -1,0 +1,16 @@
+{
+ "issued": 90206,
+ "total": 90206,
+ "counts": {
+  "eager_invalid": 46139,
+  "candidate_numeric": 275,
+  "pass": 42957,
+  "unsupported": 464,
+  "candidate_crash": 59,
+  "timeout": 312
+ },
+ "seconds": 5366.00843834877,
+ "pool": [],
+ "boundaries": [],
+ "switch_catalog": []
+}

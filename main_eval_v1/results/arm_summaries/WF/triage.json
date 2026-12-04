@@ -1,0 +1,10373 @@
+{
+ "summary": {
+  "alarms": 334,
+  "clusters": 258,
+  "reproduced_clusters": 244,
+  "by_label_reproduced": {
+   "unresolved": 234,
+   "benign:tie_sensitive_index": 3,
+   "lead:ctrl_023_div_trunc": 7
+  },
+  "known_hit": [],
+  "leads_reproduced": [
+   "lead:ctrl_023_div_trunc"
+  ]
+ },
+ "clusters": [
+  {
+   "signature": [
+    "crash",
+    "compiled_backward",
+    "AssertionError",
+    "Error in op: torch.ops.aten.convolution_backward.default",
+    "_inductor/runtime/runtime_utils.py:assert_tensor_metadata"
+   ],
+   "members": [
+    9909,
+    14583,
+    15493,
+    17709,
+    26319,
+    35715,
+    35719,
+    39673,
+    44259,
+    47509,
+    52999,
+    54493,
+    55275,
+    60735,
+    60739,
+    61419,
+    64569,
+    71553,
+    77827,
+    78601,
+    79519,
+    80291,
+    81791,
+    86311,
+    86477,
+    87159,
+    99769
+   ],
+   "reproduced": 27,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 27
+   },
+   "first_t": 344.4954950809479,
+   "label": "unresolved",
+   "representative": 9909,
+   "n": 27
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "randn_like",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    32,
+    812,
+    815,
+    846,
+    1594,
+    2373,
+    2376,
+    4716,
+    4717,
+    6276,
+    7050,
+    7054,
+    8614,
+    11730,
+    11731,
+    14079,
+    16416,
+    18754
+   ],
+   "reproduced": 18,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 18
+   },
+   "first_t": 30.483041524887085,
+   "label": "unresolved",
+   "representative": 32,
+   "n": 18
+  },
+  {
+   "signature": [
+    "crash",
+    "compile_forward",
+    "BackendCompilerFailed",
+    "RuntimeError: derivative for aten::floor_divide is not implemented",
+    "autograd/graph.py:_engine_run_backward"
+   ],
+   "members": [
+    3151,
+    11733,
+    24345,
+    42187,
+    67921,
+    67925,
+    74941
+   ],
+   "reproduced": 7,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 7
+   },
+   "first_t": 123.35824489593506,
+   "label": "unresolved",
+   "representative": 3151,
+   "n": 7
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "is_tensor",
+     "manual_seed",
+     "mm",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    5582,
+    35224,
+    50829,
+    63302,
+    64867
+   ],
+   "reproduced": 5,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 5
+   },
+   "first_t": 204.69557189941406,
+   "label": "unresolved",
+   "representative": 5582,
+   "n": 5
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "ConvTranspose2d",
+     "conv_transpose",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "tanh",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    84845,
+    92649,
+    96549,
+    97327
+   ],
+   "reproduced": 4,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 4
+   },
+   "first_t": 4402.778820514679,
+   "label": "unresolved",
+   "representative": 84845,
+   "n": 4
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "is_tensor",
+     "linear",
+     "manual_seed",
+     "randn",
+     "randn_like",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    800,
+    21895,
+    76487
+   ],
+   "reproduced": 3,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 3
+   },
+   "first_t": 49.53232717514038,
+   "label": "unresolved",
+   "representative": 800,
+   "n": 3
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_vs_fp64"
+     ],
+     [
+      "forward",
+      "numeric_vs_fp64"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "matmul",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    22909,
+    72153,
+    97111
+   ],
+   "reproduced": 3,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 3
+   },
+   "first_t": 940.7553718090057,
+   "label": "unresolved",
+   "representative": 22909,
+   "n": 3
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "is_tensor",
+     "linear",
+     "manual_seed",
+     "rand_like",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    30442,
+    63206,
+    63224
+   ],
+   "reproduced": 3,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 3
+   },
+   "first_t": 1265.1448678970337,
+   "label": "unresolved",
+   "representative": 30442,
+   "n": 3
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "is_tensor",
+     "lin",
+     "manual_seed",
+     "rand_like",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    99865,
+    99883,
+    99892
+   ],
+   "reproduced": 3,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 3
+   },
+   "first_t": 5217.892976999283,
+   "label": "unresolved",
+   "representative": 99865,
+   "n": 3
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "randn_like",
+     "relu",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    855,
+    873
+   ],
+   "reproduced": 2,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 2
+   },
+   "first_t": 51.642101764678955,
+   "label": "unresolved",
+   "representative": 855,
+   "n": 2
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "min",
+     "rand_like",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    2372,
+    3932
+   ],
+   "reproduced": 2,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 2
+   },
+   "first_t": 100.85752964019775,
+   "label": "unresolved",
+   "representative": 2372,
+   "n": 2
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "cat",
+     "is_tensor",
+     "linear",
+     "manual_seed",
+     "randn",
+     "size",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    2386,
+    2395
+   ],
+   "reproduced": 2,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 2
+   },
+   "first_t": 100.91612839698792,
+   "label": "unresolved",
+   "representative": 2386,
+   "n": 2
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "relu",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    4457,
+    34879
+   ],
+   "reproduced": 2,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 2
+   },
+   "first_t": 161.09163355827332,
+   "label": "unresolved",
+   "representative": 4457,
+   "n": 2
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_vs_fp64"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "cumsum",
+     "is_tensor",
+     "manual_seed",
+     "rand",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    7178,
+    65674
+   ],
+   "reproduced": 2,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 2
+   },
+   "first_t": 253.08135342597961,
+   "label": "unresolved",
+   "representative": 7178,
+   "n": 2
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv_1",
+     "conv_2",
+     "conv_3",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train",
+     "where"
+    ]
+   ],
+   "members": [
+    26399,
+    94253
+   ],
+   "reproduced": 2,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 2
+   },
+   "first_t": 1088.8367757797241,
+   "label": "unresolved",
+   "representative": 26399,
+   "n": 2
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "LeakyReLU",
+     "Linear",
+     "MultiheadAttention",
+     "Sequential",
+     "attention",
+     "dropout",
+     "is_tensor",
+     "key_projection",
+     "manual_seed",
+     "query_projection",
+     "randn",
+     "to",
+     "train",
+     "value_projection"
+    ]
+   ],
+   "members": [
+    30629,
+    32189
+   ],
+   "reproduced": 2,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 2
+   },
+   "first_t": 1292.554902791977,
+   "label": "unresolved",
+   "representative": 30629,
+   "n": 2
+  },
+  {
+   "signature": [
+    "crash",
+    "compile_forward",
+    "TorchRuntimeError",
+    "TorchRuntimeError: RuntimeError when making fake tensor call",
+    "_dynamo/utils.py:_get_fake_value_impl"
+   ],
+   "members": [
+    41035,
+    76725
+   ],
+   "reproduced": 2,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 2
+   },
+   "first_t": 1842.2866351604462,
+   "label": "unresolved",
+   "representative": 41035,
+   "n": 2
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "dtype"
+     ]
+    ],
+    [],
+    [
+     "ConvTranspose2d",
+     "clamp_max",
+     "clamp_min",
+     "conv_transpose",
+     "is_tensor",
+     "manual_seed",
+     "quantize_per_tensor",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    49848,
+    58423
+   ],
+   "reproduced": 2,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 2
+   },
+   "first_t": 2270.5008912086487,
+   "label": "unresolved",
+   "representative": 49848,
+   "n": 2
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "Dropout",
+     "conv",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "relu",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    63739,
+    96627
+   ],
+   "reproduced": 2,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 2
+   },
+   "first_t": 3094.260806798935,
+   "label": "unresolved",
+   "representative": 63739,
+   "n": 2
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "Linear",
+     "MultiheadAttention",
+     "attention",
+     "dropout",
+     "is_tensor",
+     "key_projection",
+     "manual_seed",
+     "query_projection",
+     "randn",
+     "to",
+     "train",
+     "value_projection"
+    ]
+   ],
+   "members": [
+    65727,
+    96923
+   ],
+   "reproduced": 2,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 2
+   },
+   "first_t": 3214.3713533878326,
+   "label": "unresolved",
+   "representative": 65727,
+   "n": 2
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv_1",
+     "conv_2",
+     "conv_3",
+     "conv_4",
+     "conv_5",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train",
+     "where"
+    ]
+   ],
+   "members": [
+    87233,
+    99713
+   ],
+   "reproduced": 2,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 2
+   },
+   "first_t": 4540.847691059113,
+   "label": "unresolved",
+   "representative": 87233,
+   "n": 2
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Embedding",
+     "Linear",
+     "dropout",
+     "emb",
+     "is_tensor",
+     "linear_0",
+     "linear_1",
+     "linear_2",
+     "manual_seed",
+     "permute",
+     "randint",
+     "tanh",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    209
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 37.448177337646484,
+   "label": "unresolved",
+   "representative": 209,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_vs_fp64"
+     ],
+     [
+      "forward",
+      "numeric_vs_fp64"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "matmul",
+     "permute",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    239
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 48.40528130531311,
+   "label": "unresolved",
+   "representative": 239,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "Linear",
+     "Parameter",
+     "Tensor",
+     "dropout",
+     "is_tensor",
+     "key_linear",
+     "manual_seed",
+     "matmul",
+     "query_linear",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose",
+     "value_linear"
+    ]
+   ],
+   "members": [
+    1179
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 58.922931432724,
+   "label": "unresolved",
+   "representative": 1179,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "BatchNorm2d",
+     "Conv2d",
+     "bn",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "randn_like",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    1590
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 73.77450513839722,
+   "label": "unresolved",
+   "representative": 1590,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "exact"
+     ]
+    ],
+    [],
+    [
+     "Conv2d",
+     "argmax",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "randn_like",
+     "softmax",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    1634
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "benign:tie_sensitive_index": 1
+   },
+   "first_t": 76.81100487709045,
+   "label": "benign:tie_sensitive_index",
+   "representative": 1634,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "randn_like",
+     "relu",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    1638
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 75.21246790885925,
+   "label": "unresolved",
+   "representative": 1638,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "detach",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "matmul",
+     "randn",
+     "reshape",
+     "size",
+     "softmax",
+     "sqrt",
+     "to",
+     "train",
+     "transpose",
+     "view",
+     "wk",
+     "wq",
+     "wv"
+    ]
+   ],
+   "members": [
+    1791
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 84.09184145927429,
+   "label": "unresolved",
+   "representative": 1791,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32",
+     "torch.float64"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "empty_like",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "relu",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    2413
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 102.36050224304199,
+   "label": "unresolved",
+   "representative": 2413,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "ConvTranspose2d",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "randn_like",
+     "relu",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    2415
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 102.02513146400452,
+   "label": "unresolved",
+   "representative": 2415,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "matmul",
+     "projection",
+     "randn",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    2625
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 105.12717986106873,
+   "label": "unresolved",
+   "representative": 2625,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "rand_like",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    3150
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 122.24869918823242,
+   "label": "unresolved",
+   "representative": 3150,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "full",
+     "is_tensor",
+     "manual_seed",
+     "rand_like",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    3158
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 123.42182803153992,
+   "label": "unresolved",
+   "representative": 3158,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "dropout",
+     "is_tensor",
+     "k_conv",
+     "manual_seed",
+     "matmul",
+     "permute",
+     "q_conv",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose",
+     "v_conv"
+    ]
+   ],
+   "members": [
+    3316
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 132.20287775993347,
+   "label": "unresolved",
+   "representative": 3316,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "ConvTranspose2d",
+     "conv_transpose",
+     "is_tensor",
+     "manual_seed",
+     "rand_like",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    3829
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 143.5964000225067,
+   "label": "unresolved",
+   "representative": 3829,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "erf",
+     "fmod",
+     "is_tensor",
+     "manual_seed",
+     "rand_like",
+     "randn",
+     "rsub",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    3930
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 146.1683166027069,
+   "label": "unresolved",
+   "representative": 3930,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv1",
+     "conv2",
+     "is_tensor",
+     "manual_seed",
+     "max",
+     "rand_like",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    3933
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 147.31647753715515,
+   "label": "unresolved",
+   "representative": 3933,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "dropout",
+     "is_tensor",
+     "k_linear",
+     "manual_seed",
+     "matmul",
+     "q_linear",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose",
+     "v_linear"
+    ]
+   ],
+   "members": [
+    4291
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 154.02838706970215,
+   "label": "unresolved",
+   "representative": 4291,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "exact"
+     ]
+    ],
+    [],
+    [
+     "Conv2d",
+     "add",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "randn_like",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    4712
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 167.00595450401306,
+   "label": "unresolved",
+   "representative": 4712,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "depthwise_conv",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "relu",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    4755
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 184.43218398094177,
+   "label": "unresolved",
+   "representative": 4755,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "nonfinite_pattern"
+     ]
+    ],
+    [],
+    [
+     "cumsum",
+     "full",
+     "is_tensor",
+     "manual_seed",
+     "ones",
+     "randn_like",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    4839
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 172.28851079940796,
+   "label": "unresolved",
+   "representative": 4839,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "bmm",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "mha_key",
+     "mha_query",
+     "mha_value",
+     "o_layer",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose",
+     "view"
+    ]
+   ],
+   "members": [
+    4880
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 172.42718315124512,
+   "label": "unresolved",
+   "representative": 4880,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "get_key",
+     "get_query",
+     "get_value",
+     "is_tensor",
+     "manual_seed",
+     "matmul",
+     "randn",
+     "sqrt",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    5628
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 212.70948553085327,
+   "label": "unresolved",
+   "representative": 5628,
+   "n": 1
+  },
+  {
+   "signature": [
+    "crash",
+    "compile_forward",
+    "BackendCompilerFailed",
+    "RuntimeError: Only Tensors of floating point and complex dtype can require gradients",
+    "_inductor/pattern_matcher.py:refresh_arg"
+   ],
+   "members": [
+    5904
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 203.20214557647705,
+   "label": "unresolved",
+   "representative": 5904,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_vs_fp64"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "add",
+     "append",
+     "clone",
+     "empty_like",
+     "is_tensor",
+     "manual_seed",
+     "mm",
+     "rand",
+     "randn",
+     "size",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    6249
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 219.46080136299133,
+   "label": "unresolved",
+   "representative": 6249,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float64"
+    ],
+    [
+     "bmm",
+     "double",
+     "is_tensor",
+     "manual_seed",
+     "p3",
+     "randn",
+     "reshape",
+     "size",
+     "softmax",
+     "tensor",
+     "to",
+     "train",
+     "transpose",
+     "view"
+    ]
+   ],
+   "members": [
+    6564
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 226.59850907325745,
+   "label": "unresolved",
+   "representative": 6564,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "ConvTranspose2d",
+     "Dropout",
+     "conv",
+     "dropout",
+     "erf",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    6975
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 244.77111673355103,
+   "label": "unresolved",
+   "representative": 6975,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "rand_like",
+     "randn",
+     "randn_like",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    7055
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 246.39537143707275,
+   "label": "unresolved",
+   "representative": 7055,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "Linear",
+     "MSELoss",
+     "ReLU",
+     "Sequential",
+     "is_tensor",
+     "manual_seed",
+     "network",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    7147
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 256.33731484413147,
+   "label": "unresolved",
+   "representative": 7147,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float64"
+    ],
+    [
+     "bmm",
+     "double",
+     "is_tensor",
+     "manual_seed",
+     "p8",
+     "randn",
+     "reshape",
+     "size",
+     "softmax",
+     "tensor",
+     "to",
+     "train",
+     "transpose",
+     "view"
+    ]
+   ],
+   "members": [
+    7344
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 254.57075142860413,
+   "label": "unresolved",
+   "representative": 7344,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "Dropout",
+     "ReLU",
+     "conv01",
+     "dropout01",
+     "gelu",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "relu01",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    8511
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 294.65855884552,
+   "label": "unresolved",
+   "representative": 8511,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "nonfinite_pattern"
+     ],
+     [
+      "forward",
+      "nonfinite_pattern"
+     ]
+    ],
+    [],
+    [
+     "Linear",
+     "is_tensor",
+     "linear",
+     "manual_seed",
+     "matmul",
+     "mean",
+     "mul",
+     "permute",
+     "randn",
+     "size",
+     "tensor",
+     "to",
+     "train",
+     "transpose",
+     "type",
+     "type_as"
+    ]
+   ],
+   "members": [
+    8875
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 303.18531799316406,
+   "label": "unresolved",
+   "representative": 8875,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "rand",
+     "randn_like",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    9398
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 322.54435539245605,
+   "label": "unresolved",
+   "representative": 9398,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float64"
+    ],
+    [
+     "bmm",
+     "double",
+     "float",
+     "is_tensor",
+     "manual_seed",
+     "p7",
+     "randn",
+     "reshape",
+     "size",
+     "softmax",
+     "tensor",
+     "to",
+     "train",
+     "transpose",
+     "view"
+    ]
+   ],
+   "members": [
+    9682
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 331.30877470970154,
+   "label": "unresolved",
+   "representative": 9682,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "exact"
+     ]
+    ],
+    [],
+    [
+     "Conv2d",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "randn_like",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    10174
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 355.0716812610626,
+   "label": "unresolved",
+   "representative": 10174,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "randint",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    10178
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 355.47756457328796,
+   "label": "unresolved",
+   "representative": 10178,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "ConvTranspose2d",
+     "Dropout",
+     "clamp_max",
+     "clamp_min",
+     "conv_transpose",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    10847
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 381.8624086380005,
+   "label": "unresolved",
+   "representative": 10847,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "MultiheadAttention",
+     "attention",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    11123
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 402.8727071285248,
+   "label": "unresolved",
+   "representative": 11123,
+   "n": 1
+  },
+  {
+   "signature": [
+    "crash",
+    "compile_forward",
+    "BackendCompilerFailed",
+    "RuntimeError: one of the variables needed for gradient computation has been modified by an inplace operation: [torch.cuda.FloatTensor [N, N, N, N]], which is output N of Sigmoid, is at version N; expected version N instead. Hint: the backtr",
+    "autograd/graph.py:_engine_run_backward"
+   ],
+   "members": [
+    12441
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 444.0841429233551,
+   "label": "unresolved",
+   "representative": 12441,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_vs_fp64"
+     ],
+     [
+      "forward",
+      "numeric_vs_fp64"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "Linear",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "matmul",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    12877
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 462.8786418437958,
+   "label": "unresolved",
+   "representative": 12877,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "ConvTranspose2d",
+     "Parameter",
+     "conv_transpose",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "tensor",
+     "to",
+     "train",
+     "where"
+    ]
+   ],
+   "members": [
+    13153
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 476.50966906547546,
+   "label": "unresolved",
+   "representative": 13153,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "relu",
+     "size",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    13337
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 491.6777641773224,
+   "label": "unresolved",
+   "representative": 13337,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "sigmoid",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    13849
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 494.01941752433777,
+   "label": "unresolved",
+   "representative": 13849,
+   "n": 1
+  },
+  {
+   "signature": [
+    "crash",
+    "compile_forward",
+    "InternalTorchDynamoError",
+    "InternalTorchDynamoError: PendingUnbackedSymbolNotFound: Pending unbacked symbols {zufN} not in returned outputs FakeTensor(..., device='cuda:N', size=(N, N, N, N),",
+    "fx/experimental/symbolic_shapes.py:compute_unbacked_bindings"
+   ],
+   "members": [
+    14743
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 530.8412358760834,
+   "label": "unresolved",
+   "representative": 14743,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv1",
+     "conv2",
+     "is_tensor",
+     "manual_seed",
+     "randint",
+     "randn",
+     "relu",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    14891
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 539.2309265136719,
+   "label": "unresolved",
+   "representative": 14891,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Parameter",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "permute",
+     "randn",
+     "size",
+     "softmax",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    15246
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 549.1345160007477,
+   "label": "unresolved",
+   "representative": 15246,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "dropout",
+     "is_tensor",
+     "linear",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    15622
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 566.3172736167908,
+   "label": "unresolved",
+   "representative": 15622,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "int",
+     "is_tensor",
+     "linspace",
+     "manual_seed",
+     "norm",
+     "randn",
+     "randn_like",
+     "relu",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    16412
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 594.1401898860931,
+   "label": "unresolved",
+   "representative": 16412,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "exact"
+     ]
+    ],
+    [],
+    [
+     "Conv2d",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "sigmoid",
+     "to",
+     "topk",
+     "train"
+    ]
+   ],
+   "members": [
+    16968
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "benign:tie_sensitive_index": 1
+   },
+   "first_t": 615.78879737854,
+   "label": "benign:tie_sensitive_index",
+   "representative": 16968,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_vs_fp64"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Upsample",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train",
+     "unpool_1",
+     "unpool_2",
+     "unpool_3",
+     "unpool_4"
+    ]
+   ],
+   "members": [
+    17031
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 618.2043361663818,
+   "label": "unresolved",
+   "representative": 17031,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "Sequential",
+     "conv_1",
+     "conv_2",
+     "conv_3",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train",
+     "where"
+    ]
+   ],
+   "members": [
+    17037
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 620.7953813076019,
+   "label": "unresolved",
+   "representative": 17037,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "Linear",
+     "dense1",
+     "dense2",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    18229
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 662.1219034194946,
+   "label": "unresolved",
+   "representative": 18229,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "ConvTranspose2d",
+     "Dropout",
+     "clamp_max",
+     "clamp_min",
+     "conv_dp",
+     "dp",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    18451
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 672.7552342414856,
+   "label": "unresolved",
+   "representative": 18451,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "Linear",
+     "att_head",
+     "att_op",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "masked_fill_",
+     "matmul",
+     "permute",
+     "rand",
+     "randn",
+     "size",
+     "softmax",
+     "sqrt",
+     "to",
+     "train",
+     "transpose",
+     "value_op"
+    ]
+   ],
+   "members": [
+    18951
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 723.6163830757141,
+   "label": "unresolved",
+   "representative": 18951,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv_1",
+     "conv_2",
+     "conv_3",
+     "conv_4",
+     "conv_5",
+     "conv_output",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train",
+     "where"
+    ]
+   ],
+   "members": [
+    19373
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 756.0554285049438,
+   "label": "unresolved",
+   "representative": 19373,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "clamp_max",
+     "clamp_min",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "rand_like",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    19403
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 746.3744239807129,
+   "label": "unresolved",
+   "representative": 19403,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "Dropout",
+     "conv1",
+     "conv2",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    19431
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 750.2495529651642,
+   "label": "unresolved",
+   "representative": 19431,
+   "n": 1
+  },
+  {
+   "signature": [
+    "crash",
+    "compile_forward",
+    "BackendCompilerFailed",
+    "RuntimeError: one of the variables needed for gradient computation has been modified by an inplace operation: [torch.cuda.FloatTensor [N, N, N, N]], which is output N of Softmax, is at version N; expected version N instead. Hint: the backtr",
+    "autograd/graph.py:_engine_run_backward"
+   ],
+   "members": [
+    20279
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 802.0181980133057,
+   "label": "unresolved",
+   "representative": 20279,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv_0",
+     "conv_1",
+     "conv_2",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "randn_like",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    20311
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 803.576112985611,
+   "label": "unresolved",
+   "representative": 20311,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "clone",
+     "dropout",
+     "eye_",
+     "is_tensor",
+     "key",
+     "manual_seed",
+     "matmul",
+     "query",
+     "randn",
+     "relu",
+     "sigmoid",
+     "softmax",
+     "sqrt",
+     "to",
+     "train",
+     "transpose",
+     "value"
+    ]
+   ],
+   "members": [
+    20447
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 822.6201436519623,
+   "label": "unresolved",
+   "representative": 20447,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "MultiheadAttention",
+     "attention",
+     "combine",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "split",
+     "to",
+     "train",
+     "view"
+    ]
+   ],
+   "members": [
+    20481
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 829.8224003314972,
+   "label": "unresolved",
+   "representative": 20481,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "float",
+     "is_tensor",
+     "linear1",
+     "linear2",
+     "manual_seed",
+     "matmul",
+     "mean",
+     "permute",
+     "pow",
+     "randn",
+     "size",
+     "sqrt",
+     "tensor",
+     "to",
+     "train",
+     "transpose",
+     "type_as",
+     "xavier_uniform_"
+    ]
+   ],
+   "members": [
+    20575
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 829.0914545059204,
+   "label": "unresolved",
+   "representative": 20575,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "MultiheadAttention",
+     "attention",
+     "is_tensor",
+     "key_projection",
+     "manual_seed",
+     "query_projection",
+     "randn",
+     "to",
+     "train",
+     "value_projection"
+    ]
+   ],
+   "members": [
+    22045
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 907.8658788204193,
+   "label": "unresolved",
+   "representative": 22045,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "MultiheadAttention",
+     "attention",
+     "is_tensor",
+     "key",
+     "manual_seed",
+     "query",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    22049
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 912.3351693153381,
+   "label": "unresolved",
+   "representative": 22049,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "Dropout",
+     "ReLU",
+     "dropout",
+     "is_tensor",
+     "key_conv",
+     "manual_seed",
+     "permute",
+     "query_activation",
+     "query_conv",
+     "randn",
+     "to",
+     "train",
+     "value_conv"
+    ]
+   ],
+   "members": [
+    22291
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 911.3841652870178,
+   "label": "unresolved",
+   "representative": 22291,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv1",
+     "conv2",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "relu",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    22691
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 934.0285124778748,
+   "label": "unresolved",
+   "representative": 22691,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "cat",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "relu",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    22706
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 934.367095708847,
+   "label": "unresolved",
+   "representative": 22706,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "Parameter",
+     "dropout",
+     "is_tensor",
+     "key",
+     "manual_seed",
+     "matmul",
+     "query",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    22905
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 939.5254752635956,
+   "label": "unresolved",
+   "representative": 22905,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_vs_fp64"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "as_tensor",
+     "div",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "matmul",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    22907
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 940.1166982650757,
+   "label": "unresolved",
+   "representative": 22907,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "is_tensor",
+     "manual_seed",
+     "matmul",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    24351
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 990.9246609210968,
+   "label": "unresolved",
+   "representative": 24351,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "constant_",
+     "conv",
+     "erf",
+     "is_tensor",
+     "manual_seed",
+     "normal_",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    24571
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1002.3438196182251,
+   "label": "unresolved",
+   "representative": 24571,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "GELU",
+     "Linear",
+     "activation",
+     "dense1",
+     "dense2",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    25290
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1030.2285344600677,
+   "label": "unresolved",
+   "representative": 25290,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "LayerNorm",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "ones",
+     "qln",
+     "randn",
+     "softmax",
+     "sqrt",
+     "to",
+     "train",
+     "transpose",
+     "valn"
+    ]
+   ],
+   "members": [
+    26153
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1070.9916968345642,
+   "label": "unresolved",
+   "representative": 26153,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "dropout",
+     "is_tensor",
+     "linear",
+     "manual_seed",
+     "randn",
+     "sigmoid",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    26337
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1075.7676031589508,
+   "label": "unresolved",
+   "representative": 26337,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "clamp",
+     "dropout",
+     "is_tensor",
+     "linear1",
+     "linear2",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    26433
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1081.1390252113342,
+   "label": "unresolved",
+   "representative": 26433,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "is_tensor",
+     "linear",
+     "manual_seed",
+     "outputLayer",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    26563
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1104.5266926288605,
+   "label": "unresolved",
+   "representative": 26563,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "Dropout",
+     "conv1",
+     "conv2",
+     "conv3",
+     "dp1",
+     "dropout2d",
+     "dw",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "tensor",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    27371
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1129.8722200393677,
+   "label": "unresolved",
+   "representative": 27371,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "Linear",
+     "dropout",
+     "is_tensor",
+     "k_mapping",
+     "manual_seed",
+     "matmul",
+     "q_mapping",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose",
+     "v_mapping"
+    ]
+   ],
+   "members": [
+    27499
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1128.7393414974213,
+   "label": "unresolved",
+   "representative": 27499,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "matmul",
+     "randn",
+     "scalar_tensor",
+     "softmax",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    28472
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1171.4517295360565,
+   "label": "unresolved",
+   "representative": 28472,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "MultiheadAttention",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "mhsa",
+     "randn",
+     "relu",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    29204
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1211.5885076522827,
+   "label": "unresolved",
+   "representative": 29204,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "AdaptiveAvgPool2d",
+     "Conv2d",
+     "Dropout2d",
+     "adaptiveavgpooling",
+     "conv",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    29449
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1222.7643733024597,
+   "label": "unresolved",
+   "representative": 29449,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "Linear",
+     "_qk",
+     "attn",
+     "dropout",
+     "is_tensor",
+     "key",
+     "manual_seed",
+     "matmul",
+     "ones",
+     "query",
+     "randn",
+     "size",
+     "softmax",
+     "sqrt",
+     "to",
+     "train",
+     "transpose",
+     "value",
+     "zeros"
+    ]
+   ],
+   "members": [
+    29807
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1243.811471939087,
+   "label": "unresolved",
+   "representative": 29807,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "rand_like",
+     "randn",
+     "sigmoid",
+     "tanh",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    30122
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1249.1002430915833,
+   "label": "unresolved",
+   "representative": 30122,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "relu",
+     "tanh",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    30228
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1254.9486067295074,
+   "label": "unresolved",
+   "representative": 30228,
+   "n": 1
+  },
+  {
+   "signature": [
+    "crash",
+    "compile_forward",
+    "BackendCompilerFailed",
+    "RuntimeError: one of the variables needed for gradient computation has been modified by an inplace operation: [torch.cuda.FloatTensor [N, N, N, N]], which is output N of Relu, is at version N; expected version N instead. Hint: the backtrace",
+    "autograd/graph.py:_engine_run_backward"
+   ],
+   "members": [
+    31195
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1305.4366669654846,
+   "label": "unresolved",
+   "representative": 31195,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "Dropout",
+     "Tanh",
+     "conv",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "tanh",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    31285
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1319.5927572250366,
+   "label": "unresolved",
+   "representative": 31285,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "randn_like",
+     "relu",
+     "sigmoid",
+     "to",
+     "train",
+     "unsqueeze"
+    ]
+   ],
+   "members": [
+    31789
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1337.798490524292,
+   "label": "unresolved",
+   "representative": 31789,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "ConvTranspose3d",
+     "Dropout3d",
+     "conv_transpose",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    33527
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1435.7133586406708,
+   "label": "unresolved",
+   "representative": 33527,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float64"
+    ],
+    [
+     "bmm",
+     "double",
+     "float",
+     "half",
+     "is_tensor",
+     "manual_seed",
+     "p7",
+     "randn",
+     "reshape",
+     "size",
+     "softmax",
+     "tensor",
+     "to",
+     "train",
+     "transpose",
+     "view"
+    ]
+   ],
+   "members": [
+    33866
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1447.2978603839874,
+   "label": "unresolved",
+   "representative": 33866,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "matmul",
+     "randn",
+     "softmax",
+     "sqrt",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    33937
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1462.9316322803497,
+   "label": "unresolved",
+   "representative": 33937,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "relu",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    34095
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1483.1050136089325,
+   "label": "unresolved",
+   "representative": 34095,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "BatchNorm2d",
+     "Dropout",
+     "ReLU",
+     "is_tensor",
+     "manual_seed",
+     "net1",
+     "net2",
+     "net3",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    34391
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1480.6784138679504,
+   "label": "unresolved",
+   "representative": 34391,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "nonfinite_pattern"
+     ]
+    ],
+    [],
+    [
+     "Conv2d",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "rand_like",
+     "randn",
+     "randn_like",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    35914
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1544.9069039821625,
+   "label": "unresolved",
+   "representative": 35914,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "nonfinite_pattern"
+     ]
+    ],
+    [],
+    [
+     "Linear",
+     "gelu",
+     "is_tensor",
+     "linear1",
+     "linear2",
+     "manual_seed",
+     "matmul",
+     "permute",
+     "randn",
+     "size",
+     "tensor",
+     "to",
+     "train",
+     "transpose",
+     "type_as",
+     "xavier_uniform_",
+     "zeros_"
+    ]
+   ],
+   "members": [
+    36170
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1556.003404378891,
+   "label": "unresolved",
+   "representative": 36170,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_vs_fp64"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "Softmax",
+     "drop",
+     "float",
+     "is_tensor",
+     "manual_seed",
+     "permute",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    36329
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1571.7839229106903,
+   "label": "unresolved",
+   "representative": 36329,
+   "n": 1
+  },
+  {
+   "signature": [
+    "crash",
+    "compile_forward",
+    "BackendCompilerFailed",
+    "RuntimeError: one of the variables needed for gradient computation has been modified by an inplace operation: [torch.cuda.FloatTensor [N, N]], which is output N of Tanh, is at version N; expected version N instead. Hint: the backtrace furth",
+    "autograd/graph.py:_engine_run_backward"
+   ],
+   "members": [
+    36375
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1564.958913564682,
+   "label": "unresolved",
+   "representative": 36375,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "ConvTranspose2d",
+     "conv_transpose",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    36428
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1567.9407925605774,
+   "label": "unresolved",
+   "representative": 36428,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "Linear",
+     "dropout",
+     "is_tensor",
+     "linear",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    36713
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1581.4153900146484,
+   "label": "unresolved",
+   "representative": 36713,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "dropout",
+     "float",
+     "gelu",
+     "is_tensor",
+     "linear1",
+     "linear2",
+     "manual_seed",
+     "matmul",
+     "permute",
+     "randn",
+     "size",
+     "tensor",
+     "to",
+     "train",
+     "transpose",
+     "type_as",
+     "xavier_uniform_"
+    ]
+   ],
+   "members": [
+    36954
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1591.6510932445526,
+   "label": "unresolved",
+   "representative": 36954,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float16",
+     "torch.float32"
+    ],
+    [
+     "Conv1d",
+     "dropout",
+     "is_tensor",
+     "key",
+     "manual_seed",
+     "query",
+     "randn",
+     "softmax",
+     "sqrt",
+     "tensor",
+     "to",
+     "train",
+     "transpose",
+     "value"
+    ]
+   ],
+   "members": [
+    37107
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1598.8478922843933,
+   "label": "unresolved",
+   "representative": 37107,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "exact"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "sigmoid",
+     "to",
+     "topk",
+     "train"
+    ]
+   ],
+   "members": [
+    37241
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1619.8147661685944,
+   "label": "unresolved",
+   "representative": 37241,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "exact"
+     ]
+    ],
+    [],
+    [
+     "Conv2d",
+     "conv",
+     "interpolate",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "sigmoid",
+     "to",
+     "topk",
+     "train"
+    ]
+   ],
+   "members": [
+    37249
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "benign:tie_sensitive_index": 1
+   },
+   "first_t": 1612.5762295722961,
+   "label": "benign:tie_sensitive_index",
+   "representative": 37249,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv1",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    37508
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1617.78657913208,
+   "label": "unresolved",
+   "representative": 37508,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float64"
+    ],
+    [
+     "cumsum",
+     "full",
+     "is_tensor",
+     "manual_seed",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    37597
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1617.538433790207,
+   "label": "unresolved",
+   "representative": 37597,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "Linear",
+     "_qk",
+     "attn",
+     "clone",
+     "dropout",
+     "is_tensor",
+     "key",
+     "manual_seed",
+     "matmul",
+     "normal_",
+     "query",
+     "randn",
+     "size",
+     "softmax",
+     "sqrt",
+     "to",
+     "train",
+     "transpose",
+     "value"
+    ]
+   ],
+   "members": [
+    37603
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1627.9495995044708,
+   "label": "unresolved",
+   "representative": 37603,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "rand",
+     "randn",
+     "tanh",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    37993
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1654.0040018558502,
+   "label": "unresolved",
+   "representative": 37993,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "AvgPool2d",
+     "Conv2d",
+     "ConvTranspose2d",
+     "conv",
+     "conv1",
+     "conv2",
+     "is_tensor",
+     "manual_seed",
+     "pool",
+     "pool1",
+     "randn",
+     "tanh",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    38085
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1641.1811406612396,
+   "label": "unresolved",
+   "representative": 38085,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "mm",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    38342
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1683.3468198776245,
+   "label": "unresolved",
+   "representative": 38342,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_vs_fp64"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "bmm",
+     "dropout",
+     "float",
+     "half",
+     "is_tensor",
+     "manual_seed",
+     "p31",
+     "p41",
+     "randn",
+     "reshape",
+     "size",
+     "softmax",
+     "tensor",
+     "to",
+     "train",
+     "transpose",
+     "view"
+    ]
+   ],
+   "members": [
+    38545
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1677.3173022270203,
+   "label": "unresolved",
+   "representative": 38545,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "BatchNorm2d",
+     "Conv2d",
+     "Dropout",
+     "ReLU",
+     "bn03",
+     "conv01",
+     "conv03",
+     "dropout01",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "relu01",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    38935
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1735.5328538417816,
+   "label": "unresolved",
+   "representative": 38935,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "dropout",
+     "float",
+     "is_tensor",
+     "key",
+     "manual_seed",
+     "matmul",
+     "permute",
+     "query",
+     "randn",
+     "to",
+     "train",
+     "value"
+    ]
+   ],
+   "members": [
+    39358
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1757.685229063034,
+   "label": "unresolved",
+   "representative": 39358,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "ConvTranspose2d",
+     "conv_transpose",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "sigmoid",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    39579
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1767.4562289714813,
+   "label": "unresolved",
+   "representative": 39579,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "rand_like",
+     "randn",
+     "relu",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    39859
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1804.3476331233978,
+   "label": "unresolved",
+   "representative": 39859,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "dropout",
+     "is_tensor",
+     "k_linear",
+     "manual_seed",
+     "masked_fill",
+     "o_linear",
+     "q_linear",
+     "randn",
+     "softmax",
+     "sqrt",
+     "to",
+     "train",
+     "transpose",
+     "unsqueeze",
+     "v_linear"
+    ]
+   ],
+   "members": [
+    40137
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1804.0126931667328,
+   "label": "unresolved",
+   "representative": 40137,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    41355
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1860.1095509529114,
+   "label": "unresolved",
+   "representative": 41355,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "is_tensor",
+     "linear",
+     "manual_seed",
+     "permute",
+     "randn",
+     "relu",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    41458
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1862.5673823356628,
+   "label": "unresolved",
+   "representative": 41458,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Softmax",
+     "float",
+     "is_tensor",
+     "manual_seed",
+     "matmul",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    41658
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1872.5615286827087,
+   "label": "unresolved",
+   "representative": 41658,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float64"
+    ],
+    [
+     "bmm",
+     "double",
+     "is_tensor",
+     "manual_seed",
+     "p4",
+     "randn",
+     "reshape",
+     "size",
+     "softmax",
+     "tensor",
+     "to",
+     "train",
+     "transpose",
+     "view"
+    ]
+   ],
+   "members": [
+    41664
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1869.7683973312378,
+   "label": "unresolved",
+   "representative": 41664,
+   "n": 1
+  },
+  {
+   "signature": [
+    "crash",
+    "compile_forward",
+    "BackendCompilerFailed",
+    "RuntimeError: one of the variables needed for gradient computation has been modified by an inplace operation: [torch.cuda.FloatTensor [N, N, N]], which is output N of Tanh, is at version N; expected version N instead. Hint: the backtrace fu",
+    "autograd/graph.py:_engine_run_backward"
+   ],
+   "members": [
+    41715
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1873.2641355991364,
+   "label": "unresolved",
+   "representative": 41715,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "matmul",
+     "query",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    41730
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1872.6337854862213,
+   "label": "unresolved",
+   "representative": 41730,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "Linear",
+     "_qk",
+     "attn",
+     "dropout",
+     "is_tensor",
+     "key",
+     "manual_seed",
+     "matmul",
+     "ones",
+     "query",
+     "rand",
+     "randn",
+     "size",
+     "softmax",
+     "sqrt",
+     "to",
+     "train",
+     "transpose",
+     "value",
+     "zeros"
+    ]
+   ],
+   "members": [
+    43063
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1945.1986513137817,
+   "label": "unresolved",
+   "representative": 43063,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_vs_fp64"
+     ],
+     [
+      "forward",
+      "numeric_vs_fp64"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "div",
+     "empty",
+     "is_tensor",
+     "manual_seed",
+     "masked_fill_",
+     "matmul",
+     "randn",
+     "softmax",
+     "tensor",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    43267
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "lead:ctrl_023_div_trunc": 1
+   },
+   "first_t": 1950.575933933258,
+   "label": "lead:ctrl_023_div_trunc",
+   "representative": 43267,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "Linear",
+     "clone",
+     "dropout",
+     "is_tensor",
+     "key",
+     "manual_seed",
+     "matmul",
+     "normal_",
+     "query",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose",
+     "value"
+    ]
+   ],
+   "members": [
+    43847
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 1975.4404299259186,
+   "label": "unresolved",
+   "representative": 43847,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "Dropout2d",
+     "conv",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "relu",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    45013
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2026.2180044651031,
+   "label": "unresolved",
+   "representative": 45013,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "Linear",
+     "MultiheadAttention",
+     "ReLU",
+     "Sequential",
+     "Tanh",
+     "attention",
+     "dropout",
+     "is_tensor",
+     "key_projection",
+     "manual_seed",
+     "query_projection",
+     "randn",
+     "to",
+     "train",
+     "value_projection"
+    ]
+   ],
+   "members": [
+    45443
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2069.5707376003265,
+   "label": "unresolved",
+   "representative": 45443,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "Dropout",
+     "conv_1",
+     "conv_2",
+     "conv_3",
+     "dropout_1",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    46503
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2121.2232418060303,
+   "label": "unresolved",
+   "representative": 46503,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "dropout",
+     "is_tensor",
+     "k_net",
+     "manual_seed",
+     "matmul",
+     "q_net",
+     "randn",
+     "softmax",
+     "sqrt",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    46992
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2146.292909383774,
+   "label": "unresolved",
+   "representative": 46992,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "is_tensor",
+     "linear",
+     "manual_seed",
+     "rand",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    47626
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2175.473300218582,
+   "label": "unresolved",
+   "representative": 47626,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float64"
+    ],
+    [
+     "Linear",
+     "clone",
+     "is_tensor",
+     "key",
+     "manual_seed",
+     "matmul",
+     "normal_",
+     "ones_",
+     "query",
+     "randn",
+     "softmax",
+     "sqrt",
+     "to",
+     "train",
+     "transpose",
+     "value"
+    ]
+   ],
+   "members": [
+    47748
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2179.3043920993805,
+   "label": "unresolved",
+   "representative": 47748,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "Dropout",
+     "ParameterDict",
+     "div",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "permute",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose",
+     "v"
+    ]
+   ],
+   "members": [
+    48805
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "lead:ctrl_023_div_trunc": 1
+   },
+   "first_t": 2227.232580423355,
+   "label": "lead:ctrl_023_div_trunc",
+   "representative": 48805,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "is_tensor",
+     "manual_seed",
+     "rand",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    49235
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2244.273342370987,
+   "label": "unresolved",
+   "representative": 49235,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "dropout",
+     "full",
+     "is_tensor",
+     "manual_seed",
+     "max",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    49825
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2270.8497138023376,
+   "label": "unresolved",
+   "representative": 49825,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "Linear",
+     "dropout",
+     "is_tensor",
+     "k",
+     "manual_seed",
+     "o",
+     "permute",
+     "q",
+     "randn",
+     "size",
+     "softmax",
+     "sqrt",
+     "to",
+     "train",
+     "transpose",
+     "v",
+     "view"
+    ]
+   ],
+   "members": [
+    51123
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2334.152736186981,
+   "label": "unresolved",
+   "representative": 51123,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "ConvTranspose2d",
+     "Dropout",
+     "ReLU",
+     "clamp_max",
+     "clamp_min",
+     "conv_transpose",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "relu",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    51469
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2344.1992540359497,
+   "label": "unresolved",
+   "representative": 51469,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "LayerNorm",
+     "conv",
+     "dropout",
+     "is_tensor",
+     "ln",
+     "manual_seed",
+     "matmul",
+     "permute",
+     "randn",
+     "sqrt",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    51677
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2367.5266110897064,
+   "label": "unresolved",
+   "representative": 51677,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "GELU",
+     "LayerNorm",
+     "Linear",
+     "Sequential",
+     "is_tensor",
+     "layernorm",
+     "manual_seed",
+     "mlp",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    51729
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2359.47536110878,
+   "label": "unresolved",
+   "representative": 51729,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_vs_fp64"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "is_tensor",
+     "manual_seed",
+     "mismatch",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    52109
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2370.9229753017426,
+   "label": "unresolved",
+   "representative": 52109,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "ConvTranspose2d",
+     "Dropout",
+     "conv",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "relu",
+     "tanh",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    52123
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2373.096150159836,
+   "label": "unresolved",
+   "representative": 52123,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "Linear",
+     "decode_linear",
+     "dropout",
+     "is_tensor",
+     "k_linear",
+     "manual_seed",
+     "matmul",
+     "ones",
+     "q_linear",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose",
+     "v_linear"
+    ]
+   ],
+   "members": [
+    53281
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2430.505443096161,
+   "label": "unresolved",
+   "representative": 53281,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv1",
+     "conv2",
+     "conv3",
+     "exp",
+     "is_tensor",
+     "manual_seed",
+     "neg",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    53560
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2439.446723461151,
+   "label": "unresolved",
+   "representative": 53560,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "nonfinite_vs_fp64"
+     ]
+    ],
+    [],
+    [
+     "cumsum",
+     "full",
+     "is_tensor",
+     "manual_seed",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    53977
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2471.154755115509,
+   "label": "unresolved",
+   "representative": 53977,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "div",
+     "is_tensor",
+     "key_projection",
+     "manual_seed",
+     "matmul",
+     "output_projection",
+     "permute",
+     "query_projection",
+     "randn",
+     "randn_like",
+     "softmax",
+     "to",
+     "train",
+     "transpose",
+     "value_projection"
+    ]
+   ],
+   "members": [
+    56376
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "lead:ctrl_023_div_trunc": 1
+   },
+   "first_t": 2588.994400024414,
+   "label": "lead:ctrl_023_div_trunc",
+   "representative": 56376,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_vs_fp64"
+     ],
+     [
+      "forward",
+      "numeric_vs_fp64"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "matmul",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    56551
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2581.171227455139,
+   "label": "unresolved",
+   "representative": 56551,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    56640
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2599.2173964977264,
+   "label": "unresolved",
+   "representative": 56640,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "ConvTranspose2d",
+     "Size",
+     "clamp",
+     "conv_transpose",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "nan_to_num",
+     "randn",
+     "to",
+     "train",
+     "upsample"
+    ]
+   ],
+   "members": [
+    56737
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2598.85928440094,
+   "label": "unresolved",
+   "representative": 56737,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "fill_",
+     "is_tensor",
+     "key",
+     "manual_seed",
+     "matmul",
+     "query",
+     "randn",
+     "size",
+     "softmax",
+     "sqrt",
+     "to",
+     "train",
+     "transpose",
+     "value"
+    ]
+   ],
+   "members": [
+    57107
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2609.982302904129,
+   "label": "unresolved",
+   "representative": 57107,
+   "n": 1
+  },
+  {
+   "signature": [
+    "crash",
+    "compile_forward",
+    "BackendCompilerFailed",
+    "RuntimeError: one of the variables needed for gradient computation has been modified by an inplace operation: [torch.cuda.FloatTensor [N, N]], which is output N of Sigmoid, is at version N; expected version N instead. Hint: the backtrace fu",
+    "autograd/graph.py:_engine_run_backward"
+   ],
+   "members": [
+    58319
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2671.6739037036896,
+   "label": "unresolved",
+   "representative": 58319,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    58591
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2708.646323442459,
+   "label": "unresolved",
+   "representative": 58591,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "Dropout",
+     "conv",
+     "conv_drop",
+     "elu",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "sigmoid",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    59085
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2720.4556789398193,
+   "label": "unresolved",
+   "representative": 59085,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "MultiheadAttention",
+     "Sequential",
+     "attention",
+     "is_tensor",
+     "key_projection",
+     "manual_seed",
+     "query_projection",
+     "randn",
+     "to",
+     "train",
+     "value_projection"
+    ]
+   ],
+   "members": [
+    60265
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2827.8870553970337,
+   "label": "unresolved",
+   "representative": 60265,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "Dropout",
+     "conv_1",
+     "dropout_1",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    60711
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2839.353448152542,
+   "label": "unresolved",
+   "representative": 60711,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "backward",
+      "numeric_vs_fp64"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_vs_fp64"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "dropout1",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    60967
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2853.773189306259,
+   "label": "unresolved",
+   "representative": 60967,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "Linear",
+     "MultiheadAttention",
+     "Sequential",
+     "Tanh",
+     "attention",
+     "dropout",
+     "is_tensor",
+     "key_projection",
+     "manual_seed",
+     "query_projection",
+     "rand_like",
+     "randn",
+     "to",
+     "train",
+     "value_projection"
+    ]
+   ],
+   "members": [
+    61045
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2864.7703833580017,
+   "label": "unresolved",
+   "representative": 61045,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv1",
+     "conv2",
+     "conv3",
+     "conv4",
+     "is_tensor",
+     "kaiming_normal_",
+     "manual_seed",
+     "math",
+     "math2",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    62466
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2957.9943282604218,
+   "label": "unresolved",
+   "representative": 62466,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "exact"
+     ]
+    ],
+    [],
+    [
+     "cumsum",
+     "full",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    63335
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3057.111299753189,
+   "label": "unresolved",
+   "representative": 63335,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "cumsum",
+     "full",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    63339
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3083.2549641132355,
+   "label": "unresolved",
+   "representative": 63339,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "dropout",
+     "float",
+     "is_tensor",
+     "manual_seed",
+     "matmul",
+     "permute",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    63535
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3083.5930213928223,
+   "label": "unresolved",
+   "representative": 63535,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "dropout",
+     "is_tensor",
+     "k_proj",
+     "manual_seed",
+     "masked_fill",
+     "permute",
+     "q_proj",
+     "randn",
+     "softmax",
+     "sqrt",
+     "to",
+     "train",
+     "transpose",
+     "unsqueeze",
+     "v_proj"
+    ]
+   ],
+   "members": [
+    63607
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3089.1843333244324,
+   "label": "unresolved",
+   "representative": 63607,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_vs_fp64"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "ones",
+     "rand",
+     "softmax",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    64370
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3139.105812549591,
+   "label": "unresolved",
+   "representative": 64370,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "is_tensor",
+     "linear1",
+     "linear2",
+     "manual_seed",
+     "rand",
+     "rand_like",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    64789
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3161.5364995002747,
+   "label": "unresolved",
+   "representative": 64789,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_vs_fp64"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "div",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "matmul",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    65804
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "lead:ctrl_023_div_trunc": 1
+   },
+   "first_t": 3205.789306640625,
+   "label": "lead:ctrl_023_div_trunc",
+   "representative": 65804,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "conv2",
+     "is_tensor",
+     "manual_seed",
+     "rand",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    66395
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3237.8285331726074,
+   "label": "unresolved",
+   "representative": 66395,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "Linear",
+     "_reset_parameters",
+     "dropout",
+     "is_tensor",
+     "key",
+     "manual_seed",
+     "matmul",
+     "normal_",
+     "query",
+     "randn",
+     "size",
+     "softmax",
+     "sqrt",
+     "to",
+     "train",
+     "transpose",
+     "value"
+    ]
+   ],
+   "members": [
+    66693
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3252.4484610557556,
+   "label": "unresolved",
+   "representative": 66693,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "BatchNorm2d",
+     "Conv2d",
+     "bn",
+     "clamp",
+     "conv",
+     "conv1",
+     "conv2",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    67855
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3320.076764345169,
+   "label": "unresolved",
+   "representative": 67855,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "Linear",
+     "dropout",
+     "is_tensor",
+     "linear",
+     "manual_seed",
+     "randn",
+     "tanh",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    67943
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3309.6585688591003,
+   "label": "unresolved",
+   "representative": 67943,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "Dropout",
+     "conv",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    67959
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3310.4242181777954,
+   "label": "unresolved",
+   "representative": 67959,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_vs_fp64"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "matmul",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    68250
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3325.3541176319122,
+   "label": "unresolved",
+   "representative": 68250,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "BatchNorm2d",
+     "Conv2d",
+     "bn1",
+     "bn2",
+     "bn3",
+     "conv1",
+     "conv2",
+     "conv3",
+     "conv4",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "relu",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    68717
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3361.906245470047,
+   "label": "unresolved",
+   "representative": 68717,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "shape"
+     ]
+    ],
+    [],
+    [
+     "add",
+     "cumsum",
+     "full",
+     "is_tensor",
+     "item",
+     "manual_seed",
+     "randint",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    69571
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3399.0690381526947,
+   "label": "unresolved",
+   "representative": 69571,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "nonfinite_pattern"
+     ]
+    ],
+    [],
+    [
+     "ceil",
+     "cumsum",
+     "empty",
+     "full",
+     "is_tensor",
+     "manual_seed",
+     "mean",
+     "sum",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    69578
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3392.0824596881866,
+   "label": "unresolved",
+   "representative": 69578,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "Linear",
+     "MultiheadAttention",
+     "PReLU",
+     "ReLU",
+     "Sequential",
+     "Softmax",
+     "Tanh",
+     "attention",
+     "dropout",
+     "is_tensor",
+     "key_projection",
+     "manual_seed",
+     "mean",
+     "query_projection",
+     "randn",
+     "to",
+     "train",
+     "value_projection"
+    ]
+   ],
+   "members": [
+    69627
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3412.1374928951263,
+   "label": "unresolved",
+   "representative": 69627,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "dropout",
+     "float",
+     "is_tensor",
+     "manual_seed",
+     "matmul",
+     "permute",
+     "randn",
+     "reshape",
+     "size",
+     "to",
+     "to_key",
+     "to_query",
+     "to_value",
+     "train"
+    ]
+   ],
+   "members": [
+    69775
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3425.9390664100647,
+   "label": "unresolved",
+   "representative": 69775,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "relu",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    71063
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3467.457547903061,
+   "label": "unresolved",
+   "representative": 71063,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "Dropout",
+     "conv",
+     "conv2",
+     "conv3",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    71077
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3469.6428542137146,
+   "label": "unresolved",
+   "representative": 71077,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "ConvTranspose2d",
+     "Dropout",
+     "Parameter",
+     "conv_transpose_1",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "tensor",
+     "to",
+     "train",
+     "where"
+    ]
+   ],
+   "members": [
+    71651
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3534.425611972809,
+   "label": "unresolved",
+   "representative": 71651,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "nonfinite_vs_fp64"
+     ]
+    ],
+    [],
+    [
+     "cumsum",
+     "empty",
+     "full",
+     "is_tensor",
+     "manual_seed",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    71919
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3647.4127333164215,
+   "label": "unresolved",
+   "representative": 71919,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "is_tensor",
+     "manual_seed",
+     "model",
+     "randn",
+     "softmax",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    72176
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3587.6286659240723,
+   "label": "unresolved",
+   "representative": 72176,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "permute",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    72880
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3677.2378680706024,
+   "label": "unresolved",
+   "representative": 72880,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_vs_fp64"
+     ],
+     [
+      "forward",
+      "numeric_vs_fp64"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "dropout",
+     "is_tensor",
+     "linear",
+     "manual_seed",
+     "permute",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    73457
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3712.017579317093,
+   "label": "unresolved",
+   "representative": 73457,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "rand",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    74179
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3773.1778779029846,
+   "label": "unresolved",
+   "representative": 74179,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_vs_fp64"
+     ],
+     [
+      "forward",
+      "numeric_vs_fp64"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "matmul",
+     "randn",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    74491
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3788.7165400981903,
+   "label": "unresolved",
+   "representative": 74491,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "clamp",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    74843
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3819.854882001877,
+   "label": "unresolved",
+   "representative": 74843,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "LeakyReLU",
+     "Linear",
+     "MultiheadAttention",
+     "Sequential",
+     "Tanh",
+     "attention",
+     "dropout",
+     "is_tensor",
+     "key_projection",
+     "manual_seed",
+     "query_projection",
+     "randn",
+     "to",
+     "train",
+     "value_projection"
+    ]
+   ],
+   "members": [
+    75089
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3863.1801130771637,
+   "label": "unresolved",
+   "representative": 75089,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "LeakyReLU",
+     "Linear",
+     "MultiheadAttention",
+     "ReLU",
+     "Sequential",
+     "Tanh",
+     "attention",
+     "dropout",
+     "is_tensor",
+     "key_projection",
+     "manual_seed",
+     "query_projection",
+     "randn",
+     "to",
+     "train",
+     "value_projection"
+    ]
+   ],
+   "members": [
+    75869
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3918.578828573227,
+   "label": "unresolved",
+   "representative": 75869,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_vs_fp64"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "bmm",
+     "float",
+     "half",
+     "is_tensor",
+     "manual_seed",
+     "p2",
+     "p8",
+     "randn",
+     "reshape",
+     "size",
+     "softmax",
+     "tensor",
+     "to",
+     "train",
+     "transpose",
+     "view"
+    ]
+   ],
+   "members": [
+    75989
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3913.313867330551,
+   "label": "unresolved",
+   "representative": 75989,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "ConvTranspose2d",
+     "conv",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "mul",
+     "randn",
+     "sigmoid",
+     "tanh",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    76273
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 3925.513281106949,
+   "label": "unresolved",
+   "representative": 76273,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "cumsum",
+     "is_tensor",
+     "manual_seed",
+     "rand",
+     "randn",
+     "sigmoid",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    77379
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4004.810478210449,
+   "label": "unresolved",
+   "representative": 77379,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "softmax",
+     "sqrt",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    78252
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4037.01922249794,
+   "label": "unresolved",
+   "representative": 78252,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "attention",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "matmul",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    78395
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4038.278169155121,
+   "label": "unresolved",
+   "representative": 78395,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "ConvTranspose2d",
+     "clamp",
+     "conv1",
+     "conv2",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    78776
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4064.4778797626495,
+   "label": "unresolved",
+   "representative": 78776,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "Linear",
+     "MultiheadAttention",
+     "ReLU",
+     "Sequential",
+     "attn",
+     "dropout",
+     "is_tensor",
+     "key_proj_lin",
+     "manual_seed",
+     "query_proj_lin",
+     "randn",
+     "to",
+     "train",
+     "value_proj_lin"
+    ]
+   ],
+   "members": [
+    78985
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4083.6959400177,
+   "label": "unresolved",
+   "representative": 78985,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "matmul",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    79173
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4101.887386798859,
+   "label": "unresolved",
+   "representative": 79173,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv1",
+     "conv2",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "tanh",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    79636
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4134.326689004898,
+   "label": "unresolved",
+   "representative": 79636,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "LeakyReLU",
+     "Linear",
+     "MultiheadAttention",
+     "ReLU",
+     "Sequential",
+     "Tanh",
+     "attention",
+     "combined",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    79765
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4145.932758808136,
+   "label": "unresolved",
+   "representative": 79765,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "bmm",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "matmul",
+     "rand",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    80622
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4181.274929046631,
+   "label": "unresolved",
+   "representative": 80622,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "concat",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "relu",
+     "to",
+     "train",
+     "view"
+    ]
+   ],
+   "members": [
+    80803
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4186.9797949790955,
+   "label": "unresolved",
+   "representative": 80803,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "contiguous",
+     "dropout",
+     "float",
+     "is_tensor",
+     "manual_seed",
+     "matmul",
+     "normal_",
+     "permute",
+     "randn",
+     "sqrt",
+     "to",
+     "train",
+     "w1",
+     "w2"
+    ]
+   ],
+   "members": [
+    81477
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4233.957463026047,
+   "label": "unresolved",
+   "representative": 81477,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "Linear",
+     "div",
+     "is_tensor",
+     "k_w",
+     "manual_seed",
+     "matmul",
+     "q_w",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose",
+     "v_w"
+    ]
+   ],
+   "members": [
+    82185
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "lead:ctrl_023_div_trunc": 1
+   },
+   "first_t": 4262.760954618454,
+   "label": "lead:ctrl_023_div_trunc",
+   "representative": 82185,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "bmm",
+     "dropout",
+     "float",
+     "is_tensor",
+     "manual_seed",
+     "p18",
+     "randn",
+     "relu",
+     "reshape",
+     "size",
+     "softmax",
+     "tensor",
+     "to",
+     "train",
+     "transpose",
+     "view"
+    ]
+   ],
+   "members": [
+    82227
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4261.564338207245,
+   "label": "unresolved",
+   "representative": 82227,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "Dropout2d",
+     "conv_1",
+     "conv_2",
+     "conv_3",
+     "conv_4",
+     "conv_5",
+     "dropout_1",
+     "dropout_2",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train",
+     "where"
+    ]
+   ],
+   "members": [
+    82553
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4280.709525823593,
+   "label": "unresolved",
+   "representative": 82553,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "dropout",
+     "is_tensor",
+     "linear",
+     "manual_seed",
+     "randn",
+     "relu",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    82709
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4286.9482362270355,
+   "label": "unresolved",
+   "representative": 82709,
+   "n": 1
+  },
+  {
+   "signature": [
+    "crash",
+    "compile_forward",
+    "AcceleratorError",
+    "AcceleratorError: CUDA error: device-side assert triggered",
+    "cuda/__init__.py:synchronize"
+   ],
+   "members": [
+    82799
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4297.144889831543,
+   "label": "unresolved",
+   "representative": 82799,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "nonfinite_vs_fp64"
+     ]
+    ],
+    [],
+    [
+     "cumsum",
+     "full",
+     "is_tensor",
+     "manual_seed",
+     "tensor",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    82832
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4296.147528886795,
+   "label": "unresolved",
+   "representative": 82832,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "Hardswish",
+     "Linear",
+     "MultiheadAttention",
+     "ReLU",
+     "Sequential",
+     "Sigmoid",
+     "Tanh",
+     "attention",
+     "dropout",
+     "is_tensor",
+     "key_projection",
+     "manual_seed",
+     "query_projection",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    82881
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4307.262344360352,
+   "label": "unresolved",
+   "representative": 82881,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "matmul",
+     "randn",
+     "sdpa",
+     "softmax",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    83077
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4310.440735578537,
+   "label": "unresolved",
+   "representative": 83077,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "relu",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    83230
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4317.615429162979,
+   "label": "unresolved",
+   "representative": 83230,
+   "n": 1
+  },
+  {
+   "signature": [
+    "crash",
+    "compile_forward",
+    "BackendCompilerFailed",
+    "RuntimeError: expand: the requested shape has too few dimensions!",
+    "__init__.py:_check_with"
+   ],
+   "members": [
+    83780
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4347.783094406128,
+   "label": "unresolved",
+   "representative": 83780,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "div",
+     "dropout",
+     "is_tensor",
+     "k_fc",
+     "manual_seed",
+     "matmul",
+     "out_fc",
+     "q_fc",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose",
+     "v_fc"
+    ]
+   ],
+   "members": [
+    84527
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "lead:ctrl_023_div_trunc": 1
+   },
+   "first_t": 4387.595375061035,
+   "label": "lead:ctrl_023_div_trunc",
+   "representative": 84527,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "ConvTranspose2d",
+     "MaxPool2d",
+     "conv1",
+     "conv2",
+     "conv3",
+     "is_tensor",
+     "manual_seed",
+     "pool",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    87935
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4603.762286424637,
+   "label": "unresolved",
+   "representative": 87935,
+   "n": 1
+  },
+  {
+   "signature": [
+    "crash",
+    "compile_forward",
+    "TorchRuntimeError",
+    "TorchRuntimeError: RuntimeError when making fake tensor call",
+    "nn/modules/linear.py:forward"
+   ],
+   "members": [
+    88947
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4672.792442321777,
+   "label": "unresolved",
+   "representative": 88947,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "div",
+     "is_tensor",
+     "manual_seed",
+     "matmul",
+     "permute",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    89105
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "lead:ctrl_023_div_trunc": 1
+   },
+   "first_t": 4680.700738430023,
+   "label": "lead:ctrl_023_div_trunc",
+   "representative": 89105,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "LayerNorm",
+     "LeakyReLU",
+     "Linear",
+     "MultiheadAttention",
+     "ReLU",
+     "Sequential",
+     "Tanh",
+     "attention",
+     "dropout",
+     "is_tensor",
+     "key_projection",
+     "manual_seed",
+     "query_projection",
+     "randn",
+     "to",
+     "train",
+     "value_projection"
+    ]
+   ],
+   "members": [
+    89121
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4696.691568851471,
+   "label": "unresolved",
+   "representative": 89121,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "LayerNorm",
+     "LeakyReLU",
+     "Linear",
+     "ModuleList",
+     "MultiheadAttention",
+     "ReLU",
+     "Tanh",
+     "attention",
+     "base_submodule",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "permuted_submodule",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    89123
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4708.593216180801,
+   "label": "unresolved",
+   "representative": 89123,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "dropout",
+     "is_tensor",
+     "key_fc",
+     "manual_seed",
+     "matmul",
+     "query_fc",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose",
+     "value_fc"
+    ]
+   ],
+   "members": [
+    91450
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4802.431316375732,
+   "label": "unresolved",
+   "representative": 91450,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "matmul",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    91658
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4812.457944869995,
+   "label": "unresolved",
+   "representative": 91658,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "ConvTranspose2d",
+     "conv_transpose",
+     "erf",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    91995
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4829.601479053497,
+   "label": "unresolved",
+   "representative": 91995,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "Linear",
+     "dropout",
+     "is_tensor",
+     "key_conv",
+     "manual_seed",
+     "matmul",
+     "query_conv",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose",
+     "value_conv"
+    ]
+   ],
+   "members": [
+    92238
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4849.237729549408,
+   "label": "unresolved",
+   "representative": 92238,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "AdaptiveAvgPool2d",
+     "Conv2d",
+     "avg_pooling",
+     "conv",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "sigmoid",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    94966
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4981.366886138916,
+   "label": "unresolved",
+   "representative": 94966,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "Linear",
+     "MultiheadAttention",
+     "PReLU",
+     "Sequential",
+     "Tanh",
+     "attention",
+     "dropout",
+     "is_tensor",
+     "key_projection",
+     "manual_seed",
+     "query_projection",
+     "randn",
+     "to",
+     "train",
+     "value_projection"
+    ]
+   ],
+   "members": [
+    95361
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 5002.071290016174,
+   "label": "unresolved",
+   "representative": 95361,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Dropout",
+     "Linear",
+     "dropout",
+     "is_tensor",
+     "linear",
+     "manual_seed",
+     "permute",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    96857
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 5064.960709571838,
+   "label": "unresolved",
+   "representative": 96857,
+   "n": 1
+  },
+  {
+   "signature": [
+    "crash",
+    "compile_forward",
+    "BackendCompilerFailed",
+    "RuntimeError: one of the variables needed for gradient computation has been modified by an inplace operation: [torch.cuda.FloatTensor [N, N, N, N]], which is output N of Sub, is at version N; expected version N instead. Hint: the backtrace ",
+    "autograd/graph.py:_engine_run_backward"
+   ],
+   "members": [
+    97561
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 5100.096957445145,
+   "label": "unresolved",
+   "representative": 97561,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "conv1",
+     "conv2",
+     "conv3",
+     "conv4",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "randn_like",
+     "relu",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    97578
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 5103.234130859375,
+   "label": "unresolved",
+   "representative": 97578,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Linear",
+     "fc1",
+     "is_tensor",
+     "manual_seed",
+     "rand_like",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    99104
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 5173.560983181,
+   "label": "unresolved",
+   "representative": 99104,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "nonfinite_vs_fp64"
+     ]
+    ],
+    [],
+    [
+     "cumsum",
+     "full",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    99210
+   ],
+   "reproduced": 1,
+   "not_reproduced": 0,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 5178.555681467056,
+   "label": "unresolved",
+   "representative": 99210,
+   "n": 1
+  },
+  {
+   "signature": [
+    "crash",
+    "compile_forward",
+    "InductorError",
+    "InductorError: FileNotFoundError: [Errno N] No such file or directory: '/dataN/tzh/new_experiments/main_eval_vN/runs/WF_sN/cache/slotN/ind/tmpcNtNmNbN/triton/ELORNMNILNRNIBMFBPYSVNDUNMNNHNFLLXNZWDNWGZRCNWNQ/triton_poi_fused__native_batch_no",
+    "_inductor/runtime/triton_heuristics.py:_precompile_config"
+   ],
+   "members": [
+    1632
+   ],
+   "reproduced": 0,
+   "not_reproduced": 1,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 81.5252058506012,
+   "label": "unresolved",
+   "representative": 1632,
+   "n": 1
+  },
+  {
+   "signature": [
+    "crash",
+    "compile_forward",
+    "InductorError",
+    "InductorError: FileNotFoundError: [Errno N] No such file or directory: '/dataN/tzh/new_experiments/main_eval_vN/runs/WF_sN/cache/slotN/tmp/tmpNybjNwN.log'",
+    "_inductor/runtime/triton_heuristics.py:_precompile_config"
+   ],
+   "members": [
+    1636
+   ],
+   "reproduced": 0,
+   "not_reproduced": 1,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 80.1901171207428,
+   "label": "unresolved",
+   "representative": 1636,
+   "n": 1
+  },
+  {
+   "signature": [
+    "crash",
+    "compile_forward",
+    "InductorError",
+    "InductorError: FileNotFoundError: [Errno N] No such file or directory: '/dataN/tzh/new_experiments/main_eval_vN/runs/WF_sN/cache/slotN/ind/tmppwNt_Nw/triton/NAYENJCZGZNJCGJBMGHJLALNANYYMALSAVNUWYQCFNNLDOOOTA/triton_per_fused__softmax_abs_al",
+    "_inductor/runtime/triton_heuristics.py:_precompile_config"
+   ],
+   "members": [
+    1741
+   ],
+   "reproduced": 0,
+   "not_reproduced": 1,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 80.61885952949524,
+   "label": "unresolved",
+   "representative": 1741,
+   "n": 1
+  },
+  {
+   "signature": [
+    "crash",
+    "compile_forward",
+    "InductorError",
+    "InductorError: FileNotFoundError: [Errno N] No such file or directory: '/dataN/tzh/new_experiments/main_eval_vN/runs/WF_sN/cache/slotN/ind/tmpobpNzxqu/triton/NYKEHSNMRFNNDRNKWNPWNZZZXFNJPNNFMNBNPKRCONBFVXOZQ/triton_per_fused__softmax_abs_al",
+    "_inductor/runtime/triton_heuristics.py:_precompile_config"
+   ],
+   "members": [
+    1742
+   ],
+   "reproduced": 0,
+   "not_reproduced": 1,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 81.60122060775757,
+   "label": "unresolved",
+   "representative": 1742,
+   "n": 1
+  },
+  {
+   "signature": [
+    "crash",
+    "compile_forward",
+    "InductorError",
+    "InductorError: ValueError: @jit functions should be defined in a Python file",
+    "_inductor/runtime/compile_tasks.py:_reload_python_module"
+   ],
+   "members": [
+    1808
+   ],
+   "reproduced": 0,
+   "not_reproduced": 1,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 81.32458639144897,
+   "label": "unresolved",
+   "representative": 1808,
+   "n": 1
+  },
+  {
+   "signature": [
+    "crash",
+    "compile_forward",
+    "InductorError",
+    "InductorError: FileNotFoundError: [Errno N] No such file or directory: '/dataN/tzh/new_experiments/main_eval_vN/runs/WF_sN/cache/slotN/ind/tmpniesNbN/triton/NZFXXNRSNTXNCAJPTNXDEDNMEHZMKZNBELJRLCTOOHTGPMPBNTNQ/triton_poi_fused_mul_permute_t",
+    "_inductor/runtime/triton_heuristics.py:_precompile_config"
+   ],
+   "members": [
+    1947
+   ],
+   "reproduced": 0,
+   "not_reproduced": 1,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 80.72358775138855,
+   "label": "unresolved",
+   "representative": 1947,
+   "n": 1
+  },
+  {
+   "signature": [
+    "crash",
+    "compile_forward",
+    "InductorError",
+    "InductorError: FileNotFoundError: [Errno N] No such file or directory: '/dataN/tzh/new_experiments/main_eval_vN/runs/WF_sN/cache/slotN/ind/tmpNeeNsNv/triton/ANONQNUTUBPYWJIJJIHWSUNKDMXNONXCHONUTEUAFRUNHKXNJRYA/triton_poi_fused__to_copy_perm",
+    "_inductor/runtime/triton_heuristics.py:_precompile_config"
+   ],
+   "members": [
+    1987
+   ],
+   "reproduced": 0,
+   "not_reproduced": 1,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 80.38717842102051,
+   "label": "unresolved",
+   "representative": 1987,
+   "n": 1
+  },
+  {
+   "signature": [
+    "crash",
+    "compiled_backward",
+    "InductorError",
+    "InductorError: ValueError: @jit functions should be defined in a Python file",
+    "_inductor/runtime/compile_tasks.py:_reload_python_module"
+   ],
+   "members": [
+    2029
+   ],
+   "reproduced": 0,
+   "not_reproduced": 1,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 80.79300665855408,
+   "label": "unresolved",
+   "representative": 2029,
+   "n": 1
+  },
+  {
+   "signature": [
+    "crash",
+    "compile_forward",
+    "InductorError",
+    "InductorError: FileNotFoundError: [Errno N] No such file or directory: '/dataN/tzh/new_experiments/main_eval_vN/runs/WF_sN/cache/slotN/ind/tmpyhbzzupx/triton/THIFUSNWANSEMNAENMKPNROYSBBFGRVDNNBJZAGNSNWVLVNPZQ/triton_poi_fused_add_convolutio",
+    "_inductor/runtime/triton_heuristics.py:_precompile_config"
+   ],
+   "members": [
+    2040
+   ],
+   "reproduced": 0,
+   "not_reproduced": 1,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 80.98529505729675,
+   "label": "unresolved",
+   "representative": 2040,
+   "n": 1
+  },
+  {
+   "signature": [
+    "crash",
+    "compile_forward",
+    "InductorError",
+    "InductorError: FileNotFoundError: [Errno N] No such file or directory: '/dataN/tzh/new_experiments/main_eval_vN/runs/WF_sN/cache/slotN/ind/tmpknaNrkpN/triton/NJNMVFHJLNMNQJNUXXMHLRKOIYMSZANXQGLCMNKNUBHNBNQ/triton_poi_fused_convolution_N.sou",
+    "_inductor/runtime/triton_heuristics.py:_precompile_config"
+   ],
+   "members": [
+    2042
+   ],
+   "reproduced": 0,
+   "not_reproduced": 1,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 81.0530915260315,
+   "label": "unresolved",
+   "representative": 2042,
+   "n": 1
+  },
+  {
+   "signature": [
+    "crash",
+    "compile_forward",
+    "InductorError",
+    "InductorError: FileNotFoundError: [Errno N] No such file or directory: '/dataN/tzh/new_experiments/main_eval_vN/runs/WF_sN/cache/slotN/ind/tmpnxN_eaxr/triton/CLCSHQNWNSADNTNCNITNUNJQAVISNCGQNRQNJNWKRDUNCYFRDNQ/triton_poi_fused_add_convoluti",
+    "_inductor/runtime/triton_heuristics.py:_precompile_config"
+   ],
+   "members": [
+    2047
+   ],
+   "reproduced": 0,
+   "not_reproduced": 1,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 80.30270171165466,
+   "label": "unresolved",
+   "representative": 2047,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "backward",
+      "numeric_no_ref"
+     ],
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Parameter",
+     "Tensor",
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "matmul",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    4295
+   ],
+   "reproduced": 0,
+   "not_reproduced": 1,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 158.48230695724487,
+   "label": "unresolved",
+   "representative": 4295,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float16"
+    ],
+    [
+     "dropout",
+     "is_tensor",
+     "manual_seed",
+     "permute",
+     "randn",
+     "softmax",
+     "to",
+     "train",
+     "transpose"
+    ]
+   ],
+   "members": [
+    57368
+   ],
+   "reproduced": 0,
+   "not_reproduced": 1,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 2624.23490691185,
+   "label": "unresolved",
+   "representative": 57368,
+   "n": 1
+  },
+  {
+   "signature": [
+    "numeric",
+    [
+     [
+      "forward",
+      "numeric_no_ref"
+     ]
+    ],
+    [
+     "torch.float32"
+    ],
+    [
+     "Conv2d",
+     "Tensor",
+     "conv",
+     "is_tensor",
+     "manual_seed",
+     "randn",
+     "to",
+     "train"
+    ]
+   ],
+   "members": [
+    85036
+   ],
+   "reproduced": 0,
+   "not_reproduced": 1,
+   "unreplayed": 0,
+   "labels": {
+    "unresolved": 1
+   },
+   "first_t": 4414.959255933762,
+   "label": "unresolved",
+   "representative": 85036,
+   "n": 1
+  }
+ ]
+}

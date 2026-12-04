@@ -16,6 +16,7 @@ along with expected runtime on a single NVIDIA T4 / A6000 GPU class.
 | Figure 2 (`fig:behavior-gap`) | static (paper) | – |
 | Figure 3 (`fig:overview`) | static (paper) | – |
 | Figure 4 (`fig:rq2-efficiency`) | `evaluation/rq2_efficiency/run_benchmark.py` + `evaluation/extract_curves.py` | RQ2 budget |
+| `main_eval_v1` — six-arm PyTorch campaign, root-cause catalog, ablation | `main_eval_v1/` (see its README) | 100k programs per arm × 6 |
 
 ## RQ1 — Effectiveness (campaign bugs)
 
@@ -157,6 +158,23 @@ cd evaluation/rq4_portability
 ./run_tf_1800s_parallel.sh    # TF/XLA budget-controlled discovery campaign
 # IREE / TVM bug-level repros live in data/confirmed_bugs/{iree,tvm}/
 ```
+
+## main_eval_v1 — PyTorch campaign
+
+`main_eval_v1/` is a self-contained PyTorch campaign: six arms (TorchFuzz,
+LLM+TorchFuzz, Ours/TFK, Ours+LLM, OATest, WhiteFox) × 100,000 generated
+programs on `torch 2.16.0.dev20261125+cu132`, with fresh-process replay,
+minimization and manual root-cause adjudication, plus a component ablation at
+the same budget. `main_eval_v1/README.md` has the per-arm commands and the
+code layout; `main_eval_v1/PREREG.md` is the frozen protocol.
+
+| Result | Where |
+|---|---|
+| Per-arm counts, coverage, rejected reasons, the 68 root causes (M01–M68) | `main_eval_v1/results/rootcauses_main.md` (`.json` for machine reading) |
+| Minimized reproducer per root cause | `main_eval_v1/results/repro/Mxx.py` |
+| Line/branch coverage and K2 curves | `main_eval_v1/results/coverage/` |
+| Component ablation (NS/NC/NF) and discovery curves | `main_eval_v1/results/ablation/` |
+| Per-arm campaign state (config, triage, signatures) | `main_eval_v1/results/arm_summaries/<arm>/` |
 
 ## Expected outputs
 

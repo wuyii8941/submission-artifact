@@ -1,0 +1,71 @@
+{
+ "argv": [
+  "tfk/campaign.py",
+  "--arm",
+  "arms/tfk_full.json",
+  "--python",
+  "/data1/tzh/conda-envs/main_eval_cu132_1125/bin/python",
+  "--gpus",
+  "9",
+  "--per-gpu",
+  "2",
+  "--seconds",
+  "2000000",
+  "--seed",
+  "2026",
+  "--max-programs",
+  "100000",
+  "--out",
+  "/data1/tzh/new_experiments/main_eval_v1/runs/C_s2026",
+  "--cov"
+ ],
+ "arm": {
+  "name": "tfk_full",
+  "feedback": true,
+  "p_mutate": 0.5,
+  "p_probe": 0.5,
+  "op_pool": "full",
+  "source_bandit": true,
+  "source_floor": 0.2,
+  "condition": {
+   "p_native": 0.45,
+   "p_log": 0.35,
+   "max_rank": 4,
+   "max_log2": 14,
+   "max_numel": 4194304,
+   "p_producer": 0.6,
+   "p_opinfo_scale": 0.5
+  },
+  "value_kinds": {
+   "native": 0.5,
+   "integer": 0.2,
+   "near_integer": 0.15,
+   "special": 0.15
+  },
+  "modes": {
+   "static": 0.35,
+   "dynamic": 0.3,
+   "inference": 0.1,
+   "inference_inside": 0.15,
+   "no_grad_inside": 0.1
+  }
+ },
+ "arm_sha256": "4b43e13407d61b7a15712ba0986acdee5745ba493aeae982087fde0826402eda",
+ "code_sha256": {
+  "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "campaign.py": "72a56b3234454b186c079200ecc81b939e4ebb83c6adfe3308382b2e559fa647",
+  "conditions.py": "09edb7bded4d023c0afb367055439c3673163ecfc704c1224284142c4f6bf360",
+  "coverage.py": "b453927ac703d7b99683418e1e421ae4bc9d60b0a79d89dcfb88c9408bfafb49",
+  "generate.py": "6bdaadbaf217ec8a1f24493e7f02cfc34714e9b130a141a5305204af29d1ec93",
+  "livecov.py": "6429b69545fea4400788f0e1466727cb6f15a87346ba4bd0adc2628ac73a8813",
+  "minimize.py": "b03977d582839ed7d80ce76b8dedd68307fa3c32d2d6d2354ed30fca1deaabe1",
+  "observe.py": "022fa007d573aec4b39ff903e97c53206d2b5bc121c24ce4d4fc9be80923636e",
+  "opinfo_src.py": "8500e00d8bd12437fb430d579f027f520086bc4d49405a2e47fa2aa6a0d35bd0",
+  "replay.py": "d967aebbacec80064d2389d885c6f625a08f88df1e739f3155a7ae3e2067fca7",
+  "triage.py": "1f6873fbe02e8a809e53c39a54a69c8cc2e3c8931f934d0241669ac6019dfb81",
+  "values.py": "7ba4bcce5cac9f5d2f901ec06ad31aa5ba1bb15fc5fbebadc1f3529cc8a676d9",
+  "worker.py": "b64ba19c3b8cdf0b0bfa53251e337ca3b4d8d8139ce1137d7918a749ccd3961d"
+ },
+ "code_root": "/data1/tzh/new_experiments/main_eval_v1/runs/C_s2026/code",
+ "start": 1795706891.110492
+}

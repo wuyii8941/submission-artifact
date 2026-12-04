@@ -14,6 +14,8 @@ evaluation/         Scripts for the experiments reported in the paper
     bugsindlls/      External API-level benchmark (Table V, tab:components)
   rq4_portability/   RQ4 — TensorFlow / IREE / TVM cross-framework
   baselines/         WhiteFox / NNSmith replay helpers for RQ2
+main_eval_v1/       PyTorch campaign: six arms x 100k programs, root-cause
+                    analysis and component ablation (see main_eval_v1/README.md)
 data/
   confirmed_bugs/   Minimized reproducers for the 86 confirmed bugs reported
                     in the paper, grouped by stack (pytorch, tensorflow,
