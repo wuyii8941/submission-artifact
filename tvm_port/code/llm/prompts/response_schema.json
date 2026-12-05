@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["plan", "programs", "tool_request"],
+  "properties": {
+    "plan": {"type": "string", "description": "one or two sentences: what this turn targets and why"},
+    "programs": {
+      "type": "array", "maxItems": 8,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["rationale", "mode", "code"],
+        "properties": {
+          "rationale": {"type": "string"},
+          "mode": {"type": "string", "enum": ["static", "dynamic", "inference"]},
+          "code": {"type": "string"}
+        }
+      }
+    },
+    "tool_request": {"type": "object", "description": "arm-specific generator request; count 0 to skip"}
+  }
+}

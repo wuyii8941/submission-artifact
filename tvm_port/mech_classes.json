@@ -1,0 +1,413 @@
+{
+ "T13_nvrtc_const_as_param": {
+  "class": "new",
+  "note": "CUDA codegen emits a constant as a kernel parameter name (`int64_t 6` in the signature); no upstream report matches"
+ },
+ "T03_foldconst_emitte_scalar": {
+  "class": "related",
+  "ref": "#17964",
+  "note": "same emit_te assertion reported on the ONNX path (LegalizeOps); here on torch frontend via FoldConstant"
+ },
+ "F03_none_len": {
+  "class": "new",
+  "note": "torch importer calls len() on an optional None"
+ },
+ "F01_binary_dtype_mismatch": {
+  "class": "related",
+  "ref": "#20940,#21021,#21095",
+  "note": "scalar-constant dtype handling in the torch frontend (reported for torch.where / item()); here binary ops"
+ },
+ "T27_dlight_assert_empty": {
+  "class": "related",
+  "ref": "#20615,#20342,#20330",
+  "note": "dlight scheduling crashes on fused chains; exact assertion site not identified (empty AssertionError)"
+ },
+ "L01_stack_alloc_dynamic": {
+  "class": "related",
+  "ref": "#20869",
+  "note": "symbolic local buffer / dynamic stack allocation; upstream reports CombineParallelMatmul producing one"
+ },
+ "F30_const_device_hash": {
+  "class": "new",
+  "note": "CUDA constants baked by torch.export are kept on device; compiler requires CPU tensors / VM argument device mismatch"
+ },
+ "T01_makepacked_undefined_vars": {
+  "class": "related",
+  "ref": "#20238",
+  "note": "fused PrimFunc keeps symbolic vars not bound in the packed API"
+ },
+ "T02_verifymem_gpu_buffer": {
+  "class": "new",
+  "note": "VerifyMemory reports GPU buffers accessed outside a kernel in fused PrimFuncs"
+ },
+ "F04_op_call_missing_ty": {
+  "class": "new",
+  "note": "importer builds relax op calls with T.Missing type under symbolic shapes"
+ },
+ "F02_floordiv_array_int": {
+  "class": "new",
+  "note": "FloorDiv used where Array<int> is required (symbolic-shape import)"
+ },
+ "T06_dlight_floordiv_value": {
+  "class": "known",
+  "ref": "#20047",
+  "note": "same AttributeError on FloorDiv while dlight schedules"
+ },
+ "T16_unresolved_call_after_legalize": {
+  "class": "related",
+  "ref": "#20673,#20488",
+  "note": "relax op not lowered after LegalizeOps; upstream reports on median and FoldConstant paths"
+ },
+ "T14_nvrtc_ident_undefined": {
+  "class": "new",
+  "note": "generated CUDA kernel references an identifier not declared"
+ },
+ "F07_concat_dtype": {
+  "class": "known",
+  "ref": "#20920",
+  "note": "torch.cat with mixed dtypes in from_exported_program"
+ },
+ "L02_nonsymbolic_sort": {
+  "class": "design",
+  "note": "sort/scan lowering supports only static shapes"
+ },
+ "F05_broadcast_primtype": {
+  "class": "new",
+  "note": "broadcast_to receives a PrimType instead of a Tensor"
+ },
+ "F14_shapeexpr_args": {
+  "class": "new",
+  "note": "ShapeExpr constructed with mismatched argument types"
+ },
+ "T04_legalize_power_int": {
+  "class": "known",
+  "ref": "#21044,#21073",
+  "note": "integer Pow rejected by LegalizeOps ('power only applies to float')"
+ },
+ "T18_divzero_const": {
+  "class": "new",
+  "note": "constant folding / sorting hits a zero divisor"
+ },
+ "T05_dlight_block_realize": {
+  "class": "known",
+  "ref": "#20061",
+  "note": "same block_realize check failure"
+ },
+ "T07_dlight_add_value": {
+  "class": "related",
+  "ref": "#20123",
+  "note": "dlight folds a symbolic PrimExpr scalar and reads .value"
+ },
+ "F15_int_cast": {
+  "class": "new",
+  "note": "int() on an importer-side object that is not numeric"
+ },
+ "T29_foldconst_none_iter": {
+  "class": "related",
+  "ref": "#17964",
+  "note": "same FoldConstant/emit_te family (None instead of Tensor)"
+ },
+ "T24_vmshape_slot": {
+  "class": "new",
+  "note": "VM shape lowering leaves a slot uncomputed"
+ },
+ "F06_reshape_symbolic": {
+  "class": "new",
+  "note": "Reshape with -1 needs a known input shape"
+ },
+ "F17_index_bounds": {
+  "class": "new",
+  "note": "index/offset out of range or integer overflow during import"
+ },
+ "F10_reshape_convert": {
+  "class": "new",
+  "note": "new shape not convertible from old shape"
+ },
+ "T15_nvrtc_other": {
+  "class": "new",
+  "note": "other NVRTC codegen failures"
+ },
+ "F25_broadcast_shape": {
+  "class": "new",
+  "note": "input shape not broadcastable to target"
+ },
+ "T23_codegenvm_no_lowering": {
+  "class": "related",
+  "ref": "#21045,#21055",
+  "note": "CodeGenVM cannot emit because no lowering ran; upstream reports ConstantOfShape and dynamic-shape cases"
+ },
+ "T38_legalize_gather_0dim": {
+  "class": "new",
+  "note": "GatherElements with 0-dim indices rejected"
+ },
+ "F27_concat_ndim": {
+  "class": "new",
+  "note": "Concat with mismatched ndim"
+ },
+ "F08_indexput": {
+  "class": "known",
+  "ref": "#20906",
+  "note": "x[i] = v on a 2-D tensor in from_exported_program"
+ },
+ "F40_gather_rank": {
+  "class": "new",
+  "note": "GatherElements with rank mismatch (0-dim indices)"
+ },
+ "L03_layer_norm_fp64": {
+  "class": "design",
+  "note": "layer_norm/group_norm lowerings accept only float32/float16"
+ },
+ "T39_legalize_split_sorted": {
+  "class": "known",
+  "ref": "#20848",
+  "note": "Split rejects valid zero-length outputs / split_indices ordering"
+ },
+ "F19_index_broadcast": {
+  "class": "new",
+  "note": "index tensor shapes not broadcastable"
+ },
+ "F13_gather_axis": {
+  "class": "new",
+  "note": "GatherElements axis out of range"
+ },
+ "F09_matmul_scalar": {
+  "class": "new",
+  "note": "Matmul operands must not be scalar"
+ },
+ "T12_dlight_dom_nothing": {
+  "class": "new",
+  "note": "dlight fuses an iterator with an empty domain"
+ },
+ "F16_strides": {
+  "class": "new",
+  "note": "strides list has the wrong length"
+ },
+ "F22_opaque_pyobject": {
+  "class": "new",
+  "note": "OpaquePyObject where an Array is expected"
+ },
+ "F24_var_value": {
+  "class": "new",
+  "note": "importer reads .value on a Var"
+ },
+ "U99_tvm_run": {
+  "class": "drop",
+  "note": "representative no longer crashes in a fresh process (flaky)"
+ },
+ "T26_staticplan_small_overlap": {
+  "class": "new",
+  "note": "constant-range check in StaticPlanBlockMemory"
+ },
+ "T28_foldconst_none_ty": {
+  "class": "related",
+  "ref": "#17964",
+  "note": "FoldConstant receives None instead of an expression"
+ },
+ "T20_legalize_const_int": {
+  "class": "new",
+  "note": "LegalizeOps expects a constant int"
+ },
+ "L04_intrin_fp16_mod": {
+  "class": "design",
+  "note": "Mod lowering requires 32/64-bit float"
+ },
+ "T40_dispatch_sort_indexerror": {
+  "class": "new",
+  "note": "sort/scan scheduling index error"
+ },
+ "F41_none_size": {
+  "class": "new",
+  "note": "None.size() while translating guards"
+ },
+ "F23_var_array_int": {
+  "class": "new",
+  "note": "Array<Var> where Array<int> is required"
+ },
+ "F11_storage_offset_symbolic": {
+  "class": "new",
+  "note": "storage_offset() on a symbolic tensor"
+ },
+ "T08_dlight_cache_write": {
+  "class": "known",
+  "ref": "#20615,#20774",
+  "note": "dlight matmul with unsupported consumer chain"
+ },
+ "F18_unknown_ndim": {
+  "class": "new",
+  "note": "ndim required but unknown"
+ },
+ "T11_dlight_unpack": {
+  "class": "new",
+  "note": "dlight schedule result unpacking"
+ },
+ "F12_permute_ndim": {
+  "class": "new",
+  "note": "PermuteDims axis count mismatch"
+ },
+ "T09_dlight_reindex": {
+  "class": "new",
+  "note": "dlight reindex primitive fails on a legal block"
+ },
+ "F26_broadcast_ndim": {
+  "class": "new",
+  "note": "broadcast target has too few dims"
+ },
+ "T10_dlight_fuse": {
+  "class": "new",
+  "note": "dlight fuse primitive fails"
+ },
+ "T21_legalize_uint_negative": {
+  "class": "new",
+  "note": "negative value converted to uint"
+ },
+ "T22_legalize_momentum": {
+  "class": "new",
+  "note": "batch-norm momentum outside [0,1] rejected (torch accepts)"
+ },
+ "T31_legalize_bool_value": {
+  "class": "new",
+  "note": "value outside {0,1} for a bool tensor"
+ },
+ "T41_dlight_bind_compact_dataflow": {
+  "class": "new",
+  "note": "dlight bind rejects a legal block (compact-dataflow condition)"
+ },
+ "T25_tir_nested_def": {
+  "class": "new",
+  "note": "TIR ill-formed: nested definition of the same variable"
+ },
+ "T30_legalize_min_value_bool": {
+  "class": "known",
+  "ref": "#20850",
+  "note": "boolean reduce min/max unsupported"
+ },
+ "F20_value_scalar": {
+  "class": "new",
+  "note": "value must be scalar or Tensor"
+ },
+ "T12b_dlight_block_deleted": {
+  "class": "new",
+  "note": "dlight refers to a block removed earlier"
+ },
+ "T33_vmshape_relax_call": {
+  "class": "new",
+  "note": "VM shape expression cannot compile a Relax-owned call"
+ },
+ "T34_fusetir_other_calls": {
+  "class": "new",
+  "note": "FuseTIR inner primitive contains a non-call_tir call"
+ },
+ "T35_legalize_equalcheck_shape": {
+  "class": "new",
+  "note": "shape equality check fails in LegalizeOps"
+ },
+ "T36_legalize_reduce_0dim": {
+  "class": "new",
+  "note": "reduce over a 0-dim tensor"
+ },
+ "T12c_dlight_python_bool": {
+  "class": "new",
+  "note": "dlight evaluates an Expr as a Python bool"
+ },
+ "F21_padding": {
+  "class": "new",
+  "note": "padding list length mismatch"
+ },
+ "F42_matmul_reduction": {
+  "class": "new",
+  "note": "matmul reduction lengths differ"
+ },
+ "F43_squeeze_dim_range": {
+  "class": "related",
+  "ref": "#20321,#20322",
+  "note": "同一 squeeze converter：上游问题是越界 dim 未校验，这里反过来——importer 对 rank-1 张量的 squeeze(dim=1) 直接抛 ValueError"
+ },
+ "F44_importer_param_shape_none": {
+  "class": "new",
+  "note": "动态形状下 importer 直接取参数张量的 .ty.shape（为 None）：embedding（exported_program_translator.py:1524）与 batch_norm（:138）两处"
+ },
+ "F45_slice_scatter_dtype": {
+  "class": "new",
+  "note": "slice 赋值中 data 与 src dtype 不同（fp32 vs fp16）时 importer 直接拒绝，torch 会做类型提升"
+ },
+ "F46_convT_padding": {
+  "class": "related",
+  "ref": "#21029",
+  "note": "同一 Conv2dTranspose 构造检查；上游由 Gradient 产生非法 output_padding，这里由关注 di lation 的前端参数组合触发"
+ },
+ "F47_gather_elements_int64": {
+  "class": "new",
+  "note": "importer 要求 GatherElements 的 indices 必须是 int64，torch 接受 int32/uint8 并在内部转换"
+ },
+ "F49_const_convert": {
+  "class": "known",
+  "ref": "#20943",
+  "note": "与 #20943 同一条报错文本（unbatched AdaptiveAvgPool 输出参与算术），可复现的构造不同"
+ },
+ "F50_inf_to_int": {
+  "class": "new",
+  "note": "importer 把 inf 转成整数时报 OverflowError（形状/属性推导路径）"
+ },
+ "T42_dlight_reorder": {
+  "class": "new",
+  "note": "dlight 对动态形状 + 广播融合出的 PrimFunc 调 reorder 失败（ScheduleError），TVM 内部调度"
+ },
+ "T43_permute_axis_range": {
+  "class": "new",
+  "note": "pass 内断言 axis < src_tensor_dim 失败（-1 vs 3），轴范围检查在符号化后失效"
+ },
+ "T44_device_func_f16": {
+  "class": "new",
+  "note": "codegen 拒绝把 float16 作为 device function 参数（'Cannot handle float16 as device function argument'）"
+ },
+ "T45_crossthread_reduction": {
+  "class": "new",
+  "note": "LowerCrossThreadReduction 要求所有 reduction loop 都是最内层 loop，dlight 生成的绑定不满足"
+ },
+ "T46_group_conv_symbolic": {
+  "class": "new",
+  "note": "分组卷积在通道数为符号变量时仍断言 'must divide group size'，符号值无法在编译期证明可除"
+ },
+ "T47_rfactor": {
+  "class": "related",
+  "ref": "#21123",
+  "note": "同一 rfactor primitive；上游报告 K < factor 时读到未初始化内存，这里是 ScheduleError"
+ },
+ "T48_unpack": {
+  "class": "new",
+  "note": "ApplyDefaultSchedule 内 Python 解包失败（'not enough values to unpack'），调度规则的返回值形状不符"
+ },
+ "OA1_gradient_scalar_target": {
+  "class": "related",
+  "ref": "#20498",
+  "note": "同属 Gradient 对返回结构的校验过严；上游是 tuple 绑到 Var，这里是目标类型检查"
+ },
+ "OA2_inconsistent_tensors": {
+  "class": "new",
+  "note": "OATest：LayoutTransform/DCE 中 buffer 与 block arg 类型不一致（37）"
+ },
+ "OA3_type_base_check": {
+  "class": "new",
+  "note": "OATest：RealizeVDevice 的 TypeBaseCheck 注解与表达式类型不符（17）"
+ },
+ "OA4_mergecomposite_missing_var": {
+  "class": "new",
+  "note": "OATest：MergeCompositeFunctions 的分组里找不到变量（24）"
+ },
+ "OA5_map_str_intimm": {
+  "class": "new",
+  "note": "OATest：Map[K, ffi.Array] 转 Map<str, ir.IntImm> 失败（Gradient attrs，9）"
+ },
+ "OA6_func_kind_conflict": {
+  "class": "new",
+  "note": "OATest：func_table 中同名函数被声明为不同类型（4）"
+ },
+ "OA7_var_binding": {
+  "class": "new",
+  "note": "OATest：BindParams 的 var_binding 断言失败（3）"
+ },
+ "OA8_datatype_imm_default": {
+  "class": "new",
+  "note": "OATest：ir.DataTypeImm 在前端/脚本里没有默认分支（1）"
+ }
+}

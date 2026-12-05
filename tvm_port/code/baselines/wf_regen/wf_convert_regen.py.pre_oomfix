@@ -1,0 +1,67 @@
+"""Convert one regenerated WhiteFox seed run (wf_feedback.py output) to the tfk task contract.
+
+Order = generation order (programs.jsonl `rank`, = step, fixed OPTS order, j). Conversion is the same
+as the corpus arm: wf_convert_new.convert (WhiteFox CodeParser.split_func_tensor unchanged, 60 s
+SIGALRM per file as baselines_v1 wf_convert_to.py); rank parity picks the mode (even: no_grad_inside
++ train(False), odd: static + train(True)). Failures are kept as status=convert_failed (counted
+invalid, not executed).
+Usage: python -I wf_convert_regen.py --run DIR/seed2026 --out tasks.jsonl [--start A --end B]
+"""
+import argparse, hashlib, json, signal, sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+_argv, sys.argv = sys.argv, [sys.argv[0]]
+import wf_convert_new as W  # noqa
+sys.argv = _argv
+
+
+class TO(Exception):
+    pass
+
+
+def _h(*_):
+    raise TO('timeout >60s in split_func_tensor')
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--run', required=True)
+    ap.add_argument('--out', required=True)
+    ap.add_argument('--start', type=int, default=0)
+    ap.add_argument('--end', type=int, default=None)
+    a = ap.parse_args()
+    signal.signal(signal.SIGALRM, _h)
+    run = Path(a.run)
+    recs = sorted((json.loads(l) for l in open(run / 'programs.jsonl')), key=lambda r: r['rank'])
+    stats = {'ok': 0, 'convert_failed': 0, 'timeout': 0}
+    with open(a.out, 'w') as f:
+        for r in recs:
+            rank = r['rank']
+            if rank < a.start or (a.end is not None and rank >= a.end):
+                continue
+            code = (run / r['file']).read_text()
+            rec = {'rank': rank, 'file': r['file'], 'opt': r['opt'], 'step': r['step'],
+                   'orig_sha256': hashlib.sha256(code.encode()).hexdigest(), 'triggered_own': r.get('triggered_own')}
+            signal.alarm(60)
+            try:
+                src, mode = W.convert(code, rank)
+                compile(src, r['file'], 'exec')
+                rec.update(source=src, mode=mode, status='ok'); stats['ok'] += 1
+            except BaseException as e:  # noqa
+                if isinstance(e, KeyboardInterrupt):
+                    raise
+                stats['timeout'] += isinstance(e, TO)
+                rec.update(status='convert_failed', error=f'{type(e).__name__}: {e}'[:300],
+                           mode='static' if rank % 2 else 'no_grad_inside'); stats['convert_failed'] += 1
+            finally:
+                signal.alarm(0)
+            f.write(json.dumps(rec) + '\n')
+    man = {'run': str(run.resolve()), 'n_programs': len(recs), 'start': a.start, 'end': a.end, 'stats': stats,
+           'programs_sha256': hashlib.sha256((run / 'programs.jsonl').read_bytes()).hexdigest()}
+    Path(a.out + '.manifest.json').write_text(json.dumps(man, indent=1))
+    print(json.dumps(man))
+
+
+if __name__ == '__main__':
+    main()

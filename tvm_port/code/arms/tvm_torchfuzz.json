@@ -1,0 +1,19 @@
+{
+ "name": "tvm_torchfuzz",
+ "feedback": false,
+ "p_mutate": 0.0,
+ "op_pool": "list:torch.Tensor.view,torch.add,torch.addmm,torch.argsort,torch.bmm,torch.cat,torch.chunk,torch.clamp,torch.cumsum,torch.div,torch.expand,torch.flatten,torch.gather,torch.index_select,torch.matmul,torch.mm,torch.mul,torch.nn.functional.batch_norm,torch.nn.functional.elu,torch.nn.functional.embedding,torch.nn.functional.gelu,torch.nn.functional.group_norm,torch.nn.functional.layer_norm,torch.nn.functional.leaky_relu,torch.nn.functional.linear,torch.nn.functional.multi_head_attention_forward,torch.nn.functional.relu,torch.nn.functional.scaled_dot_product_attention,torch.nn.functional.silu,torch.nn.functional.softmax,torch.reshape,torch.sigmoid,torch.split,torch.squeeze,torch.stack,torch.sub,torch.tanh,torch.unsqueeze",
+ "condition": {
+  "p_native": 1.0,
+  "p_log": 0.0,
+  "max_rank": 3,
+  "max_numel": 4194304
+ },
+ "modes": {
+  "dynamic": 1.0
+ },
+ "worker": "tfk.worker_tvm",
+ "worker_env": {
+  "LD_PRELOAD": "/data1/tzh/conda-envs/forkcert/lib/libstdc++.so.6"
+ }
+}

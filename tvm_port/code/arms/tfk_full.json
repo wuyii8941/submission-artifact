@@ -1,0 +1,31 @@
+{
+ "name": "tfk_full",
+ "feedback": true,
+ "p_mutate": 0.5,
+ "p_probe": 0.5,
+ "op_pool": "full",
+ "source_bandit": true,
+ "source_floor": 0.2,
+ "condition": {
+  "p_native": 0.45,
+  "p_log": 0.35,
+  "max_rank": 4,
+  "max_log2": 14,
+  "max_numel": 4194304,
+  "p_producer": 0.6,
+  "p_opinfo_scale": 0.5
+ },
+ "value_kinds": {
+  "native": 0.5,
+  "integer": 0.2,
+  "near_integer": 0.15,
+  "special": 0.15
+ },
+ "modes": {
+  "static": 0.35,
+  "dynamic": 0.3,
+  "inference": 0.1,
+  "inference_inside": 0.15,
+  "no_grad_inside": 0.1
+ }
+}

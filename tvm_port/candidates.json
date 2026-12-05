@@ -1,0 +1,2477 @@
+[
+ {
+  "mech": "T13_nvrtc_const_as_param",
+  "programs": 5233,
+  "note": "CUDA codegen emits a constant as a kernel parameter name (`int64_t 6` in the signature); no upstream report matches",
+  "reps": [
+   {
+    "id": "1348",
+    "tag": "tf",
+    "stage": "tvm_compile",
+    "key": "nvrtc: expected a \"\u2026\"",
+    "crash_pass": "tirx.LowerIntrin",
+    "inner_frame": "/data1/tzh/tvm_latest/3rdparty/tvm-tirx/python/tvm_tirx/support/nvcc.py",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "dynamic",
+    "n": 3055
+   },
+   {
+    "id": "1765",
+    "tag": "B",
+    "stage": "tvm_compile",
+    "key": "nvrtc: expected a \"\u2026\"",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 835
+   },
+   {
+    "id": "4240",
+    "tag": "ours",
+    "stage": "tvm_compile",
+    "key": "nvrtc: expected a \"\u2026\"",
+    "crash_pass": "tirx.LowerIntrin",
+    "inner_frame": "/data1/tzh/tvm_latest/3rdparty/tvm-tirx/python/tvm_tirx/support/nvcc.py",
+    "error_head": "RuntimeError: NVRTC compilation failed:\ntvm_kernels.cu(85): error: expected a \")\"\n  extern \"C\" __global__ void __launch_bounds__(1024) strided_slice_kernel(float* __restrict__ T_dynamic_strided_slice_with_axes_ptr, float* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v1, int64_t cse_v5, int64_t s31);\n                                                                                                                                                                          ^\n\ntvm_kernels.cu(86): error: expected a \")\"\n  extern \"C\" __global__ void __launch_bounds__(1024) strided_slice1_kernel(float* __restrict__ T_dynamic_strided_slice_with_axes_ptr, float* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v1, int64_t cse_v3, int64_t cse_v6, int64_t s31);\n                                                                                                                                                                           ^\n\ntvm_kernels.cu(87): error: expected a \")\"\n  extern \"C\" __global__ void __launch_bounds__(1024) strided_slice2_kernel(float* __restrict__ T_dynamic_strided_slice_with_axes_ptr, float* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v1, int64_t cse_v3, int64_t cse_v6, int64_t s31);\n                                                                                                                                                                           ^\n\ntvm_kernels.cu(88): error: expected a \")\"\n  extern \"C\" __global__ void __launch_bounds__(1024) strided_slice3_kernel(float* __restrict__ T_dynamic_strided_slice_with_axes_ptr, float* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v1, int64_t cse_v3, int64_t cse_v6, int64_t s31);\n                                                                                                                                                                           ^\n\ntvm_kernels.cu(89): error: expected a \")\"\n  extern \"C\" __global__ void __launch_bounds__(1024) strided_slice4_kernel(float* __restrict__ T_dynamic_strided_slice_with_axes",
+    "wf_pass_input": true,
+    "mode": "dynamic",
+    "n": 759
+   },
+   {
+    "id": "1038",
+    "tag": "D",
+    "stage": "tvm_compile",
+    "key": "nvrtc: expected a \"\u2026\"",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 584
+   }
+  ]
+ },
+ {
+  "mech": "F03_none_len",
+  "programs": 822,
+  "note": "torch importer calls len() on an optional None",
+  "reps": [
+   {
+    "id": "22",
+    "tag": "tf",
+    "stage": "tvm_import",
+    "key": "TypeError: object of type 'NoneType' has no len()",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/python/tvm/relax/frontend/torch/base_fx_graph_translator.py",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 559
+   },
+   {
+    "id": "18",
+    "tag": "B",
+    "stage": "tvm_import",
+    "key": "TypeError: object of type 'NoneType' has no len()",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 172
+   },
+   {
+    "id": "5542",
+    "tag": "ours",
+    "stage": "tvm_import",
+    "key": "TypeError: object of type 'NoneType' has no len()",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/python/tvm/relax/frontend/torch/base_fx_graph_translator.py",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 55
+   },
+   {
+    "id": "133",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "TypeError: object of type 'NoneType' has no len()",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 36
+   }
+  ]
+ },
+ {
+  "mech": "F30_const_device_hash",
+  "programs": 682,
+  "note": "CUDA constants baked by torch.export are kept on device; compiler requires CPU tensors / VM argument device mismatch",
+  "reps": [
+   {
+    "id": "23",
+    "tag": "D",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Check failed: tensor.device().device_type == kDLCPU (# vs. #) : can only hash CPU tensor",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 260
+   },
+   {
+    "id": "6300",
+    "tag": "ours",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Check failed: tensor.device().device_type == kDLCPU (# vs. #) : can only hash CPU tensor",
+    "crash_pass": "AttachGlobalSymbol",
+    "inner_frame": "src/ffi/extra/structural_hash.cc",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "dynamic",
+    "n": 167
+   },
+   {
+    "id": "1311",
+    "tag": "B",
+    "stage": "tvm_run",
+    "key": "ValueError: Mismatched lv#.device_type on argument ## when calling: `take(lv#: Tensor([T.int#(#)], int#), lv#: Tensor([u#], int#), T_take: T",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 63
+   },
+   {
+    "id": "6",
+    "tag": "B",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Check failed: tensor.device().device_type == kDLCPU (# vs. #) : can only hash CPU tensor",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 55
+   }
+  ]
+ },
+ {
+  "mech": "T02_verifymem_gpu_buffer",
+  "programs": 363,
+  "note": "VerifyMemory reports GPU buffers accessed outside a kernel in fused PrimFuncs",
+  "reps": [
+   {
+    "id": "2102",
+    "tag": "D",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Memory verification failed with the following errors: Variable `out_buf` refers to GPU memory, but is accessed outside a GPU k",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 141
+   },
+   {
+    "id": "572",
+    "tag": "ours",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Memory verification failed with the following errors: Variable `out_buf` refers to GPU memory, but is accessed outside a GPU k",
+    "crash_pass": "tirx.VerifyMemory",
+    "inner_frame": "src/tirx/analysis/verify_memory.cc",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "static",
+    "n": 46
+   },
+   {
+    "id": "2021",
+    "tag": "tf",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Memory verification failed with the following errors: Variable `t_#` refers to GPU memory, but is accessed outside a GPU kerne",
+    "crash_pass": "tirx.VerifyMemory",
+    "inner_frame": "src/tirx/analysis/verify_memory.cc",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "dynamic",
+    "n": 30
+   },
+   {
+    "id": "2656",
+    "tag": "D",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Memory verification failed with the following errors: Variable `lv#` refers to GPU memory, but is accessed outside a GPU kerne",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 26
+   }
+  ]
+ },
+ {
+  "mech": "F02_floordiv_array_int",
+  "programs": 240,
+  "note": "FloorDiv used where Array<int> is required (symbolic-shape import)",
+  "reps": [
+   {
+    "id": "4675",
+    "tag": "ours",
+    "stage": "tvm_import",
+    "key": "TypeError: Cannot convert from type `Array[index #: prim.FloorDiv]` to `Array<int>`",
+    "crash_pass": null,
+    "inner_frame": "python/tvm_ffi/cython/function.pxi",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 124
+   },
+   {
+    "id": "1055",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "TypeError: Cannot convert from type `Array[index #: prim.FloorDiv]` to `Array<int>`",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 116
+   }
+  ]
+ },
+ {
+  "mech": "F04_op_call_missing_ty",
+  "programs": 201,
+  "note": "importer builds relax op calls with T.Missing type under symbolic shapes",
+  "reps": [
+   {
+    "id": "5291",
+    "tag": "tf",
+    "stage": "tvm_import",
+    "key": "TypeError: ir.Op(loc=UnknownLoc(), ty=T.Missing(), index=#, name=\"\u2026\", doc=\"\u2026\", args_info=(ir.ArgumentInfo(name=\"\u2026\", doc=\"\u2026\"), ir.ArgumentInf",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/op/nn/nn.cc",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 34
+   },
+   {
+    "id": "7841",
+    "tag": "ours",
+    "stage": "tvm_import",
+    "key": "TypeError: ir.Op(loc=UnknownLoc(), ty=T.Missing(), index=#, name=\"\u2026\", doc=\"\u2026\", args_info=(ir.ArgumentInfo(name=\"\u2026\", doc=\"\u2026\"),), attrs_type_k",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/op/nn/../op_common.h",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 33
+   },
+   {
+    "id": "2631",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "ValueError: In ir.Op(loc=UnknownLoc(), ty=T.Missing(), index=#, name=\"\u2026\", doc=\"\u2026\", args_info=(ir.ArgumentInfo(name=\"\u2026\", doc=\"\u2026\"),), attrs_ty",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 21
+   },
+   {
+    "id": "5533",
+    "tag": "tf",
+    "stage": "tvm_import",
+    "key": "ValueError: In ir.Op(loc=UnknownLoc(), ty=T.Missing(), index=#, name=\"\u2026\", doc=\"\u2026\", args_info=(ir.ArgumentInfo(name=\"\u2026\", doc=\"\u2026\"),), attrs_ty",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/op/op_common.cc",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 19
+   }
+  ]
+ },
+ {
+  "mech": "F05_broadcast_primtype",
+  "programs": 131,
+  "note": "broadcast_to receives a PrimType instead of a Tensor",
+  "reps": [
+   {
+    "id": "2359",
+    "tag": "B",
+    "stage": "tvm_import",
+    "key": "TypeError: broadcast_to requires the input data to be Tensor. However, the given one is ir.PrimType",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 57
+   },
+   {
+    "id": "2097",
+    "tag": "tf",
+    "stage": "tvm_import",
+    "key": "TypeError: broadcast_to requires the input data to be Tensor. However, the given one is ir.PrimType",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/op/tensor/manipulate.cc",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 36
+   },
+   {
+    "id": "88",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "TypeError: broadcast_to requires the input data to be Tensor. However, the given one is ir.PrimType",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 27
+   },
+   {
+    "id": "4086",
+    "tag": "ours",
+    "stage": "tvm_import",
+    "key": "TypeError: broadcast_to requires the input data to be Tensor. However, the given one is ir.PrimType",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/op/tensor/manipulate.cc",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 11
+   }
+  ]
+ },
+ {
+  "mech": "F14_shapeexpr_args",
+  "programs": 119,
+  "note": "ShapeExpr constructed with mismatched argument types",
+  "reps": [
+   {
+    "id": "1762",
+    "tag": "B",
+    "stage": "tvm_import",
+    "key": "TypeError: Mismatched type on argument ## when calling: `ir.Call(#: Optional<ir.Type>, #: ir.Expr, #: Array<ir.Expr>, #: Optional<ir.Attrs>,",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 50
+   },
+   {
+    "id": "2461",
+    "tag": "tf",
+    "stage": "tvm_import",
+    "key": "TypeError: Mismatched type on argument ## when calling: `ir.Call(#: Optional<ir.Type>, #: ir.Expr, #: Array<ir.Expr>, #: Optional<ir.Attrs>,",
+    "crash_pass": null,
+    "inner_frame": "python/tvm_ffi/cython/error.pxi",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 29
+   },
+   {
+    "id": "2237",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "TypeError: Mismatched type on argument ## when calling: `relax.ShapeExpr(#: Array<ir.PrimExpr>, #: ir.Location) -> relax.expr.ShapeExpr`. Ex",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 12
+   },
+   {
+    "id": "6",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "TypeError: Mismatched type on argument ## when calling: `ir.Call(#: Optional<ir.Type>, #: ir.Expr, #: Array<ir.Expr>, #: Optional<ir.Attrs>,",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 10
+   }
+  ]
+ },
+ {
+  "mech": "T14_nvrtc_ident_undefined",
+  "programs": 104,
+  "note": "generated CUDA kernel references an identifier not declared",
+  "reps": [
+   {
+    "id": "8662",
+    "tag": "tf",
+    "stage": "tvm_compile",
+    "key": "nvrtc: identifier \"\u2026\" is undefined",
+    "crash_pass": "tirx.LowerIntrin",
+    "inner_frame": "/data1/tzh/tvm_latest/3rdparty/tvm-tirx/python/tvm_tirx/support/nvcc.py",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "dynamic",
+    "n": 75
+   },
+   {
+    "id": "9343",
+    "tag": "ours",
+    "stage": "tvm_compile",
+    "key": "nvrtc: identifier \"\u2026\" is undefined",
+    "crash_pass": "tirx.LowerIntrin",
+    "inner_frame": "/data1/tzh/tvm_latest/3rdparty/tvm-tirx/python/tvm_tirx/support/nvcc.py",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "static",
+    "n": 15
+   },
+   {
+    "id": "460",
+    "tag": "D",
+    "stage": "tvm_compile",
+    "key": "nvrtc: identifier \"\u2026\" is undefined",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 11
+   },
+   {
+    "id": "3314",
+    "tag": "B",
+    "stage": "tvm_compile",
+    "key": "nvrtc: identifier \"\u2026\" is undefined",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 3
+   }
+  ]
+ },
+ {
+  "mech": "T18_divzero_const",
+  "programs": 80,
+  "note": "constant folding / sorting hits a zero divisor",
+  "reps": [
+   {
+    "id": "1286",
+    "tag": "tf",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Check failed: pb->value != # (# vs. #) : Divide by zero",
+    "crash_pass": "s_tir.StmtSimplify",
+    "inner_frame": "include/tvm/ir/prim/const_fold.h",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "dynamic",
+    "n": 19
+   },
+   {
+    "id": "1600",
+    "tag": "D",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Check failed: pb->value != # (# vs. #) : Divide by zero",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 18
+   },
+   {
+    "id": "1837",
+    "tag": "D",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Check failed: fb->value != # (# vs. #) : Divide by zero",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 11
+   },
+   {
+    "id": "1946",
+    "tag": "ours",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Check failed: pb->value != # (# vs. #) : Divide by zero",
+    "crash_pass": "DispatchSortScan",
+    "inner_frame": "include/tvm/ir/prim/const_fold.h",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "static",
+    "n": 10
+   }
+  ]
+ },
+ {
+  "mech": "F15_int_cast",
+  "programs": 62,
+  "note": "int() on an importer-side object that is not numeric",
+  "reps": [
+   {
+    "id": "2387",
+    "tag": "tf",
+    "stage": "tvm_import",
+    "key": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/python/tvm/relax/frontend/torch/exported_program_translator.py",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 25
+   },
+   {
+    "id": "1769",
+    "tag": "B",
+    "stage": "tvm_import",
+    "key": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 13
+   },
+   {
+    "id": "1774",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 11
+   },
+   {
+    "id": "9358",
+    "tag": "ours",
+    "stage": "tvm_import",
+    "key": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/python/tvm/relax/frontend/torch/exported_program_translator.py",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 9
+   }
+  ]
+ },
+ {
+  "mech": "F13_gather_axis",
+  "programs": 54,
+  "note": "GatherElements axis out of range",
+  "reps": [
+   {
+    "id": "2307",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "ValueError: GatherElements requires axis to be within the input dimension range [#, -#]. However, the given axis is #",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 35
+   },
+   {
+    "id": "3750",
+    "tag": "tf",
+    "stage": "tvm_import",
+    "key": "ValueError: GatherElements requires axis to be within the input dimension range [#, -#]. However, the given axis is #",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/op/tensor/manipulate.cc",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 8
+   },
+   {
+    "id": "1516",
+    "tag": "B",
+    "stage": "tvm_import",
+    "key": "ValueError: GatherElements requires axis to be within the input dimension range [#, -#]. However, the given axis is #",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 5
+   },
+   {
+    "id": "2109",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "ValueError: GatherElements requires axis to be within the input dimension range [#, -#]. However, the given axis is -#",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 4
+   }
+  ]
+ },
+ {
+  "mech": "F16_strides",
+  "programs": 50,
+  "note": "strides list has the wrong length",
+  "reps": [
+   {
+    "id": "2239",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "RuntimeError: strides must contain # values",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 42
+   },
+   {
+    "id": "6536",
+    "tag": "ours",
+    "stage": "tvm_import",
+    "key": "RuntimeError: strides must contain # values",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/python/tvm/relax/op/nn/nn.py",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 8
+   }
+  ]
+ },
+ {
+  "mech": "F17_index_bounds",
+  "programs": 48,
+  "note": "index/offset out of range or integer overflow during import",
+  "reps": [
+   {
+    "id": "5487",
+    "tag": "tf",
+    "stage": "tvm_import",
+    "key": "OverflowError: Python integer # out of bounds for int#",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/python/tvm/relax/expr.py",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 11
+   },
+   {
+    "id": "490",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "IndexError: Index # out of bounds #",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 9
+   },
+   {
+    "id": "9044",
+    "tag": "ours",
+    "stage": "tvm_import",
+    "key": "IndexError: Index # out of bounds #",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/3rdparty/tvm-tirx/3rdparty/tvm-ffi/include/tvm/ffi/container/seq_base.h",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 8
+   },
+   {
+    "id": "1720",
+    "tag": "tf",
+    "stage": "tvm_import",
+    "key": "OverflowError: Python integer -# out of bounds for int#",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/python/tvm/relax/expr.py",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 6
+   }
+  ]
+ },
+ {
+  "mech": "T15_nvrtc_other",
+  "programs": 39,
+  "note": "other NVRTC codegen failures",
+  "reps": [
+   {
+    "id": "648",
+    "tag": "ours",
+    "stage": "tvm_compile",
+    "key": "nvrtc: ?",
+    "crash_pass": "tirx.LowerIntrin",
+    "inner_frame": "/data1/tzh/tvm_latest/3rdparty/tvm-tirx/python/tvm_tirx/support/nvcc.py",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "dynamic",
+    "n": 20
+   },
+   {
+    "id": "8649",
+    "tag": "tf",
+    "stage": "tvm_compile",
+    "key": "nvrtc: ?",
+    "crash_pass": "tirx.LowerIntrin",
+    "inner_frame": "/data1/tzh/tvm_latest/3rdparty/tvm-tirx/python/tvm_tirx/support/nvcc.py",
+    "error_head": "RuntimeError: NVRTC compilation failed:\ntvm_kernels.cu(153): warning #1046-D: floating-point value cannot be represented exactly\n      half cse_v3 = ((__float2half_rn(0x1.9884533d43651p-1f/*7.978846e-01*/) * (__float2half_rn(-0x1.b9p+0f/*-1.722656e+00*/) - __float2half_rn(0x1p+0f/*1.000000e+00*/))) * (__float2half_rn(0x1p+0f/*1.000000e+00*/) + ((__float2half_rn(0x1.6e4e26d4801f7p-5f/*4.471500e-02*/) * (__float2half_rn(-0x1.b9p+0f/*-1.722656e+00*/) - __float2half_rn(0x1p+0f/*1.000000e+00*/))) * (__float2half_rn(-0x1.b9p+0f/*-1.722656e+00*/) - __float2half_rn(0x1p+0f/*1.000000e+00*/)))));\n                                      ^\n\nRemark: The warnings can be suppressed with \"-diag-suppress <warning-number>\"\n\ntvm_kernels.cu(153): warning #1046-D: floating-point value cannot be represented exactly\n      half cse_v3 = ((__float2half_rn(0x1.9884533d43651p-1f/*7.978846e-01*/) * (__float2half_rn(-0x1.b9p+0f/*-1.722656e+00*/) - __float2half_rn(0x1p+0f/*1.000000e+00*/))) * (__float2half_rn(0x1p+0f/*1.000000e+00*/) + ((__float2half_rn(0x1.6e4e26d4801f7p-5f/*4.471500e-02*/) * (__float2half_rn(-0x1.b9p+0f/*-1.722656e+00*/) - __float2half_rn(0x1p+0f/*1.000000e+00*/))) * (__float2half_rn(-0x1.b9p+0f/*-1.722656e+00*/) - __float2half_rn(0x1p+0f/*1.000000e+00*/)))));\n                                                                                                                                                                                                                                           ^\n\ntvm_kernels.cu(154): warning #1046-D: floating-point value cannot be represented exactly\n      T_multiply_intermediate_1_2_ptr[0] = (((float)((__float2half_rn(0x1p-1f/*5.000000e-01*/) * ((__float2half_rn(0x1p-1f/*5.000000e-01*/) * (__float2half_rn(-0x1.b9p+0f/*-1.722656e+00*/) - __float2half_rn(0x1p+0f/*1.000000e+00*/))) * (__float2half_rn(0x1p+0f/*1.000000e+00*/) + htanh(((__float2half_rn(0x1.9884533d43651p-1f/*7.978846e-01*/) * (__float2half_rn(-0x1.b9p+0f/*-1.722656e+00*/) - __float2hal",
+    "wf_pass_input": true,
+    "mode": "dynamic",
+    "n": 7
+   },
+   {
+    "id": "3336",
+    "tag": "B",
+    "stage": "tvm_compile",
+    "key": "nvrtc: ?",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 7
+   },
+   {
+    "id": "1815",
+    "tag": "D",
+    "stage": "tvm_compile",
+    "key": "nvrtc: ?",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 5
+   }
+  ]
+ },
+ {
+  "mech": "F19_index_broadcast",
+  "programs": 39,
+  "note": "index tensor shapes not broadcastable",
+  "reps": [
+   {
+    "id": "2141",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "ValueError: index_tensor: cannot broadcast index shapes. Mismatch at axis #: T.int#(#) vs T.int#(#)",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 29
+   },
+   {
+    "id": "2065",
+    "tag": "ours",
+    "stage": "tvm_import",
+    "key": "ValueError: index_tensor: cannot broadcast index shapes. Mismatch at axis #: T.int#(#) vs T.int#(#)",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/op/tensor/manipulate.cc",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 10
+   }
+  ]
+ },
+ {
+  "mech": "F06_reshape_symbolic",
+  "programs": 38,
+  "note": "Reshape with -1 needs a known input shape",
+  "reps": [
+   {
+    "id": "5419",
+    "tag": "ours",
+    "stage": "tvm_import",
+    "key": "RuntimeError: Check failed: (data_ty->shape.has_value()) is false: Reshape expects the input tensor to have known shape when there is some d",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/op/tensor/manipulate.cc",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 26
+   },
+   {
+    "id": "2749",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "RuntimeError: Check failed: (data_ty->shape.has_value()) is false: Reshape expects the input tensor to have known shape when there is some d",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 9
+   },
+   {
+    "id": "7210",
+    "tag": "tf",
+    "stage": "tvm_import",
+    "key": "RuntimeError: Check failed: (data_ty->shape.has_value()) is false: Reshape expects the input tensor to have known shape when there is some d",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/op/tensor/manipulate.cc",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 3
+   }
+  ]
+ },
+ {
+  "mech": "F10_reshape_convert",
+  "programs": 34,
+  "note": "new shape not convertible from old shape",
+  "reps": [
+   {
+    "id": "338",
+    "tag": "tf",
+    "stage": "tvm_import",
+    "key": "ValueError: Reshape expects the new shape to be convertible from the old shape. However, the old shape is R.shape([]), with product T.int#(#",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/op/tensor/manipulate.cc",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 26
+   },
+   {
+    "id": "2308",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "ValueError: Reshape expects the new shape to be convertible from the old shape. However, the old shape is R.shape([#]), with product T.int#(",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 4
+   },
+   {
+    "id": "356",
+    "tag": "B",
+    "stage": "tvm_import",
+    "key": "ValueError: Reshape expects the new shape to be convertible from the old shape. However, the old shape is R.shape([]), with product T.int#(#",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 2
+   },
+   {
+    "id": "7264",
+    "tag": "ours",
+    "stage": "tvm_import",
+    "key": "ValueError: Reshape expects the new shape to be convertible from the old shape. However, the old shape is R.shape([#]), with product T.int#(",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/op/tensor/manipulate.cc",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "T24_vmshape_slot",
+  "programs": 33,
+  "note": "VM shape lowering leaves a slot uncomputed",
+  "reps": [
+   {
+    "id": "9273",
+    "tag": "tf",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Check failed: (slot->value_computed) is false: PrimExpr _local_scalar_dense_dim in function Module.main has not been computed",
+    "crash_pass": "VMShapeLower",
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/backend/vm/vm_shape_lower.cc",
+    "error_head": null,
+    "wf_pass_input": false,
+    "mode": "dynamic",
+    "n": 28
+   },
+   {
+    "id": "7605",
+    "tag": "ours",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Check failed: (slot->value_computed) is false: PrimExpr _local_scalar_dense_dim in function Module.main has not been computed",
+    "crash_pass": "VMShapeLower",
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/backend/vm/vm_shape_lower.cc",
+    "error_head": null,
+    "wf_pass_input": false,
+    "mode": "static",
+    "n": 2
+   },
+   {
+    "id": "1921",
+    "tag": "tf",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Check failed: (slot->value_computed) is false: PrimExpr _local_scalar_dense_#_dim in function Module.main has not been compute",
+    "crash_pass": "VMShapeLower",
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/backend/vm/vm_shape_lower.cc",
+    "error_head": null,
+    "wf_pass_input": false,
+    "mode": "dynamic",
+    "n": 1
+   },
+   {
+    "id": "9052",
+    "tag": "B",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Check failed: (slot->value_computed) is false: PrimExpr _local_scalar_dense_dim in function Module.main has not been computed",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "F25_broadcast_shape",
+  "programs": 30,
+  "note": "input shape not broadcastable to target",
+  "reps": [
+   {
+    "id": "5046",
+    "tag": "tf",
+    "stage": "tvm_import",
+    "key": "ValueError: broadcast_to expects the input tensor shape is broadcastable to the target shape. The target shape at dim # is T.int#(#) while t",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/op/tensor/manipulate.cc",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 16
+   },
+   {
+    "id": "1620",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "ValueError: broadcast_to expects the input tensor shape is broadcastable to the target shape. The target shape at dim # is T.int#(#) while t",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 8
+   },
+   {
+    "id": "8742",
+    "tag": "ours",
+    "stage": "tvm_import",
+    "key": "ValueError: broadcast_to expects the input tensor shape is broadcastable to the target shape. The target shape at dim # is T.int#(#) while t",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/op/tensor/manipulate.cc",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 5
+   },
+   {
+    "id": "8430",
+    "tag": "B",
+    "stage": "tvm_import",
+    "key": "ValueError: broadcast_to expects the input tensor shape is broadcastable to the target shape. The target shape at dim # is T.int#(#) while t",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "T38_legalize_gather_0dim",
+  "programs": 27,
+  "note": "GatherElements with 0-dim indices rejected",
+  "reps": [
+   {
+    "id": "5956",
+    "tag": "tf",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Check failed: indices_dim_i >= # (# vs. #) :",
+    "crash_pass": "LegalizeOps",
+    "inner_frame": "/data1/tzh/tvm_latest/include/tvm/topi/transform.h",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "dynamic",
+    "n": 19
+   },
+   {
+    "id": "324",
+    "tag": "D",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Check failed: indices_dim_i >= # (# vs. #) :",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 6
+   },
+   {
+    "id": "6707",
+    "tag": "B",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Check failed: indices_dim_i >= # (# vs. #) :",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "mech": "T12_dlight_dom_nothing",
+  "programs": 21,
+  "note": "dlight fuses an iterator with an empty domain",
+  "reps": [
+   {
+    "id": "1649",
+    "tag": "D",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Check failed: (!info.dom.IsNothing()) is false:",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 11
+   },
+   {
+    "id": "3069",
+    "tag": "ours",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Check failed: (!info.dom.IsNothing()) is false:",
+    "crash_pass": "ApplyDefaultSchedule",
+    "inner_frame": "/data1/tzh/tvm_latest/src/s_tir/schedule/primitive/compute_at.cc",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "static",
+    "n": 9
+   },
+   {
+    "id": "9632",
+    "tag": "B",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Check failed: (!info.dom.IsNothing()) is false:",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "F22_opaque_pyobject",
+  "programs": 20,
+  "note": "OpaquePyObject where an Array is expected",
+  "reps": [
+   {
+    "id": "1041",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "TypeError: Cannot convert from type `Array[index #: ffi.OpaquePyObject]` to `Optional<Array<int>>`",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 8
+   },
+   {
+    "id": "5461",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "TypeError: Cannot convert from type `Array[index #: ffi.OpaquePyObject]` to `Array<int>`",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 5
+   },
+   {
+    "id": "7865",
+    "tag": "ours",
+    "stage": "tvm_import",
+    "key": "TypeError: Cannot convert from type `Array[index #: ffi.OpaquePyObject]` to `Optional<Array<int>>`",
+    "crash_pass": null,
+    "inner_frame": "python/tvm_ffi/cython/function.pxi",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 4
+   },
+   {
+    "id": "3035",
+    "tag": "ours",
+    "stage": "tvm_import",
+    "key": "TypeError: Cannot convert from type `Array[index #: ffi.OpaquePyObject]` to `Array<int>`",
+    "crash_pass": null,
+    "inner_frame": "python/tvm_ffi/cython/function.pxi",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 3
+   }
+  ]
+ },
+ {
+  "mech": "F27_concat_ndim",
+  "programs": 19,
+  "note": "Concat with mismatched ndim",
+  "reps": [
+   {
+    "id": "6048",
+    "tag": "tf",
+    "stage": "tvm_import",
+    "key": "ValueError: Concat expects all input tensors to have same ndim. However, the input contains tensors with ndim # and #",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/op/tensor/manipulate.cc",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 13
+   },
+   {
+    "id": "5479",
+    "tag": "ours",
+    "stage": "tvm_import",
+    "key": "ValueError: Concat expects all input tensors to have same ndim. However, the input contains tensors with ndim # and #",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/op/tensor/manipulate.cc",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 3
+   },
+   {
+    "id": "103",
+    "tag": "B",
+    "stage": "tvm_import",
+    "key": "ValueError: Concat expects all input tensors to have same ndim. However, the input contains tensors with ndim # and #",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 2
+   },
+   {
+    "id": "6220",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "ValueError: Concat expects all input tensors to have same ndim. However, the input contains tensors with ndim # and #",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "F40_gather_rank",
+  "programs": 18,
+  "note": "GatherElements with rank mismatch (0-dim indices)",
+  "reps": [
+   {
+    "id": "7752",
+    "tag": "tf",
+    "stage": "tvm_import",
+    "key": "ValueError: GatherElements requires data and indices to have the same rank. However, data rank is # while indices rank is #",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/op/tensor/manipulate.cc",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 12
+   },
+   {
+    "id": "1466",
+    "tag": "B",
+    "stage": "tvm_import",
+    "key": "ValueError: GatherElements requires data and indices to have the same rank. However, data rank is # while indices rank is #",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 4
+   },
+   {
+    "id": "9801",
+    "tag": "tf",
+    "stage": "tvm_compile",
+    "key": "ValueError: GatherElements requires data and indices to have the same rank. However, data rank is # while indices rank is #",
+    "crash_pass": "LegalizeOps",
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/op/tensor/manipulate.cc",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "dynamic",
+    "n": 1
+   },
+   {
+    "id": "45",
+    "tag": "B",
+    "stage": "tvm_compile",
+    "key": "ValueError: GatherElements requires data and indices to have the same rank. However, data rank is # while indices rank is #",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "T40_dispatch_sort_indexerror",
+  "programs": 16,
+  "note": "sort/scan scheduling index error",
+  "reps": [
+   {
+    "id": "117",
+    "tag": "D",
+    "stage": "tvm_compile",
+    "key": "IndexError: list index out of range",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 11
+   },
+   {
+    "id": "6260",
+    "tag": "tf",
+    "stage": "tvm_compile",
+    "key": "IndexError: list index out of range",
+    "crash_pass": "DispatchSortScan",
+    "inner_frame": "/data1/tzh/tvm_latest/python/tvm/topi/utils.py",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "dynamic",
+    "n": 2
+   },
+   {
+    "id": "387",
+    "tag": "B",
+    "stage": "tvm_compile",
+    "key": "IndexError: list index out of range",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 2
+   },
+   {
+    "id": "5079",
+    "tag": "ours",
+    "stage": "tvm_compile",
+    "key": "IndexError: list index out of range",
+    "crash_pass": "DispatchSortScan",
+    "inner_frame": "/data1/tzh/tvm_latest/python/tvm/topi/utils.py",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "static",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "F24_var_value",
+  "programs": 14,
+  "note": "importer reads .value on a Var",
+  "reps": [
+   {
+    "id": "1658",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "AttributeError: 'Var' object has no attribute 'value'",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 7
+   },
+   {
+    "id": "445",
+    "tag": "ours",
+    "stage": "tvm_import",
+    "key": "AttributeError: 'Var' object has no attribute 'value'",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/3rdparty/tvm-tirx/python/tvm_tirx/ir/expr.py",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 6
+   },
+   {
+    "id": "7574",
+    "tag": "B",
+    "stage": "tvm_import",
+    "key": "AttributeError: 'Var' object has no attribute 'value'",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "F09_matmul_scalar",
+  "programs": 13,
+  "note": "Matmul operands must not be scalar",
+  "reps": [
+   {
+    "id": "5361",
+    "tag": "tf",
+    "stage": "tvm_import",
+    "key": "ValueError: Matmul operands must not be scalar. However, the expression R.matmul(lv#, lv#, out_dtype=\"\u2026\") has a LHS of lv# with type R.Tenso",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/op/tensor/linear_algebra.cc",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 3
+   },
+   {
+    "id": "9068",
+    "tag": "tf",
+    "stage": "tvm_import",
+    "key": "ValueError: Matmul operands must not be scalar. However, the expression R.matmul(lv#, lv#, out_dtype=\"\u2026\") has a RHS of lv# with type R.Tenso",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/op/tensor/linear_algebra.cc",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 3
+   },
+   {
+    "id": "4428",
+    "tag": "tf",
+    "stage": "tvm_import",
+    "key": "ValueError: Matmul operands must not be scalar. However, the expression R.matmul(lv, lv#, out_dtype=\"\u2026\") has a LHS of lv with type R.Tensor(",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/op/tensor/linear_algebra.cc",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 2
+   },
+   {
+    "id": "9239",
+    "tag": "tf",
+    "stage": "tvm_import",
+    "key": "ValueError: Matmul operands must not be scalar. However, the expression R.matmul(lv, lv#, out_dtype=\"\u2026\") has a RHS of lv# with type R.Tensor",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/op/tensor/linear_algebra.cc",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "mech": "F21_padding",
+  "programs": 13,
+  "note": "padding list length mismatch",
+  "reps": [
+   {
+    "id": "10",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "RuntimeError: padding must contain # values",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 12
+   },
+   {
+    "id": "8150",
+    "tag": "ours",
+    "stage": "tvm_import",
+    "key": "RuntimeError: padding must contain # values",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/python/tvm/relax/op/nn/nn.py",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "F44_importer_param_shape_none",
+  "programs": 13,
+  "note": "\u52a8\u6001\u5f62\u72b6\u4e0b importer \u76f4\u63a5\u53d6\u53c2\u6570\u5f20\u91cf\u7684 .ty.shape\uff08\u4e3a None\uff09\uff1aembedding\uff08exported_program_translator.py:1524\uff09\u4e0e batch_norm\uff08:138\uff09\u4e24\u5904",
+  "reps": [
+   {
+    "id": "2392",
+    "tag": "B",
+    "stage": "tvm_import",
+    "key": "AttributeError: 'NoneType' object has no attribute 'values'",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 11
+   },
+   {
+    "id": "2679",
+    "tag": "B",
+    "stage": "tvm_import",
+    "key": "TypeError: 'NoneType' object is not subscriptable",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 1
+   },
+   {
+    "id": "1636",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "TypeError: 'NoneType' object is not subscriptable",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "F23_var_array_int",
+  "programs": 10,
+  "note": "Array<Var> where Array<int> is required",
+  "reps": [
+   {
+    "id": "1118",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "TypeError: Cannot convert from type `Array[index #: ir.Var]` to `Array<int>`",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 6
+   },
+   {
+    "id": "1915",
+    "tag": "ours",
+    "stage": "tvm_import",
+    "key": "TypeError: Cannot convert from type `Array[index #: ir.Var]` to `Array<int>`",
+    "crash_pass": null,
+    "inner_frame": "python/tvm_ffi/cython/function.pxi",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 2
+   },
+   {
+    "id": "656",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "TypeError: Cannot convert from type `Array[index #: prim.Sub]` to `Array<int>`",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "mech": "T12c_dlight_python_bool",
+  "programs": 10,
+  "note": "dlight evaluates an Expr as a Python bool",
+  "reps": [
+   {
+    "id": "2828",
+    "tag": "D",
+    "stage": "tvm_compile",
+    "key": "ValueError: Cannot use and / or / not operator to Expr, hint: use tvm_tirx.ir.prim.all / tvm_tirx.ir.prim.any, if it is None checking, use n",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 5
+   },
+   {
+    "id": "3641",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "ValueError: Cannot use and / or / not operator to Expr, hint: use tvm_tirx.ir.prim.all / tvm_tirx.ir.prim.any, if it is None checking, use n",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 3
+   },
+   {
+    "id": "6533",
+    "tag": "ours",
+    "stage": "tvm_compile",
+    "key": "ValueError: Cannot use and / or / not operator to Expr, hint: use tvm_tirx.ir.prim.all / tvm_tirx.ir.prim.any, if it is None checking, use n",
+    "crash_pass": "ApplyDefaultSchedule",
+    "inner_frame": "/data1/tzh/tvm_latest/3rdparty/tvm-tirx/python/tvm_tirx/ir/expr.py",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "dynamic",
+    "n": 1
+   },
+   {
+    "id": "4894",
+    "tag": "B",
+    "stage": "tvm_import",
+    "key": "ValueError: Cannot use and / or / not operator to Expr, hint: use tvm_tirx.ir.prim.all / tvm_tirx.ir.prim.any, if it is None checking, use n",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "F45_slice_scatter_dtype",
+  "programs": 10,
+  "note": "slice \u8d4b\u503c\u4e2d data \u4e0e src dtype \u4e0d\u540c\uff08fp32 vs fp16\uff09\u65f6 importer \u76f4\u63a5\u62d2\u7edd\uff0ctorch \u4f1a\u505a\u7c7b\u578b\u63d0\u5347",
+  "reps": [
+   {
+    "id": "3001",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "TypeError: SliceScatter op requires the input data to have the same type as src. However, the given types are data: T.float#, src: T.float#",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 10
+   }
+  ]
+ },
+ {
+  "mech": "T26_staticplan_small_overlap",
+  "programs": 8,
+  "note": "constant-range check in StaticPlanBlockMemory",
+  "reps": [
+   {
+    "id": "8892",
+    "tag": "ours",
+    "stage": "tvm_compile",
+    "key": "ValueError: Check failed: (small.has_value() && (bits == # || (*small >= -(int#_t{#} << (bits - #)) && *small < (int#_t{#} << (bits - #)))))",
+    "crash_pass": "StaticPlanBlockMemory",
+    "inner_frame": "src/ir/expr.cc",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "dynamic",
+    "n": 5
+   },
+   {
+    "id": "2896",
+    "tag": "D",
+    "stage": "tvm_compile",
+    "key": "ValueError: Check failed: (small.has_value() && (bits == # || (*small >= -(int#_t{#} << (bits - #)) && *small < (int#_t{#} << (bits - #)))))",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 3
+   }
+  ]
+ },
+ {
+  "mech": "T20_legalize_const_int",
+  "programs": 8,
+  "note": "LegalizeOps expects a constant int",
+  "reps": [
+   {
+    "id": "1601",
+    "tag": "D",
+    "stage": "tvm_compile",
+    "key": "ValueError: Expect value to be constant int",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 5
+   },
+   {
+    "id": "6607",
+    "tag": "ours",
+    "stage": "tvm_compile",
+    "key": "ValueError: Expect value to be constant int",
+    "crash_pass": "LegalizeOps",
+    "inner_frame": "/data1/tzh/tvm_latest/python/tvm/topi/utils.py",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "dynamic",
+    "n": 3
+   }
+  ]
+ },
+ {
+  "mech": "F41_none_size",
+  "programs": 8,
+  "note": "None.size() while translating guards",
+  "reps": [
+   {
+    "id": "876",
+    "tag": "B",
+    "stage": "tvm_import",
+    "key": "AttributeError: 'NoneType' object has no attribute 'size'",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 5
+   },
+   {
+    "id": "7785",
+    "tag": "tf",
+    "stage": "tvm_import",
+    "key": "AttributeError: 'NoneType' object has no attribute 'size'",
+    "crash_pass": null,
+    "inner_frame": "<string>",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 3
+   }
+  ]
+ },
+ {
+  "mech": "F26_broadcast_ndim",
+  "programs": 8,
+  "note": "broadcast target has too few dims",
+  "reps": [
+   {
+    "id": "2192",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "ValueError: broadcast_to expects the input shape to have the number of ndim at least as the input tensor's. However, the given tensor has nd",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 6
+   },
+   {
+    "id": "5615",
+    "tag": "ours",
+    "stage": "tvm_import",
+    "key": "ValueError: broadcast_to expects the input shape to have the number of ndim at least as the input tensor's. However, the given tensor has nd",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/op/tensor/manipulate.cc",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "mech": "F20_value_scalar",
+  "programs": 8,
+  "note": "value must be scalar or Tensor",
+  "reps": [
+   {
+    "id": "2007",
+    "tag": "B",
+    "stage": "tvm_import",
+    "key": "ValueError: value has to be scalar or Tensor",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 7
+   },
+   {
+    "id": "69",
+    "tag": "ours",
+    "stage": "tvm_import",
+    "key": "ValueError: value has to be scalar or Tensor",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/python/tvm/relax/expr.py",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "T22_legalize_momentum",
+  "programs": 7,
+  "note": "batch-norm momentum outside [0,1] rejected (torch accepts)",
+  "reps": [
+   {
+    "id": "1734",
+    "tag": "D",
+    "stage": "tvm_compile",
+    "key": "AssertionError: the valid momentum range is [#, #].",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 5
+   },
+   {
+    "id": "7165",
+    "tag": "ours",
+    "stage": "tvm_compile",
+    "key": "AssertionError: the valid momentum range is [#, #].",
+    "crash_pass": "LegalizeOps",
+    "inner_frame": "/data1/tzh/tvm_latest/python/tvm/topi/nn/batch_norm.py",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "static",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "mech": "F47_gather_elements_int64",
+  "programs": 6,
+  "note": "importer \u8981\u6c42 GatherElements \u7684 indices \u5fc5\u987b\u662f int64\uff0ctorch \u63a5\u53d7 int32/uint8 \u5e76\u5728\u5185\u90e8\u8f6c\u6362",
+  "reps": [
+   {
+    "id": "4897",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "TypeError: GatherElements requires the input indices to have int# dtype. However, the given indices dtype is T.uint#",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 6
+   }
+  ]
+ },
+ {
+  "mech": "F11_storage_offset_symbolic",
+  "programs": 5,
+  "note": "storage_offset() on a symbolic tensor",
+  "reps": [
+   {
+    "id": "2080",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "RuntimeError: Cannot call storage_offset() on tensor with symbolic sizes/strides",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 3
+   },
+   {
+    "id": "2667",
+    "tag": "ours",
+    "stage": "tvm_import",
+    "key": "RuntimeError: Cannot call storage_offset() on tensor with symbolic sizes/strides",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/new_experiments/tvm_port/rootcause/triage_cluster.py",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "mech": "T35_legalize_equalcheck_shape",
+  "programs": 5,
+  "note": "shape equality check fails in LegalizeOps",
+  "reps": [
+   {
+    "id": "2706",
+    "tag": "D",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Check failed: (topi::detail::EqualCheck(output_shape[i], bh.common_shape[i])) is false:",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 3
+   },
+   {
+    "id": "3107",
+    "tag": "ours",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Check failed: (topi::detail::EqualCheck(output_shape[i], bh.common_shape[i])) is false:",
+    "crash_pass": "LegalizeOps",
+    "inner_frame": "/data1/tzh/tvm_latest/include/tvm/topi/broadcast.h",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "dynamic",
+    "n": 1
+   },
+   {
+    "id": "2458",
+    "tag": "B",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Check failed: (topi::detail::EqualCheck(output_shape[i], bh.common_shape[i])) is false:",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "T45_crossthread_reduction",
+  "programs": 4,
+  "note": "LowerCrossThreadReduction \u8981\u6c42\u6240\u6709 reduction loop \u90fd\u662f\u6700\u5185\u5c42 loop\uff0cdlight \u751f\u6210\u7684\u7ed1\u5b9a\u4e0d\u6ee1\u8db3",
+  "reps": [
+   {
+    "id": "2372",
+    "tag": "D",
+    "stage": "tvm_compile",
+    "key": "ValueError: Check failed: n_deepest_reduction_loops == reduction_loops.size() (# vs. #) : Cross-thread reduction requires all the reduction-",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 4
+   }
+  ]
+ },
+ {
+  "mech": "T46_group_conv_symbolic",
+  "programs": 4,
+  "note": "\u5206\u7ec4\u5377\u79ef\u5728\u901a\u9053\u6570\u4e3a\u7b26\u53f7\u53d8\u91cf\u65f6\u4ecd\u65ad\u8a00 'must divide group size'\uff0c\u7b26\u53f7\u503c\u65e0\u6cd5\u5728\u7f16\u8bd1\u671f\u8bc1\u660e\u53ef\u9664",
+  "reps": [
+   {
+    "id": "5544",
+    "tag": "D",
+    "stage": "tvm_compile",
+    "key": "AssertionError: input channels s# must divide group size #",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 3
+   },
+   {
+    "id": "5606",
+    "tag": "D",
+    "stage": "tvm_compile",
+    "key": "AssertionError: input channels T.int#(#) * s# must divide group size #",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "F18_unknown_ndim",
+  "programs": 3,
+  "note": "ndim required but unknown",
+  "reps": [
+   {
+    "id": "5237",
+    "tag": "ours",
+    "stage": "tvm_import",
+    "key": "RuntimeError: Check failed: ndim != kUnknownNDim (-# vs. -#) : The ndim is required to be known for this function.",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/op/op_common.cc",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 2
+   },
+   {
+    "id": "5715",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "RuntimeError: Check failed: ndim != kUnknownNDim (-# vs. -#) : The ndim is required to be known for this function.",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "T11_dlight_unpack",
+  "programs": 3,
+  "note": "dlight schedule result unpacking",
+  "reps": [
+   {
+    "id": "5205",
+    "tag": "ours",
+    "stage": "tvm_compile",
+    "key": "ValueError: too many values to unpack (expected #)",
+    "crash_pass": "ApplyDefaultSchedule",
+    "inner_frame": "/data1/tzh/tvm_latest/python/tvm/s_tir/dlight/gpu/gemv.py",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "static",
+    "n": 2
+   },
+   {
+    "id": "988",
+    "tag": "D",
+    "stage": "tvm_compile",
+    "key": "ValueError: too many values to unpack (expected #)",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "T09_dlight_reindex",
+  "programs": 3,
+  "note": "dlight reindex primitive fails on a legal block",
+  "reps": [
+   {
+    "id": "2933",
+    "tag": "ours",
+    "stage": "tvm_compile",
+    "key": "ScheduleError: ScheduleError: An error occurred in the schedule primitive 'reindex'.",
+    "crash_pass": "ApplyDefaultSchedule",
+    "inner_frame": "/data1/tzh/tvm_latest/src/s_tir/schedule/concrete_schedule.cc",
+    "error_head": "ScheduleError: ScheduleError: An error occurred in the schedule primitive 'reindex'.\n\nThe IR with diagnostic is:\nAccess path: <root>.functions[Module.main].body.seq[0].block\nNote: The underlined object is the nearest visible parent of this path.\n\nfrom __future__ import annotations\n\nfrom tvm.s_tir import script as Ts\nfrom tvm_tirx.script import tirx as T\n\n@T.ir_module\nclass Module:\n    @Ts.function(private=True)\n    def main(t_0: T.Tensor((), T.float16), lv1: T.Tensor((T.int64(0), T.int64(5), T.int64(5)), T.float32), lv2: T.Tensor((T.int64(0), T.int64(5), T.int64(10)), T.float32), T_add_intermediate_1: T.Tensor((T.int64(0), T.int64(5), T.int64(10)), T.float16)):\n        T.func_attr({\"script.namespace\": \"s_tir\", \"tirx.noalias\": True})\n        # s_tir.SBlock#0\n        with Ts.sblock(\"root\"):\n        ^^^^^^^^^^^^^^^^^^^^^^^\n            Ts.reads()\n            ^^^^^^^^^^\n            Ts.writes()\n            ^^^^^^^^^^^\n            compute_intermediate = Ts.sblock_alloc_tensor((), T.float32)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            matmul_intermediate = Ts.sblock_alloc_tensor((T.int64(0), T.int64(5), T.int64(10)), T.float32)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            T_add_intermediate = Ts.sblock_alloc_tensor((T.int64(0), T.int64(5), T.int64(10)), T.float32)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            compute_intermediate_1 = Ts.sblock_alloc_tensor((T.int64(0), T.int64(5), T.int64(10)), T.float16)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            T_multiply_intermediate = Ts.sblock_alloc_tensor((T.int64(0), T.int64(5), T.int64(10)), T.float16)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            with Ts.sblock(\"compute\"):\n            ^^^^^^^^^",
+    "wf_pass_input": true,
+    "mode": "static",
+    "n": 2
+   },
+   {
+    "id": "982",
+    "tag": "D",
+    "stage": "tvm_compile",
+    "key": "ScheduleError: ScheduleError: An error occurred in the schedule primitive 'reindex'.",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "T10_dlight_fuse",
+  "programs": 3,
+  "note": "dlight fuse primitive fails",
+  "reps": [
+   {
+    "id": "4027",
+    "tag": "ours",
+    "stage": "tvm_compile",
+    "key": "ScheduleError: ScheduleError: An error occurred in the schedule primitive 'fuse'.",
+    "crash_pass": "ApplyDefaultSchedule",
+    "inner_frame": "/data1/tzh/tvm_latest/src/s_tir/schedule/concrete_schedule.cc",
+    "error_head": "ScheduleError: ScheduleError: An error occurred in the schedule primitive 'fuse'.\n\nThe IR with diagnostic is:\nAccess path: <root>.functions[Module.main].body.seq[0].block.body.seq[0].body.seq[0].body.seq[0]\n\nfrom __future__ import annotations\n\nfrom tvm.s_tir import script as Ts\nfrom tvm_tirx.script import tirx as T\n\n@T.ir_module\nclass Module:\n    @Ts.function(private=True)\n    def main(t_0: T.Tensor((T.int64(188), T.int64(31)), T.float64), param_0: T.Tensor((), T.float64), lv11: T.Tensor((T.int64(31),), T.float64), lv12_red_intermediate: T.Tensor((T.int64(188),), T.float64)):\n        T.func_attr({\"script.namespace\": \"s_tir\", \"tirx.noalias\": True})\n        with Ts.sblock(\"root\"):\n            Ts.reads()\n            Ts.writes()\n            lv12_red_intermediate_rf = Ts.sblock_alloc_tensor((T.int64(32), T.int64(188)), T.float64)\n            lv12_red_intermediate_rf_1 = Ts.sblock_alloc_tensor((T.int64(32), T.int64(188)), T.float64)\n            param_0_local = Ts.sblock_alloc_tensor((), T.float64, scope=\"local\")\n            for u_fused_ax0_fused_fused_0 in T.parallel(T.int64(0), T.int64(12), annotations={\"thread_binding\": \"blockIdx.x\"}):\n                for u_fused_ax0_fused_fused_1 in T.parallel(T.int64(0), T.int64(16), annotations={\"thread_binding\": \"threadIdx.y\"}):\n                    # ir.For#0\n                    for ax1_fused_u_fused_1_ax1_fused_u_fused_3_fused_0 in T.parallel(T.int64(0), T.int64(32), annotations={\"thread_binding\": \"threadIdx.x\"}):\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                        for ax1_fused_u_fused_0 in range(T.int64(0), T.int64(1)):\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                            with Ts.sblock(\"param_0_local\"):\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                Ts.reads(T.TensorRegion(param_0, [], ty=T.TensorRe",
+    "wf_pass_input": true,
+    "mode": "static",
+    "n": 2
+   },
+   {
+    "id": "7651",
+    "tag": "D",
+    "stage": "tvm_compile",
+    "key": "ScheduleError: ScheduleError: An error occurred in the schedule primitive 'fuse'.",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "T31_legalize_bool_value",
+  "programs": 3,
+  "note": "value outside {0,1} for a bool tensor",
+  "reps": [
+   {
+    "id": "2095",
+    "tag": "ours",
+    "stage": "tvm_compile",
+    "key": "ValueError: Check failed: (value == # || value == #) is false: # exceeds range of bool",
+    "crash_pass": "LegalizeOps",
+    "inner_frame": "src/ir/expr.cc",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "dynamic",
+    "n": 1
+   },
+   {
+    "id": "5456",
+    "tag": "ours",
+    "stage": "tvm_compile",
+    "key": "ValueError: Check failed: (value == # || value == #) is false: -# exceeds range of bool",
+    "crash_pass": "LegalizeOps",
+    "inner_frame": "src/ir/expr.cc",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "static",
+    "n": 1
+   },
+   {
+    "id": "2182",
+    "tag": "D",
+    "stage": "tvm_compile",
+    "key": "ValueError: Check failed: (value == # || value == #) is false: # exceeds range of bool",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "T41_dlight_bind_compact_dataflow",
+  "programs": 3,
+  "note": "dlight bind rejects a legal block (compact-dataflow condition)",
+  "reps": [
+   {
+    "id": "406",
+    "tag": "tf",
+    "stage": "tvm_compile",
+    "key": "ScheduleError: ScheduleError: An error occurred in the schedule primitive 'bind'.",
+    "crash_pass": "ApplyDefaultSchedule",
+    "inner_frame": "/data1/tzh/tvm_latest/src/s_tir/schedule/concrete_schedule.cc",
+    "error_head": "ScheduleError: ScheduleError: An error occurred in the schedule primitive 'bind'.\n\nThe IR with diagnostic is:\nAccess path: <root>.functions[Module.main].body.seq[0].block.body.seq[0].body.seq[0].body.seq[0]\nAccess path: <root>.functions[Module.main].body.seq[0].block.body.seq[0].body.seq[0].body.seq[0].body.seq[0].body.seq[0].block\nNote: The underlined object is the nearest visible parent of this path.\n\nfrom __future__ import annotations\n\nfrom tvm.s_tir import script as Ts\nfrom tvm_tirx.script import tirx as T\n\ns67 = T.dynamic(\"s67\", dtype=\"int64\")\n_11 = T.dynamic(\"11\", dtype=\"int64\")\n@T.ir_module\nclass Module:\n    @Ts.function(private=True)\n    def main(t_0: T.Tensor((s67, _11), T.float16), lv: T.Tensor((T.int64(11),), T.float16), t_1: T.Tensor((_11,), T.float16), T_reshape: T.Tensor((s67, _11), T.float16)):\n        T.func_attr({\"op_pattern\": 8, \"script.namespace\": \"s_tir\", \"tirx.noalias\": True})\n        with Ts.sblock(\"root\"):\n            Ts.reads()\n            Ts.writes()\n            t_0_red_temp_v0_shared = Ts.sblock_alloc_tensor((s67, T.int64(1)), T.float32, scope=\"shared\")\n            t_0_red_temp_v1_shared = Ts.sblock_alloc_tensor((s67, T.int64(1)), T.float32, scope=\"shared\")\n            for ax0_fused in T.parallel(T.int64(0), s67, annotations={\"thread_binding\": \"blockIdx.x\"}):\n                for ax0 in range(T.int64(0), ((_11 + T.int64(255)) // T.int64(256) * T.int64(256) + ax0_fused * _11 - T.int64(1)) // _11 + T.int64(1) - ax0_fused):\n                    # ir.For#0\n                    for ax1_fused_1 in range(T.int64(0), T.int64(256)):\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                        for ax1_fused_0 in range(T.int64(0), (_11 + T.int64(255)) // T.int64(256)):\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                            # s_tir.SBlock#1\n                            with Ts.sblock(\"t_0_red_temp\"):\n                            ^^^^^^^^^^^^^^^^^^^^^^",
+    "wf_pass_input": true,
+    "mode": "dynamic",
+    "n": 2
+   },
+   {
+    "id": "1685",
+    "tag": "B",
+    "stage": "tvm_compile",
+    "key": "ScheduleError: ScheduleError: An error occurred in the schedule primitive 'bind'.",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "F12_permute_ndim",
+  "programs": 2,
+  "note": "PermuteDims axis count mismatch",
+  "reps": [
+   {
+    "id": "3683",
+    "tag": "ours",
+    "stage": "tvm_import",
+    "key": "ValueError: PermuteDims expects the number of input axes to equal the ndim of the input tensor. However, the tensor ndim is # while the give",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/op/tensor/manipulate.cc",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "mech": "T21_legalize_uint_negative",
+  "programs": 2,
+  "note": "negative value converted to uint",
+  "reps": [
+   {
+    "id": "4102",
+    "tag": "ours",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Check failed: (value >= #) is false: cannot make uint from negative value -#",
+    "crash_pass": "LegalizeOps",
+    "inner_frame": "/data1/tzh/tvm_latest/3rdparty/tvm-tirx/include/tvm/ir/prim/op.h",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "static",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "mech": "T25_tir_nested_def",
+  "programs": 2,
+  "note": "TIR ill-formed: nested definition of the same variable",
+  "reps": [
+   {
+    "id": "3177",
+    "tag": "tf",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: ValueError: TIR is ill-formed, due to multiple nested definitions of variable s#. It was first defined at <root>.params[#], an",
+    "crash_pass": "ApplyDefaultSchedule",
+    "inner_frame": "python/tvm_ffi/cython/error.pxi",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "dynamic",
+    "n": 1
+   },
+   {
+    "id": "8921",
+    "tag": "tf",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: ValueError: TIR is ill-formed, due to multiple nested definitions of variable _local_scalar_dense_#_dim. It was first defined ",
+    "crash_pass": "ApplyDefaultSchedule",
+    "inner_frame": "python/tvm_ffi/cython/error.pxi",
+    "error_head": null,
+    "wf_pass_input": false,
+    "mode": "dynamic",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "T33_vmshape_relax_call",
+  "programs": 2,
+  "note": "VM shape expression cannot compile a Relax-owned call",
+  "reps": [
+   {
+    "id": "2741",
+    "tag": "ours",
+    "stage": "tvm_compile",
+    "key": "ValueError: Check failed: (!IsRelaxOwnedCall(call)) is false: VM shape expressions cannot compile a Relax-owned Call: T.if_then_else((s# + T",
+    "crash_pass": "VMShapeLower",
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/backend/vm/vm_shape_lower.cc",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "dynamic",
+    "n": 1
+   },
+   {
+    "id": "1400",
+    "tag": "D",
+    "stage": "tvm_compile",
+    "key": "ValueError: Check failed: (!IsRelaxOwnedCall(call)) is false: VM shape expressions cannot compile a Relax-owned Call: T.if_then_else(s# % T.",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "T34_fusetir_other_calls",
+  "programs": 2,
+  "note": "FuseTIR inner primitive contains a non-call_tir call",
+  "reps": [
+   {
+    "id": "3206",
+    "tag": "ours",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Check failed: (call->op.same_as(call_tir_op_) || call->op.same_as(call_tir_inplace_op_)) is false: Only call_tir and call_tir_",
+    "crash_pass": "FuseTIRInner",
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/transform/fuse_tir.cc",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "dynamic",
+    "n": 1
+   },
+   {
+    "id": "1505",
+    "tag": "D",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Check failed: (call->op.same_as(call_tir_op_) || call->op.same_as(call_tir_inplace_op_)) is false: Only call_tir and call_tir_",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "T42_dlight_reorder",
+  "programs": 2,
+  "note": "dlight \u5bf9\u52a8\u6001\u5f62\u72b6 + \u5e7f\u64ad\u878d\u5408\u51fa\u7684 PrimFunc \u8c03 reorder \u5931\u8d25\uff08ScheduleError\uff09\uff0cTVM \u5185\u90e8\u8c03\u5ea6",
+  "reps": [
+   {
+    "id": "3933",
+    "tag": "B",
+    "stage": "tvm_compile",
+    "key": "ScheduleError: ScheduleError: An error occurred in the schedule primitive 'reorder'.",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "mech": "T44_device_func_f16",
+  "programs": 2,
+  "note": "codegen \u62d2\u7edd\u628a float16 \u4f5c\u4e3a device function \u53c2\u6570\uff08'Cannot handle float16 as device function argument'\uff09",
+  "reps": [
+   {
+    "id": "3978",
+    "tag": "B",
+    "stage": "tvm_run",
+    "key": "RuntimeError: Cannot handle float# as device function argument",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 1
+   },
+   {
+    "id": "657",
+    "tag": "D",
+    "stage": "tvm_run",
+    "key": "RuntimeError: Cannot handle float# as device function argument",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "T12b_dlight_block_deleted",
+  "programs": 1,
+  "note": "dlight refers to a block removed earlier",
+  "reps": [
+   {
+    "id": "701",
+    "tag": "ours",
+    "stage": "tvm_compile",
+    "key": "ValueError: The block no longer exists in the IRModule",
+    "crash_pass": "ApplyDefaultSchedule",
+    "inner_frame": "/data1/tzh/tvm_latest/src/s_tir/schedule/./concrete_schedule.h",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "dynamic",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "T36_legalize_reduce_0dim",
+  "programs": 1,
+  "note": "reduce over a 0-dim tensor",
+  "reps": [
+   {
+    "id": "6495",
+    "tag": "ours",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Check failed: ndim != # (# vs. #) : Cannot reduce a # dim Tensor",
+    "crash_pass": "LegalizeOps",
+    "inner_frame": "/data1/tzh/tvm_latest/include/tvm/topi/reduction.h",
+    "error_head": null,
+    "wf_pass_input": true,
+    "mode": "dynamic",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "F42_matmul_reduction",
+  "programs": 1,
+  "note": "matmul reduction lengths differ",
+  "reps": [
+   {
+    "id": "4454",
+    "tag": "tf",
+    "stage": "tvm_import",
+    "key": "ValueError: Matmul requires the reduction length of the operands to be equal. However, the LHS lv# has shape R.shape([#]), while the RHS lv#",
+    "crash_pass": null,
+    "inner_frame": "/data1/tzh/tvm_latest/src/relax/op/tensor/linear_algebra.cc",
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "F50_inf_to_int",
+  "programs": 1,
+  "note": "importer \u628a inf \u8f6c\u6210\u6574\u6570\u65f6\u62a5 OverflowError\uff08\u5f62\u72b6/\u5c5e\u6027\u63a8\u5bfc\u8def\u5f84\uff09",
+  "reps": [
+   {
+    "id": "7975",
+    "tag": "D",
+    "stage": "tvm_import",
+    "key": "OverflowError: cannot convert float infinity to integer",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "dynamic",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "T43_permute_axis_range",
+  "programs": 1,
+  "note": "pass \u5185\u65ad\u8a00 axis < src_tensor_dim \u5931\u8d25\uff08-1 vs 3\uff09\uff0c\u8f74\u8303\u56f4\u68c0\u67e5\u5728\u7b26\u53f7\u5316\u540e\u5931\u6548",
+  "reps": [
+   {
+    "id": "9561",
+    "tag": "B",
+    "stage": "tvm_compile",
+    "key": "RuntimeError: Check failed: axis < src_tensor_dim (-# vs. #) :",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "T48_unpack",
+  "programs": 1,
+  "note": "ApplyDefaultSchedule \u5185 Python \u89e3\u5305\u5931\u8d25\uff08'not enough values to unpack'\uff09\uff0c\u8c03\u5ea6\u89c4\u5219\u7684\u8fd4\u56de\u503c\u5f62\u72b6\u4e0d\u7b26",
+  "reps": [
+   {
+    "id": "461",
+    "tag": "D",
+    "stage": "tvm_compile",
+    "key": "ValueError: not enough values to unpack (expected at least #, got #)",
+    "crash_pass": null,
+    "inner_frame": null,
+    "error_head": null,
+    "wf_pass_input": null,
+    "mode": "static",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "mech": "OA2_inconsistent_tensors",
+  "programs": 0,
+  "note": "OATest\uff1aLayoutTransform/DCE \u4e2d buffer \u4e0e block arg \u7c7b\u578b\u4e0d\u4e00\u81f4\uff0837\uff09",
+  "reps": []
+ },
+ {
+  "mech": "OA3_type_base_check",
+  "programs": 0,
+  "note": "OATest\uff1aRealizeVDevice \u7684 TypeBaseCheck \u6ce8\u89e3\u4e0e\u8868\u8fbe\u5f0f\u7c7b\u578b\u4e0d\u7b26\uff0817\uff09",
+  "reps": []
+ },
+ {
+  "mech": "OA4_mergecomposite_missing_var",
+  "programs": 0,
+  "note": "OATest\uff1aMergeCompositeFunctions \u7684\u5206\u7ec4\u91cc\u627e\u4e0d\u5230\u53d8\u91cf\uff0824\uff09",
+  "reps": []
+ },
+ {
+  "mech": "OA5_map_str_intimm",
+  "programs": 0,
+  "note": "OATest\uff1aMap[K, ffi.Array] \u8f6c Map<str, ir.IntImm> \u5931\u8d25\uff08Gradient attrs\uff0c9\uff09",
+  "reps": []
+ },
+ {
+  "mech": "OA6_func_kind_conflict",
+  "programs": 0,
+  "note": "OATest\uff1afunc_table \u4e2d\u540c\u540d\u51fd\u6570\u88ab\u58f0\u660e\u4e3a\u4e0d\u540c\u7c7b\u578b\uff084\uff09",
+  "reps": []
+ },
+ {
+  "mech": "OA7_var_binding",
+  "programs": 0,
+  "note": "OATest\uff1aBindParams \u7684 var_binding \u65ad\u8a00\u5931\u8d25\uff083\uff09",
+  "reps": []
+ },
+ {
+  "mech": "OA8_datatype_imm_default",
+  "programs": 0,
+  "note": "OATest\uff1air.DataTypeImm \u5728\u524d\u7aef/\u811a\u672c\u91cc\u6ca1\u6709\u9ed8\u8ba4\u5206\u652f\uff081\uff09",
+  "reps": []
+ }
+]

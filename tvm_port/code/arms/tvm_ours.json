@@ -1,0 +1,33 @@
+{
+ "name": "tvm_ours",
+ "feedback": true,
+ "p_mutate": 0.5,
+ "p_probe": 0.5,
+ "op_pool": "list:torch.Tensor.new_full,torch.Tensor.new_ones,torch.Tensor.new_zeros,torch.Tensor.view,torch.abs,torch.absolute,torch.acos,torch.acosh,torch.add,torch.addcdiv,torch.addcmul,torch.addmm,torch.all,torch.aminmax,torch.any,torch.arange,torch.arccos,torch.arccosh,torch.arcsin,torch.arcsinh,torch.arctan,torch.arctan2,torch.arctanh,torch.argmax,torch.argmin,torch.argsort,torch.asin,torch.asinh,torch.atan,torch.atan2,torch.atanh,torch.bitwise_not,torch.bmm,torch.cat,torch.ceil,torch.chunk,torch.clamp,torch.clamp_max,torch.clamp_min,torch.conj_physical,torch.cos,torch.cosh,torch.count_nonzero,torch.cummax,torch.cummin,torch.cumprod,torch.cumsum,torch.deg2rad,torch.div,torch.divide,torch.eq,torch.erf,torch.exp,torch.expand,torch.expm1,torch.fill,torch.fix,torch.flatten,torch.flip,torch.floor,torch.floor_divide,torch.fmod,torch.frac,torch.full,torch.full_like,torch.gather,torch.ge,torch.greater,torch.greater_equal,torch.gt,torch.heaviside,torch.index_select,torch.isfinite,torch.isinf,torch.isnan,torch.isneginf,torch.isposinf,torch.le,torch.lerp,torch.less,torch.less_equal,torch.log,torch.log10,torch.log1p,torch.log2,torch.logaddexp,torch.logcumsumexp,torch.logical_and,torch.logical_not,torch.logical_or,torch.logical_xor,torch.logit,torch.lt,torch.masked_fill,torch.masked_select,torch.matmul,torch.max,torch.maximum,torch.mean,torch.median,torch.minimum,torch.mm,torch.mul,torch.multiply,torch.nan_to_num,torch.nansum,torch.ne,torch.neg,torch.negative,torch.nn.functional.batch_norm,torch.nn.functional.binary_cross_entropy,torch.nn.functional.binary_cross_entropy_with_logits,torch.nn.functional.celu,torch.nn.functional.cross_entropy,torch.nn.functional.elu,torch.nn.functional.embedding,torch.nn.functional.gelu,torch.nn.functional.group_norm,torch.nn.functional.hardswish,torch.nn.functional.hardtanh,torch.nn.functional.hinge_embedding_loss,torch.nn.functional.huber_loss,torch.nn.functional.layer_norm,torch.nn.functional.leaky_relu,torch.nn.functional.linear,torch.nn.functional.logsigmoid,torch.nn.functional.margin_ranking_loss,torch.nn.functional.mish,torch.nn.functional.mse_loss,torch.nn.functional.multi_head_attention_forward,torch.nn.functional.nll_loss,torch.nn.functional.prelu,torch.nn.functional.relu,torch.nn.functional.relu6,torch.nn.functional.scaled_dot_product_attention,torch.nn.functional.selu,torch.nn.functional.silu,torch.nn.functional.smooth_l1_loss,torch.nn.functional.soft_margin_loss,torch.nn.functional.softmax,torch.nn.functional.softplus,torch.nn.functional.softshrink,torch.nn.functional.threshold,torch.nonzero,torch.not_equal,torch.ones,torch.ones_like,torch.pow,torch.prod,torch.rad2deg,torch.real,torch.reciprocal,torch.remainder,torch.reshape,torch.round,torch.rsqrt,torch.rsub,torch.sgn,torch.sigmoid,torch.sign,torch.signbit,torch.sin,torch.sinc,torch.sinh,torch.special.chebyshev_polynomial_t,torch.special.chebyshev_polynomial_u,torch.split,torch.sqrt,torch.square,torch.squeeze,torch.stack,torch.sub,torch.subtract,torch.sum,torch.tan,torch.tanh,torch.true_divide,torch.trunc,torch.unique,torch.unsqueeze,torch.var,torch.var_mean,torch.where,torch.xlogy,torch.zeros,torch.zeros_like",
+ "source_bandit": true,
+ "source_floor": 0.2,
+ "condition": {
+  "p_native": 0.45,
+  "p_log": 0.35,
+  "max_rank": 4,
+  "max_log2": 14,
+  "max_numel": 4194304,
+  "p_producer": 0.6,
+  "p_opinfo_scale": 0.5
+ },
+ "value_kinds": {
+  "native": 0.5,
+  "integer": 0.2,
+  "near_integer": 0.15,
+  "special": 0.15
+ },
+ "modes": {
+  "static": 0.5384615384615384,
+  "dynamic": 0.4615384615384615
+ },
+ "worker": "tfk.worker_tvm",
+ "worker_env": {
+  "LD_PRELOAD": "/data1/tzh/conda-envs/forkcert/lib/libstdc++.so.6",
+  "TFK_OPINFO_KEYS": "/data1/tzh/new_experiments/tvm_port/opinfo_keys_tvm.json"
+ }
+}
