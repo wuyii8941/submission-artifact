@@ -1,0 +1,111 @@
+{
+  "component": "TVM CUDA default Relax transforms",
+  "revision": "84657c01e5d3672cfd299bd3d5c77bff3888a1a9",
+  "selection": "Complete translation units under src/relax/transform implementing a relax.transform pass directly listed by the CUDA default pipeline.",
+  "anchors": {
+    "python/tvm/relax/backend/cuda/pipeline.py": "b5d2c4445d74981af178dbf2adcabd6c81d93ab673769373a22952de0f0808e6"
+  },
+  "inventory_hash": "fc4d0f30eab55db637fe5e1ce2950ffcc5940df23b36ec90c06de63b82d43f47",
+  "registrations": {
+    "AnnotateTIROpPattern": "annotate_tir_op_pattern.cc",
+    "AttachGlobalSymbol": "attach_global_symbol.cc",
+    "CallTIRRewrite": "call_tir_rewrite.cc",
+    "ComputePrimValue": "compute_prim_value.cc",
+    "FoldConstant": "fold_constant.cc",
+    "FuseOps": "fuse_ops.cc",
+    "FuseTIR": "fuse_tir.cc",
+    "KillAfterLastUse": "kill_after_last_use.cc",
+    "LegalizeOps": "legalize_ops.cc",
+    "LowerAllocTensor": "lower_alloc_tensor.cc",
+    "RemovePurityChecking": "remove_purity_checking.cc",
+    "RewriteCUDAGraph": "rewrite_cuda_graph.cc",
+    "RewriteDataflowReshape": "rewrite_dataflow_reshape.cc",
+    "StaticPlanBlockMemory": "static_plan_block_memory.cc",
+    "ToNonDataflow": "to_non_dataflow.cc"
+  },
+  "direct_outside_component": {
+    "LowerRuntimeBuiltin": "src/relax/backend/vm/lower_runtime_builtin.cc",
+    "VMShapeLower": "src/relax/backend/vm/vm_shape_lower.cc"
+  },
+  "files": {
+    "annotate_tir_op_pattern.cc": [
+      13,
+      10
+    ],
+    "attach_global_symbol.cc": [
+      99,
+      240
+    ],
+    "call_tir_rewrite.cc": [
+      141,
+      666
+    ],
+    "compute_prim_value.cc": [
+      94,
+      270
+    ],
+    "fold_constant.cc": [
+      239,
+      650
+    ],
+    "fuse_ops.cc": [
+      805,
+      2096
+    ],
+    "fuse_tir.cc": [
+      680,
+      2164
+    ],
+    "kill_after_last_use.cc": [
+      128,
+      316
+    ],
+    "legalize_ops.cc": [
+      189,
+      448
+    ],
+    "lower_alloc_tensor.cc": [
+      83,
+      290
+    ],
+    "remove_purity_checking.cc": [
+      39,
+      66
+    ],
+    "rewrite_cuda_graph.cc": [
+      495,
+      1028
+    ],
+    "rewrite_dataflow_reshape.cc": [
+      72,
+      184
+    ],
+    "static_plan_block_memory.cc": [
+      553,
+      1680
+    ],
+    "to_non_dataflow.cc": [
+      23,
+      20
+    ]
+  },
+  "fixed_at": "2026-12-07T23:35:48+08:00",
+  "applicability": "Reanalysis of seed 2026 and repeats already in progress. Fixed before any new campaign using this metric.",
+  "source_sha256": {
+    "annotate_tir_op_pattern.cc": "d353b2faeffcaa0ac4ca6944a6c970f5baf245ba61931fb29959c3e29a2a1f52",
+    "attach_global_symbol.cc": "2ebec9a03c4e5f6f72dfb284dd59d787dd477ea713591010927c25f9ee06372b",
+    "call_tir_rewrite.cc": "af379967a61ca1fa2266b7ce913c2ac509a46e0b7d86f73f76e16984e016aac2",
+    "compute_prim_value.cc": "f1adcc25922f05f004e4fe9eadc0fcb1daea8e82c82ff9f36b1eaeeda36362a8",
+    "fold_constant.cc": "82302b4d6ba7a640476a9368e796437aa7479a0b15d0335d7c4a6f860c92d404",
+    "fuse_ops.cc": "0b57147a3c418acc0c41535c05514456f6c90d3a88ee67b0e6621cf026d77717",
+    "fuse_tir.cc": "8daabccc65530f2ba313a7c11fd66a66d7a18dd7a01b923741de224b932c2685",
+    "kill_after_last_use.cc": "1a1a67293d7a7a9b3fde944d95de88377c23ae479817f547c4d8b74784594cbb",
+    "legalize_ops.cc": "1191b9aebc1e82fbf61487bd401b3aaad71514fba07456ef171c8f45e0db7c54",
+    "lower_alloc_tensor.cc": "7ac69e2fc5e27f725c384ccc3ecc9fa5fd10ac64cf0c2e453e7d85cc5eb83f33",
+    "remove_purity_checking.cc": "457acb3ef551aefef6d734636e7ae49516c918eee1b986b5de87c7f64ebcae76",
+    "rewrite_cuda_graph.cc": "e4b08c3716f58d6a39f571d2df8f4e70e50804a29beb41dfba733cccb58aa9fc",
+    "rewrite_dataflow_reshape.cc": "1dcb0844107423b75567da2595f02fd529b0ec102cfa6f05784696ee83a2b95b",
+    "static_plan_block_memory.cc": "216b84364cd0725bc618078cbcb280f506404d1508a930d94bf75cd2446ad74d",
+    "to_non_dataflow.cc": "2b3a14eaf9cb95ba45dbdf7113a08967ef3c165ff59bd93c0c5bbcd0742a2664"
+  }
+}
