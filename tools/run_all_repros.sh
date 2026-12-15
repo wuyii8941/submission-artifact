@@ -21,33 +21,33 @@ mkdir -p "$out_dir"
 csv="$out_dir/repro_results.csv"
 echo "stack,bug,status,exit_code,log" > "$csv"
 
-total=0; ok=0; bug=0; err=0
+total=0; completed=0; nonzero=0; err=0
 for bug_dir in data/confirmed_bugs/*/bug_* data/confirmed_bugs/*/tf_* data/confirmed_bugs/*/iree_*; do
     [ -d "$bug_dir" ] || continue
     # Skip _uncounted/ stubs
     case "$bug_dir" in *_uncounted/*) continue ;; esac
     stack=$(echo "$bug_dir" | awk -F/ '{print $3}')
     [ -n "$filter" ] && [ "$stack" != "$filter" ] && continue
-    bug=$(basename "$bug_dir")
-    log="$out_dir/${stack}_${bug}.log"
+    bug_name=$(basename "$bug_dir")
+    log="$out_dir/${stack}_${bug_name}.log"
     total=$((total+1))
 
     timeout "$timeout_s" tools/run_repro.sh "$bug_dir" >"$log" 2>&1
     ec=$?
 
     case "$ec" in
-        0)   status="ok";    ok=$((ok+1)) ;;
+        0)   status="completed"; completed=$((completed+1)) ;;
         124) status="timeout"; err=$((err+1)) ;;
-        *)   status="bug";   bug=$((bug+1)) ;;
+        *)   status="nonzero_exit"; nonzero=$((nonzero+1)) ;;
     esac
-    echo "$stack,$bug,$status,$ec,$log" >> "$csv"
-    printf "%-12s %-50s %-8s ec=%d\n" "$stack" "$bug" "$status" "$ec"
+    echo "$stack,$bug_name,$status,$ec,$log" >> "$csv"
+    printf "%-12s %-50s %-12s ec=%d\n" "$stack" "$bug_name" "$status" "$ec"
 done
 
 echo
 echo "=== summary ==="
 echo "total: $total"
-echo "ok (exit 0 — bug did not manifest in this env): $ok"
-echo "bug (non-zero exit — bug manifested as crash/error): $bug"
+echo "completed (exit 0 — inspect the log for numerical mismatches): $completed"
+echo "nonzero_exit (inspect the log to distinguish the target failure from setup errors): $nonzero"
 echo "timeout / dispatcher error: $err"
 echo "CSV: $csv"

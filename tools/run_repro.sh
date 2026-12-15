@@ -35,6 +35,9 @@ if [ ! -d "$bug_dir" ]; then
     exit 2
 fi
 
+# Resolve the documented relative paths before detecting the stack.
+bug_dir="$(cd -- "$bug_dir" && pwd -P)"
+
 # Pick the canonical reproducer file in the bug dir.
 script=""
 for candidate in minimal_repro.py repro.py reproducer.py reproduce.py; do

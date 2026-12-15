@@ -57,10 +57,13 @@ tools/run_all_repros.sh                 # all 86 bugs
 tools/run_all_repros.sh pytorch         # just the PT bugs
 ```
 
-Exit-code convention: `0` means the reproducer ran to completion (some
-bugs use stdout markers like "BUG CONFIRMED" / "MISMATCH" rather than a
-non-zero exit); non-zero means the bug manifested as a crash or error;
-`124` is the dispatcher timeout.
+The batch CSV records `completed`, `nonzero_exit`, or `timeout`.
+Exit code `0` means the reproducer ran to completion. Some reproducers
+print numerical mismatches and exit zero. A nonzero exit can come from
+the target failure, a missing dependency, or another setup error.
+Inspect the per-bug log against the documented symptom before interpreting
+the outcome. Exit code `124` records the dispatcher timeout. These run
+outcomes do not change membership in the confirmed-bug catalog.
 
 ## RQ2 — Efficiency (historical benchmark)
 
