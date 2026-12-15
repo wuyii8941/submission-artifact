@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run every confirmed-bug reproducer via tools/run_repro.sh and emit a
-# per-bug pass/fail summary CSV. Skips the _uncounted/ stub dirs.
+# per-entry process-status summary CSV. Skips the _uncounted/ stub dirs.
 #
 # Usage:
 #   tools/run_all_repros.sh [stack-filter]    # stack-filter: e.g. pytorch
@@ -49,5 +49,5 @@ echo "=== summary ==="
 echo "total: $total"
 echo "completed (exit 0 — inspect the log for numerical mismatches): $completed"
 echo "nonzero_exit (inspect the log to distinguish the target failure from setup errors): $nonzero"
-echo "timeout / dispatcher error: $err"
+echo "timeout: $err"
 echo "CSV: $csv"

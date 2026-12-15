@@ -68,8 +68,9 @@ are in `pt_apply_criteria.py` and `pt_select_entries.py` (113 lines, PyTorch/Ind
 
 ## B-Q3: candidate filtering (`B3_filtering/results/filter_audit.json`, `bug_fix_status.json`)
 
-All 86 reported bugs are confirmed; 50 are fixed as of 2026-09-24 (43 at submission): PyTorch 23, TF/XLA 9, TVM 16,
-IREE 2. `bug_fix_status.json` lists every bug and the counting rule.
+The historical inventory contains 86 entries; its snapshot records 50 fixed as of 2026-09-24 (43 at submission): PyTorch 23, TF/XLA 9, TVM 16,
+IREE 2. `bug_fix_status_20260924.json` preserves that snapshot and its counting rule;
+`bug_fix_status.json` lists the expanded inventory and the evidence dates.
 
 Historical benchmark, PyTorch 2.2.0, seeds 42 / 123 / 456, 4 h per run. Means over the runs: 987.0 candidate failures,
 401.0 deduplicated candidates, 280.3 labeled false positives by the benchmark classifier (DeepOpFuzz); 2,436.7,
@@ -109,3 +110,11 @@ Inductor's C++ steps need a g++ with C++20 support (set `CXX` if the system comp
 | `target_extraction/` | `PT_PY=<python with PyTorch 2.13 nightly and expecttest> TF_PY=<python with TensorFlow 2.22 nightly> GPUS=0,1,2 ./build_targets.sh` (output in `build_out/`, or `OUT`) |
 | `C3_bug_ablation/` | with `PT_NIGHTLY`, `PT_2130`, `PT_2121`, `PT_2110` set to the four interpreters and `GPUS=0,1,2,3`: `./run_mode.sh baseline BUILD` for each of `nightly`, `pt2130`, `pt2121`, `pt2110`; `./run_mode.sh nested_whole BUILD` and `./run_mode.sh per_op BUILD` for `nightly`, `pt2121`, `pt2110`; then `python3 attribution.py` |
 | `A1_feedback/`, `C2_coverage/`, `C3_components/` | from run records: `python3 analyze.py RUN_DIR`, `python3 analysis/c2_numbers.py RUN_DIR`, `C3_RUNS=RUN_DIR python3 factorial.py` |
+
+Catalog update (2026-12-16): the inventory now contains 102 entries (paper86 +
+13 + 3), including one explicitly flagged legacy duplicate. Excluding that
+known duplicate leaves 101 reports. The 16 additions have 10 landed fixes and
+6 upstream acknowledgements; their source and affected-version details are in
+`data/confirmed_bugs/catalog.json`. The original 86-entry status snapshot is
+preserved in `bug_fix_status_20260924.json`. Historical measurements above are
+unchanged; this inventory update is not a fresh runtime or run-provenance audit.

@@ -6,13 +6,18 @@ portability campaigns. There is no driver script here — the evidence is
 the catalog of minimized reproducers under
 `../../data/confirmed_bugs/{pytorch,tensorflow,iree,tvm}/`.
 
-| Stack | Counted bugs |
-|---|---|
-| PyTorch/Inductor | 31 |
-| TensorFlow/XLA | 31 |
-| IREE | 7 |
-| TVM | 17 |
-| **Total** | **86** |
+| Stack | Frozen paper | Added entries | Current catalog |
+|---|---:|---:|---:|
+| PyTorch/Inductor | 31 | 10 | 41 |
+| TensorFlow/XLA | 31 | 6 | 37 |
+| IREE | 7 | 0 | 7 |
+| TVM | 17 | 0 | 17 |
+| **Total** | **86** | **16** | **102** |
+
+The current inventory retains one known duplicate from paper86: 102 entries
+become 101 reports after excluding it. The new entries do not retroactively
+change the historical RQ1/RQ2 benchmark results or establish raw run attribution.
+Run `python3 tools/check_confirmed_bugs.py` from the repository root.
 
 The full mapping (Internal ID → root cause → upstream status) lives in
 `../../data/confirmed_bugs/BUG_MAPPING.md`.

@@ -53,7 +53,7 @@ filtered to one stack), writes per-bug logs and a summary CSV under
 (override with `DOF_REPRO_TIMEOUT`).
 
 ```bash
-tools/run_all_repros.sh                 # all 86 bugs
+tools/run_all_repros.sh                 # all 102 canonical catalog entries
 tools/run_all_repros.sh pytorch         # just the PT bugs
 ```
 
@@ -174,3 +174,11 @@ cd evaluation/rq4_portability
   baseline may exceed the 4-hour budget by a few minutes.
 - External datasets (WhiteFox tests, BugsInDLLs corpus) must be
   obtained from their original projects; see `INSTALL.md`.
+
+Catalog update (2026-12-16): 102 inventory entries = paper86 + 13 + 3;
+41 PyTorch, 37 TensorFlow/XLA, 7 IREE and 17 TVM. One paper86 duplicate is
+retained for traceability, leaving 101 reports after known duplicate exclusion.
+Validate paths, counts and reproducer hashes with `python3 tools/check_confirmed_bugs.py`.
+Upstream status, current-build reproduction and campaign provenance are separate;
+see `data/confirmed_bugs/BUG_MAPPING.md`. The added entries do not change the
+historical benchmark denominators or measurements.

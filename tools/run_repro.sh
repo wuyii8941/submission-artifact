@@ -18,9 +18,9 @@
 #       TF:   TF_CPP_MIN_LOG_LEVEL=2 to silence verbose logs
 #   - TMPDIR pinned to $DOF_TMPDIR or /tmp/deepopfuzz (never $HOME)
 #
-# Exit code = the reproducer's exit code (0 == bug did not manifest;
-# non-zero == bug manifested as a crash/error). Some reproducers print
-# "BUG CONFIRMED" / "MISMATCH" on stdout and exit 0; check stdout too.
+# Exit code = the reproducer's process exit code. Inspect stdout/stderr to
+# distinguish the documented failure from setup errors. Numerical reproducers
+# may print "BUG CONFIRMED" / "MISMATCH" and still exit 0.
 
 set -u
 
