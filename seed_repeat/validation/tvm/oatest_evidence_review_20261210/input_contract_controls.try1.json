@@ -1,0 +1,18 @@
+{
+  "5835_original": {
+    "outcome": "error",
+    "diagnostic": "TypeError: Cannot convert from type `Map[K, some value is ffi.Array]` to `Map<str, ir.IntImm>`"
+  },
+  "5835_control": {
+    "outcome": "ok",
+    "result": "passed"
+  },
+  "7206_original": {
+    "outcome": "error",
+    "diagnostic": "ImportError: cannot import name 'TensorType' from 'tvm_tirx.ir' (/data1/tzh/tvm_latest/3rdparty/tvm-tirx/python/tvm_tirx/ir/__init__.py)"
+  },
+  "7206_control": {
+    "outcome": "error",
+    "diagnostic": "ImportError: cannot import name 'TensorType' from 'tvm_tirx.ir' (/data1/tzh/tvm_latest/3rdparty/tvm-tirx/python/tvm_tirx/ir/__init__.py)"
+  }
+}

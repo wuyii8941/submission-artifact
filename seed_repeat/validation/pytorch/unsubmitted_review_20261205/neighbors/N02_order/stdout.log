@@ -1,0 +1,3 @@
+eager torch.Size([27])
+forward references before / after folding [] [('full_default', 'pow_1')]
+compiled torch.Size([27])

@@ -1,0 +1,2 @@
+eager: [torch.Size([4, 4]), torch.Size([8, 64])]
+compiled: [torch.Size([4, 4]), torch.Size([8, 64])]

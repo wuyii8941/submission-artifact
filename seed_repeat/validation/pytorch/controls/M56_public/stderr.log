@@ -1,0 +1,206 @@
+Traceback (most recent call last):
+  File "/data1/tzh/new_experiments/main_eval_v1/analysis/rootcause/draft_audit_20261204/controls/M56_public/example.py", line 10, in <module>
+    print("compiled:", torch.compile(fn, dynamic=True, fullgraph=True)(1.7, a, b).sum().item())
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1381, in compile_wrapper
+    raise e.remove_dynamo_frames() from None
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 1389, in _compile_fx_inner
+    raise InductorError(e, currentframe()).with_traceback(
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 1366, in _compile_fx_inner
+    mb_compiled_graph = fx_codegen_and_compile(
+                        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 2228, in fx_codegen_and_compile
+    return scheme.codegen_and_compile(gm, example_inputs, inputs_to_check, graph_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 1721, in codegen_and_compile
+    _recursive_post_grad_passes(gm, is_inference=is_inference)
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 826, in _recursive_post_grad_passes
+    post_grad_passes(gm, is_inference)
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/fx_passes/post_grad.py", line 464, in post_grad_passes
+    GraphTransformObserver(gm, f"pass_pattern_{i}").apply_graph_pass(
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/fx/passes/graph_transform_observer.py", line 103, in apply_graph_pass
+    return pass_fn(self.gm.graph)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/pattern_matcher.py", line 2905, in apply
+    entry.apply(m, graph, node)
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/pattern_matcher.py", line 1542, in apply
+    self.handler(match, *match.args, **match.kwargs)
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/fx_passes/post_grad.py", line 2920, in addmm
+    match.replace_by_example(repl, [inp, mat1, mat2])
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/pattern_matcher.py", line 433, in replace_by_example
+    replacement = trace_fn(replacement_fn, example_vals)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 157, in no_grad
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/pattern_matcher.py", line 3203, in fwd_only
+    gm = make_fx(fn, get_decomp_fn(), tracing_mode="real")(*args)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/fx/experimental/proxy_tensor.py", line 3581, in wrapped
+    return make_fx_tracer.trace(f, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/fx/experimental/proxy_tensor.py", line 3457, in trace
+    return self._trace_inner(f, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/fx/experimental/proxy_tensor.py", line 3407, in _trace_inner
+    t = dispatch_trace(
+        ^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1653, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/fx/experimental/proxy_tensor.py", line 1981, in dispatch_trace
+    graph = tracer.trace(root, concrete_args)  # type: ignore[arg-type]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1653, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/fx/_symbolic_trace.py", line 976, in trace
+    (self.create_arg(fn(*args)),),
+                     ^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/fx/experimental/proxy_tensor.py", line 2070, in wrapped
+    out = f(*tensors)  # type:ignore[call-arg]
+          ^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/fx_passes/post_grad.py", line 2918, in repl
+    return aten.addmm(inp, mat1, mat2)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_ops.py", line 1496, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/fx/experimental/proxy_tensor.py", line 2132, in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_ops.py", line 1496, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1653, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/utils/_stats.py", line 29, in wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/fx/experimental/proxy_tensor.py", line 2273, in __torch_dispatch__
+    return proxy_call(self, func, self.pre_dispatch, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/fx/experimental/proxy_tensor.py", line 1551, in proxy_call
+    out = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_ops.py", line 999, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1653, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/utils/_stats.py", line 29, in wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_subclasses/fake_tensor.py", line 2830, in __torch_dispatch__
+    return self.dispatch(func, types, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_subclasses/fake_tensor.py", line 3688, in dispatch
+    return self._cached_dispatch_impl(func, types, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_subclasses/fake_tensor.py", line 2968, in _cached_dispatch_impl
+    output = self._dispatch_impl(func, types, args, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_subclasses/fake_tensor.py", line 3907, in _dispatch_impl
+    return self._dispatch_impl_after_validation(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_subclasses/fake_tensor.py", line 3995, in _dispatch_impl_after_validation
+    decomposition_table[func](*args, **kwargs)
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_prims_common/wrappers.py", line 313, in _fn
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_decomp/decompositions.py", line 92, in inner
+    r = f(*tree_map(increase_prec, args), **tree_map(increase_prec, kwargs))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_decomp/decompositions.py", line 1688, in addmm
+    return out + beta * self.expand_as(out)
+           ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1653, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/utils/_stats.py", line 29, in wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_subclasses/fake_tensor.py", line 2830, in __torch_dispatch__
+    return self.dispatch(func, types, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_subclasses/fake_tensor.py", line 3688, in dispatch
+    return self._cached_dispatch_impl(func, types, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_subclasses/fake_tensor.py", line 2968, in _cached_dispatch_impl
+    output = self._dispatch_impl(func, types, args, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_subclasses/fake_tensor.py", line 3907, in _dispatch_impl
+    return self._dispatch_impl_after_validation(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_subclasses/fake_tensor.py", line 3943, in _dispatch_impl_after_validation
+    return maybe_propagate_real_tensors(fast_impl(self, *args, **kwargs))
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_subclasses/fake_impls.py", line 2621, in fast_binary_impl
+    return slow("error")
+           ^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_subclasses/fake_impls.py", line 2533, in slow
+    return slow_ref(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_prims_common/wrappers.py", line 313, in _fn
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1653, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_prims_common/wrappers.py", line 151, in _fn
+    result = fn(**bound.arguments)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_refs/__init__.py", line 1260, in add
+    output = prims.add(a, b)
+             ^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_ops.py", line 999, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1653, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/utils/_stats.py", line 29, in wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_subclasses/fake_tensor.py", line 2830, in __torch_dispatch__
+    return self.dispatch(func, types, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_subclasses/fake_tensor.py", line 3688, in dispatch
+    return self._cached_dispatch_impl(func, types, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_subclasses/fake_tensor.py", line 2968, in _cached_dispatch_impl
+    output = self._dispatch_impl(func, types, args, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_subclasses/fake_tensor.py", line 3907, in _dispatch_impl
+    return self._dispatch_impl_after_validation(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_subclasses/fake_tensor.py", line 4017, in _dispatch_impl_after_validation
+    func.prim_meta_impl(*args, **kwargs)
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_prims/__init__.py", line 422, in _prim_elementwise_meta
+    utils.check_same_device(*args_, allow_cpu_scalar_tensors=True)
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_prims_common/__init__.py", line 846, in check_same_device
+    raise RuntimeError(msg)
+torch._inductor.exc.InductorError: RuntimeError: Tensor on device cpu is not on the expected device cuda:0!
+
+Set TORCHDYNAMO_VERBOSE=1 for the full Dynamo stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+

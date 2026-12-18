@@ -1,0 +1,6904 @@
+{
+ "build": "2.16.0.dev20261125+cu132",
+ "arms": [
+  "pt_A",
+  "pt_B",
+  "pt_C",
+  "pt_D",
+  "pt_OAT"
+ ],
+ "seeds": {
+  "pt_A": [
+   "2026",
+   "173173",
+   "941941"
+  ],
+  "pt_B": [
+   "2026",
+   "173173",
+   "941941"
+  ],
+  "pt_C": [
+   "2026",
+   "173173",
+   "941941"
+  ],
+  "pt_D": [
+   "2026",
+   "173173",
+   "941941"
+  ],
+  "pt_OAT": [
+   "2026",
+   "173",
+   "941"
+  ],
+  "WF": [
+   "2026"
+  ]
+ },
+ "per_arm_seed": {
+  "pt_A": {
+   "2026": {
+    "candidates": 579,
+    "in_real_rcs": 9,
+    "distinct_real_rcs": 6,
+    "class1": 4,
+    "class2": 2,
+    "rejected_by_reason": {
+     "precision noise: compiled-vs-eager within 4x eager 1-ulp input-perturbation spread": 269,
+     "ties in sort/argsort/topk/argmax/cummax/median/mode": 200,
+     "precision noise (within eager 1-ulp spread, or passes under emulate_precision_casts)": 36,
+     "invalid input": 1,
+     "precision: cancellation on identical/constant values amplified (rsqrt(eps), near-zero divisor)": 19,
+     "NaN/inf comparison artifact": 14,
+     "integer overflow / out-of-range float->int cast": 27,
+     "not reproduced 2/2 in fresh processes": 2,
+     "low-precision accumulation/rounding difference (compiled closer to true value or fp16 range overflow)": 2,
+     "integer overflow (triage label benign?:integer_wraparound; not minimized)": 5
+    },
+    "rejected_total": 575,
+    "uncounted": 0,
+    "rcs": [
+     "M30",
+     "M36",
+     "M38",
+     "M40",
+     "M56",
+     "M57"
+    ],
+    "members": {
+     "M30": [
+      17653,
+      36126
+     ],
+     "M36": [
+      13150
+     ],
+     "M38": [
+      20689
+     ],
+     "M40": [
+      4772,
+      6690
+     ],
+     "M56": [
+      12280,
+      32167
+     ],
+     "M57": [
+      5686
+     ]
+    }
+   },
+   "173173": {
+    "candidates": 569,
+    "in_real_rcs": 7,
+    "distinct_real_rcs": 4,
+    "class1": 3,
+    "class2": 1,
+    "rejected_by_reason": {
+     "precision noise: compiled-vs-eager within 4x eager 1-ulp input-perturbation spread": 263,
+     "ties in sort/argsort/topk/argmax/cummax/median/mode": 201,
+     "precision noise (within eager 1-ulp spread, or passes under emulate_precision_casts)": 27,
+     "NaN/inf comparison artifact": 8,
+     "precision: cancellation on identical/constant values amplified (rsqrt(eps), near-zero divisor)": 12,
+     "integer overflow / out-of-range float->int cast": 38,
+     "invalid input": 1,
+     "low-precision accumulation/rounding difference (compiled closer to true value or fp16 range overflow)": 1,
+     "integer overflow (triage label benign?:integer_wraparound; not minimized)": 4
+    },
+    "rejected_total": 555,
+    "uncounted": 11,
+    "rcs": [
+     "M15",
+     "M30",
+     "M40",
+     "M56"
+    ],
+    "members": {
+     "M30": [
+      61,
+      44450
+     ],
+     "M40": [
+      1198,
+      6385
+     ],
+     "M56": [
+      4802,
+      71056
+     ],
+     "M15": [
+      47142
+     ]
+    }
+   },
+   "941941": {
+    "candidates": 587,
+    "in_real_rcs": 10,
+    "distinct_real_rcs": 5,
+    "class1": 3,
+    "class2": 2,
+    "rejected_by_reason": {
+     "precision noise: compiled-vs-eager within 4x eager 1-ulp input-perturbation spread": 305,
+     "ties in sort/argsort/topk/argmax/cummax/median/mode": 174,
+     "precision noise (within eager 1-ulp spread, or passes under emulate_precision_casts)": 28,
+     "integer overflow / out-of-range float->int cast": 38,
+     "precision: cancellation on identical/constant values amplified (rsqrt(eps), near-zero divisor)": 11,
+     "NaN/inf comparison artifact": 6,
+     "invalid input": 1,
+     "not reproduced 2/2 in fresh processes": 2,
+     "low-precision accumulation/rounding difference (compiled closer to true value or fp16 range overflow)": 3,
+     "integer overflow (triage label benign?:integer_wraparound; not minimized)": 7
+    },
+    "rejected_total": 575,
+    "uncounted": 9,
+    "rcs": [
+     "M30",
+     "M36",
+     "M40",
+     "M56",
+     "M57"
+    ],
+    "members": {
+     "M40": [
+      661,
+      5577
+     ],
+     "M30": [
+      10416,
+      72608
+     ],
+     "M56": [
+      25727,
+      35262
+     ],
+     "M36": [
+      37940,
+      60995,
+      71147
+     ],
+     "M57": [
+      58552
+     ]
+    }
+   }
+  },
+  "pt_B": {
+   "2026": {
+    "candidates": 904,
+    "in_real_rcs": 163,
+    "distinct_real_rcs": 21,
+    "class1": 16,
+    "class2": 5,
+    "rejected_by_reason": {
+     "precision noise: compiled-vs-eager within 4x eager 1-ulp input-perturbation spread": 283,
+     "precision: cancellation on identical/constant values amplified (rsqrt(eps), near-zero divisor)": 31,
+     "ties in sort/argsort/topk/argmax/cummax/median/mode": 82,
+     "integer UB (div/mod by zero, shift out of range)": 91,
+     "precision noise (within eager 1-ulp spread, or passes under emulate_precision_casts)": 136,
+     "integer overflow / out-of-range float->int cast": 38,
+     "low-precision accumulation/rounding difference (compiled closer to true value or fp16 range overflow)": 64,
+     "invalid input": 1,
+     "NaN/inf comparison artifact": 9,
+     "not reproduced 2/2 in fresh processes": 5,
+     "eager backend also fails (uninitialized memory etc.)": 1,
+     "integer overflow (triage label benign?:integer_wraparound; not minimized)": 90,
+     "ties in sort/topk/argmax (triage label benign:tie_sensitive_index; not minimized)": 3
+    },
+    "rejected_total": 834,
+    "uncounted": 0,
+    "rcs": [
+     "M07",
+     "M14",
+     "M15",
+     "M18",
+     "M19",
+     "M22",
+     "M23",
+     "M24",
+     "M25",
+     "M27",
+     "M28",
+     "M30",
+     "M33",
+     "M36",
+     "M40",
+     "M42",
+     "M47",
+     "M50",
+     "M51",
+     "M56",
+     "M57"
+    ],
+    "members": {
+     "M07": [
+      35277,
+      78466,
+      103358,
+      103395,
+      118766
+     ],
+     "M14": [
+      983,
+      8748,
+      22196
+     ],
+     "M15": [
+      2306
+     ],
+     "M18": [
+      41966,
+      47580
+     ],
+     "M19": [
+      7680,
+      37566,
+      111882
+     ],
+     "M22": [
+      118494
+     ],
+     "M23": [
+      43858
+     ],
+     "M24": [
+      48141
+     ],
+     "M25": [
+      248,
+      252
+     ],
+     "M27": [
+      1612,
+      3306,
+      3832,
+      7082,
+      9064,
+      17634,
+      22129,
+      24753,
+      28915,
+      34332,
+      35059,
+      45368,
+      45889,
+      52129,
+      65324,
+      78414,
+      115129,
+      119316,
+      119590
+     ],
+     "M28": [
+      429,
+      910,
+      4521,
+      4908,
+      4921,
+      6144,
+      7936,
+      9280,
+      9485,
+      10017,
+      10485,
+      10971,
+      11160,
+      13366,
+      15346,
+      17089,
+      18550,
+      18911,
+      18995,
+      19559,
+      20756,
+      21096,
+      21127,
+      22896,
+      24325,
+      25300,
+      27301,
+      29324,
+      30656,
+      31512,
+      33772,
+      33788,
+      34593,
+      35785,
+      36306,
+      37588,
+      37644,
+      40486,
+      40555,
+      40557,
+      42548,
+      43875,
+      46096,
+      46335,
+      49501,
+      49844,
+      51043,
+      51397,
+      52568,
+      52601,
+      55558,
+      57330,
+      58520,
+      58749,
+      60638,
+      61065,
+      63227,
+      63238,
+      64750,
+      64778,
+      66467,
+      66560,
+      68702,
+      70780,
+      71582,
+      71611,
+      72240,
+      73303,
+      74115,
+      74133,
+      75399,
+      77722,
+      101102,
+      101259,
+      102304,
+      102981,
+      103088,
+      103097,
+      103886,
+      103944,
+      105103,
+      105110,
+      105111,
+      105112,
+      105684,
+      105697,
+      105700,
+      105702,
+      105752,
+      105787,
+      106286,
+      110577,
+      112463,
+      112471,
+      112829,
+      112852,
+      113434,
+      113467,
+      116289,
+      116461,
+      116860,
+      117866,
+      118022,
+      118186,
+      119475,
+      120510,
+      120541,
+      120665,
+      121073,
+      121167
+     ],
+     "M30": [
+      4715,
+      29965,
+      31920
+     ],
+     "M33": [
+      860
+     ],
+     "M36": [
+      11216,
+      101691
+     ],
+     "M40": [
+      7635,
+      18814
+     ],
+     "M42": [
+      116560
+     ],
+     "M47": [
+      1347
+     ],
+     "M50": [
+      1293,
+      19624
+     ],
+     "M51": [
+      57192
+     ],
+     "M56": [
+      7329
+     ],
+     "M57": [
+      6024
+     ]
+    }
+   },
+   "173173": {
+    "candidates": 1206,
+    "in_real_rcs": 311,
+    "distinct_real_rcs": 12,
+    "class1": 10,
+    "class2": 2,
+    "rejected_by_reason": {
+     "integer UB (div/mod by zero, shift out of range)": 120,
+     "NaN/inf comparison artifact": 28,
+     "precision noise: compiled-vs-eager within 4x eager 1-ulp input-perturbation spread": 368,
+     "ties in sort/argsort/topk/argmax/cummax/median/mode": 90,
+     "precision noise (within eager 1-ulp spread, or passes under emulate_precision_casts)": 135,
+     "precision: cancellation on identical/constant values amplified (rsqrt(eps), near-zero divisor)": 28,
+     "harness artifact": 3,
+     "integer overflow / out-of-range float->int cast": 12,
+     "low-precision accumulation/rounding difference (compiled closer to true value or fp16 range overflow)": 13,
+     "not reproduced 2/2 in fresh processes": 15,
+     "eager backend also fails (uninitialized memory etc.)": 3,
+     "integer overflow (triage label benign?:integer_wraparound; not minimized)": 99,
+     "ties in sort/topk/argmax (triage label benign:tie_sensitive_index; not minimized)": 5
+    },
+    "rejected_total": 919,
+    "uncounted": 80,
+    "rcs": [
+     "M08",
+     "M14",
+     "M25",
+     "M27",
+     "M28",
+     "M30",
+     "M36",
+     "M40",
+     "M42",
+     "M44",
+     "M47",
+     "M56"
+    ],
+    "members": {
+     "M30": [
+      69,
+      10631,
+      23779
+     ],
+     "M28": [
+      1165,
+      1184,
+      3088,
+      6850,
+      7194,
+      7564,
+      9702,
+      12047,
+      14252,
+      16369,
+      16439,
+      18173,
+      18913,
+      21557,
+      26568,
+      26854,
+      32922,
+      32995,
+      37816,
+      106257,
+      106261,
+      106270,
+      106300,
+      109810,
+      109865,
+      119882,
+      119904,
+      126425,
+      126429,
+      126462,
+      128049,
+      131255,
+      131266,
+      132847,
+      133678,
+      133700,
+      133702,
+      144611,
+      145945,
+      148453,
+      2000155,
+      2000224,
+      2000916
+     ],
+     "M36": [
+      1368,
+      2992,
+      3014,
+      3026,
+      3040,
+      3050,
+      8705,
+      8710,
+      8717,
+      8724,
+      8738,
+      8741,
+      8749,
+      8762,
+      8775,
+      12304,
+      13571,
+      13578,
+      13580,
+      13587,
+      13610,
+      14325,
+      14348,
+      14391,
+      15128,
+      15375,
+      15390,
+      16478,
+      16480,
+      20667,
+      20669,
+      20671,
+      20672,
+      20698,
+      20715,
+      22424,
+      22428,
+      23267,
+      23277,
+      23514,
+      23520,
+      23524,
+      23526,
+      23533,
+      23536,
+      23540,
+      23549,
+      23570,
+      23578,
+      23598,
+      23605,
+      28830,
+      28850,
+      28870,
+      30290,
+      30291,
+      30340,
+      30349,
+      30350,
+      30363,
+      31408,
+      31416,
+      31422,
+      31481,
+      31483,
+      31491,
+      31498,
+      31529,
+      31560,
+      31573,
+      37162,
+      37192,
+      37217,
+      37224,
+      37233,
+      37241,
+      41890,
+      41898,
+      100095,
+      100127,
+      100142,
+      100143,
+      100172,
+      100466,
+      100510,
+      100514,
+      100569,
+      100581,
+      102674,
+      102700,
+      107666,
+      108316,
+      108333,
+      108334,
+      108348,
+      108350,
+      108358,
+      108365,
+      111122,
+      111123,
+      112590,
+      113214,
+      113222,
+      113639,
+      116934,
+      116941,
+      116961,
+      117005,
+      117011,
+      119954,
+      120484,
+      120485,
+      120536,
+      120562,
+      121803,
+      123652,
+      123686,
+      123715,
+      124893,
+      124905,
+      124914,
+      124941,
+      124957,
+      124967,
+      124979,
+      128182,
+      128185,
+      128201,
+      128224,
+      128244,
+      130063,
+      130103,
+      131657,
+      131723,
+      135202,
+      135219,
+      135279,
+      135299,
+      136848,
+      136855,
+      136871,
+      136880,
+      136883,
+      137794,
+      137815,
+      137871,
+      139708,
+      141551,
+      141552,
+      141614,
+      141620,
+      142561,
+      142635,
+      142649,
+      142678,
+      143060,
+      146816,
+      146819,
+      146834,
+      146859,
+      147027,
+      147031,
+      147053,
+      147056,
+      147057,
+      147070,
+      147106,
+      147115,
+      148632,
+      148878,
+      150324,
+      153405,
+      153747,
+      153827,
+      155238,
+      155262,
+      155766,
+      155783,
+      155796,
+      155798,
+      155811,
+      155813,
+      155818,
+      155837,
+      155858,
+      2001680,
+      2001692,
+      2001748
+     ],
+     "M40": [
+      1387,
+      13462
+     ],
+     "M14": [
+      1933,
+      17896,
+      19304,
+      26965,
+      33292,
+      33447,
+      34243,
+      34263,
+      34264,
+      34340,
+      34349,
+      36041,
+      36050,
+      41987,
+      42005,
+      42019,
+      42023,
+      42052,
+      105458,
+      105468,
+      105483,
+      105532,
+      108804,
+      108845,
+      108848,
+      111541,
+      111549,
+      111568,
+      114361,
+      114365,
+      114419,
+      121531,
+      121541,
+      121559,
+      121575,
+      121578,
+      125938,
+      137067,
+      137078,
+      137088,
+      137112,
+      137117,
+      137125,
+      137135,
+      139468,
+      139469,
+      139505,
+      139512,
+      152749,
+      2000024,
+      2000045,
+      2000279
+     ],
+     "M25": [
+      6773,
+      6833
+     ],
+     "M47": [
+      7067
+     ],
+     "M27": [
+      12233,
+      17865,
+      22998,
+      23359,
+      24764,
+      40265,
+      100299,
+      101132,
+      121991,
+      130457,
+      135304,
+      135629,
+      144206,
+      146368,
+      151280
+     ],
+     "M56": [
+      15700,
+      115588
+     ],
+     "M44": [
+      17730
+     ],
+     "M42": [
+      125215
+     ],
+     "M08": [
+      142386
+     ]
+    }
+   },
+   "941941": {
+    "candidates": 1184,
+    "in_real_rcs": 267,
+    "distinct_real_rcs": 13,
+    "class1": 10,
+    "class2": 3,
+    "rejected_by_reason": {
+     "precision noise (within eager 1-ulp spread, or passes under emulate_precision_casts)": 127,
+     "integer overflow / out-of-range float->int cast": 14,
+     "NaN/inf comparison artifact": 20,
+     "precision noise: compiled-vs-eager within 4x eager 1-ulp input-perturbation spread": 418,
+     "ties in sort/argsort/topk/argmax/cummax/median/mode": 93,
+     "invalid input": 1,
+     "integer UB (div/mod by zero, shift out of range)": 112,
+     "low-precision accumulation/rounding difference (compiled closer to true value or fp16 range overflow)": 11,
+     "precision: cancellation on identical/constant values amplified (rsqrt(eps), near-zero divisor)": 28,
+     "harness artifact": 1,
+     "not reproduced 2/2 in fresh processes": 7,
+     "eager backend also fails (uninitialized memory etc.)": 2,
+     "integer overflow (triage label benign?:integer_wraparound; not minimized)": 79,
+     "ties in sort/topk/argmax (triage label benign:tie_sensitive_index; not minimized)": 4
+    },
+    "rejected_total": 917,
+    "uncounted": 83,
+    "rcs": [
+     "M14",
+     "M18",
+     "M25",
+     "M27",
+     "M28",
+     "M30",
+     "M31",
+     "M36",
+     "M40",
+     "M42",
+     "M47",
+     "M56",
+     "M68"
+    ],
+    "members": {
+     "M28": [
+      246,
+      250,
+      529,
+      623,
+      5478,
+      7260,
+      13768,
+      14174,
+      15744,
+      15760,
+      17367,
+      32022,
+      32024,
+      34079,
+      36023,
+      37460,
+      41956,
+      44599,
+      105899,
+      106775,
+      107657,
+      108943,
+      120929,
+      123333,
+      129462,
+      130977,
+      143290,
+      146227,
+      147072,
+      149851,
+      2000967,
+      2002396
+     ],
+     "M47": [
+      420
+     ],
+     "M36": [
+      476,
+      1295,
+      1332,
+      1741,
+      3510,
+      3569,
+      3929,
+      3953,
+      3963,
+      3966,
+      3969,
+      3971,
+      3975,
+      3978,
+      3987,
+      3999,
+      4006,
+      4022,
+      9230,
+      9756,
+      9771,
+      9775,
+      12899,
+      12915,
+      12936,
+      12964,
+      12966,
+      13800,
+      13812,
+      16619,
+      16660,
+      16670,
+      18134,
+      18148,
+      18157,
+      20961,
+      21023,
+      21031,
+      21887,
+      21904,
+      21913,
+      21916,
+      21928,
+      21930,
+      21937,
+      21940,
+      21955,
+      21966,
+      21976,
+      28386,
+      28422,
+      28870,
+      28919,
+      28962,
+      36051,
+      36062,
+      36093,
+      41892,
+      41900,
+      41901,
+      41918,
+      41930,
+      41934,
+      41936,
+      41938,
+      41940,
+      47728,
+      47743,
+      47744,
+      47750,
+      47773,
+      47792,
+      47805,
+      47813,
+      47946,
+      47955,
+      47961,
+      47984,
+      47995,
+      48002,
+      48023,
+      48024,
+      105969,
+      106000,
+      106010,
+      106551,
+      106576,
+      107223,
+      107265,
+      107270,
+      107284,
+      107286,
+      111843,
+      111883,
+      111917,
+      111938,
+      111959,
+      111999,
+      112007,
+      112012,
+      112016,
+      116307,
+      116360,
+      120355,
+      121469,
+      121489,
+      121534,
+      125736,
+      128107,
+      131122,
+      131141,
+      131440,
+      131472,
+      132176,
+      132199,
+      132255,
+      133604,
+      133653,
+      134672,
+      136032,
+      136085,
+      137751,
+      137762,
+      138030,
+      138054,
+      138232,
+      138277,
+      138365,
+      138414,
+      140721,
+      140734,
+      140744,
+      140763,
+      142103,
+      142108,
+      142110,
+      142112,
+      142130,
+      142167,
+      143406,
+      143423,
+      143450,
+      143469,
+      143470,
+      143473,
+      143478,
+      147559,
+      147560,
+      147579,
+      147597,
+      147610,
+      147618,
+      147622,
+      150418,
+      2000775
+     ],
+     "M40": [
+      1313,
+      3738
+     ],
+     "M30": [
+      2528,
+      2541,
+      45652
+     ],
+     "M14": [
+      6623,
+      11285,
+      11312,
+      14295,
+      14308,
+      14314,
+      16334,
+      28353,
+      28367,
+      39544,
+      39566,
+      39581,
+      39598,
+      40112,
+      40141,
+      42540,
+      42804,
+      43582,
+      46107,
+      46147,
+      105743,
+      108895,
+      109215,
+      109298,
+      109310,
+      109381,
+      115442,
+      115449,
+      115496,
+      115545,
+      115559,
+      115572,
+      115594,
+      123544,
+      128825,
+      129308,
+      129347,
+      132467,
+      136974,
+      136987,
+      137026,
+      137102,
+      141247,
+      141276,
+      141902,
+      142310,
+      142342,
+      142435,
+      142466,
+      142474,
+      142475,
+      142479,
+      149358,
+      2001000
+     ],
+     "M27": [
+      9174,
+      17871,
+      21047,
+      40549,
+      103047,
+      115736,
+      117032,
+      120164,
+      134065,
+      135575,
+      2001133,
+      2002653
+     ],
+     "M25": [
+      10348,
+      10452
+     ],
+     "M68": [
+      10425
+     ],
+     "M42": [
+      20202
+     ],
+     "M31": [
+      25386
+     ],
+     "M56": [
+      104301,
+      114362
+     ],
+     "M18": [
+      111616
+     ]
+    }
+   }
+  },
+  "pt_C": {
+   "2026": {
+    "candidates": 611,
+    "in_real_rcs": 113,
+    "distinct_real_rcs": 41,
+    "class1": 29,
+    "class2": 12,
+    "rejected_by_reason": {
+     "precision noise: compiled-vs-eager within 4x eager 1-ulp input-perturbation spread": 153,
+     "precision noise (within eager 1-ulp spread, or passes under emulate_precision_casts)": 76,
+     "NaN/inf comparison artifact": 74,
+     "harness artifact": 2,
+     "integer UB (div/mod by zero, shift out of range)": 49,
+     "explicitly unsupported feature (NotImplementedError NYI)": 1,
+     "integer overflow / out-of-range float->int cast": 58,
+     "eager backend also fails (uninitialized memory etc.)": 20,
+     "precision: cancellation on identical/constant values amplified (rsqrt(eps), near-zero divisor)": 12,
+     "ties in sort/argsort/topk/argmax/cummax/median/mode": 29,
+     "low-precision accumulation/rounding difference (compiled closer to true value or fp16 range overflow)": 15,
+     "invalid input": 3,
+     "RNG difference (passes with fallback_random)": 1,
+     "not reproduced 2/2 in fresh processes": 5,
+     "integer overflow (triage label benign?:integer_wraparound; not minimized)": 34,
+     "ties in sort/topk/argmax (triage label benign:tie_sensitive_index; not minimized)": 55
+    },
+    "rejected_total": 587,
+    "uncounted": 0,
+    "rcs": [
+     "M01",
+     "M02",
+     "M03",
+     "M04",
+     "M05",
+     "M06",
+     "M07",
+     "M09",
+     "M10",
+     "M12",
+     "M13",
+     "M14",
+     "M16",
+     "M21",
+     "M24",
+     "M25",
+     "M26",
+     "M27",
+     "M28",
+     "M30",
+     "M32",
+     "M33",
+     "M35",
+     "M36",
+     "M37",
+     "M39",
+     "M40",
+     "M42",
+     "M44",
+     "M45",
+     "M46",
+     "M47",
+     "M52",
+     "M53",
+     "M56",
+     "M61",
+     "M62",
+     "M64",
+     "M66",
+     "M67",
+     "M68"
+    ],
+    "members": {
+     "M01": [
+      49,
+      1184,
+      70982
+     ],
+     "M02": [
+      53247
+     ],
+     "M03": [
+      55392
+     ],
+     "M04": [
+      5900,
+      8563,
+      33244
+     ],
+     "M05": [
+      6596,
+      8777,
+      14825,
+      20321
+     ],
+     "M06": [
+      17176,
+      46411,
+      89325
+     ],
+     "M07": [
+      82,
+      705,
+      20458,
+      28802,
+      32311,
+      65282,
+      67022
+     ],
+     "M09": [
+      26932,
+      27476
+     ],
+     "M10": [
+      709,
+      38969
+     ],
+     "M12": [
+      3218,
+      16193,
+      48621,
+      58720,
+      60617,
+      60742,
+      65190,
+      78945,
+      82426
+     ],
+     "M13": [
+      9962
+     ],
+     "M14": [
+      10039,
+      25066,
+      41355,
+      76884,
+      78029,
+      80217
+     ],
+     "M16": [
+      72092
+     ],
+     "M21": [
+      13594
+     ],
+     "M24": [
+      27454
+     ],
+     "M25": [
+      6122,
+      9290
+     ],
+     "M26": [
+      3625
+     ],
+     "M27": [
+      332,
+      3683,
+      5312,
+      28209,
+      52332,
+      55898,
+      76024,
+      95277
+     ],
+     "M28": [
+      49657,
+      52041,
+      72607,
+      72994
+     ],
+     "M30": [
+      48106,
+      92314
+     ],
+     "M32": [
+      19108
+     ],
+     "M33": [
+      79399
+     ],
+     "M35": [
+      876
+     ],
+     "M36": [
+      11105,
+      13338,
+      15087,
+      18137,
+      20400,
+      21285,
+      41856,
+      46957,
+      47241,
+      47415,
+      51312,
+      58221,
+      59497,
+      60449,
+      61733,
+      62150,
+      66700,
+      69751,
+      75436,
+      79718,
+      83216,
+      85498,
+      87870,
+      99134,
+      99327
+     ],
+     "M37": [
+      1868,
+      23199
+     ],
+     "M39": [
+      4104
+     ],
+     "M40": [
+      868,
+      50524
+     ],
+     "M42": [
+      26707
+     ],
+     "M44": [
+      17653
+     ],
+     "M45": [
+      7728,
+      21006,
+      38136,
+      67189
+     ],
+     "M46": [
+      21948
+     ],
+     "M47": [
+      13556
+     ],
+     "M52": [
+      8188
+     ],
+     "M53": [
+      80955
+     ],
+     "M56": [
+      62407
+     ],
+     "M61": [
+      42642
+     ],
+     "M62": [
+      62646
+     ],
+     "M64": [
+      83902,
+      96463
+     ],
+     "M66": [
+      80904
+     ],
+     "M67": [
+      719
+     ],
+     "M68": [
+      45846
+     ]
+    }
+   },
+   "173173": {
+    "candidates": 628,
+    "in_real_rcs": 76,
+    "distinct_real_rcs": 24,
+    "class1": 19,
+    "class2": 5,
+    "rejected_by_reason": {
+     "integer UB (div/mod by zero, shift out of range)": 49,
+     "integer overflow / out-of-range float->int cast": 56,
+     "precision noise: compiled-vs-eager within 4x eager 1-ulp input-perturbation spread": 181,
+     "not reproduced 2/2 in fresh processes": 4,
+     "explicitly unsupported feature (NotImplementedError NYI)": 1,
+     "precision noise (within eager 1-ulp spread, or passes under emulate_precision_casts)": 56,
+     "low-precision accumulation/rounding difference (compiled closer to true value or fp16 range overflow)": 9,
+     "eager backend also fails (uninitialized memory etc.)": 19,
+     "ties in sort/argsort/topk/argmax/cummax/median/mode": 22,
+     "NaN/inf comparison artifact": 72,
+     "harness artifact": 2,
+     "precision: cancellation on identical/constant values amplified (rsqrt(eps), near-zero divisor)": 5,
+     "invalid input": 1,
+     "ties in sort/topk/argmax (triage label benign:tie_sensitive_index; not minimized)": 49,
+     "integer overflow (triage label benign?:integer_wraparound; not minimized)": 37
+    },
+    "rejected_total": 563,
+    "uncounted": 75,
+    "rcs": [
+     "M01",
+     "M05",
+     "M07",
+     "M09",
+     "M10",
+     "M12",
+     "M13",
+     "M14",
+     "M21",
+     "M25",
+     "M26",
+     "M27",
+     "M28",
+     "M30",
+     "M36",
+     "M37",
+     "M40",
+     "M42",
+     "M44",
+     "M46",
+     "M52",
+     "M53",
+     "M61",
+     "M68"
+    ],
+    "members": {
+     "M01": [
+      52,
+      2566,
+      18051
+     ],
+     "M53": [
+      319
+     ],
+     "M40": [
+      434,
+      561
+     ],
+     "M14": [
+      1035,
+      18075,
+      27550,
+      35911,
+      49051,
+      79709,
+      82490,
+      88370
+     ],
+     "M52": [
+      2509
+     ],
+     "M46": [
+      3773,
+      9018
+     ],
+     "M12": [
+      4567,
+      13603,
+      19225,
+      25924,
+      27504,
+      40956,
+      48888,
+      64401,
+      64884,
+      65558,
+      81762
+     ],
+     "M25": [
+      6024,
+      7033
+     ],
+     "M37": [
+      6114,
+      9551
+     ],
+     "M21": [
+      7992
+     ],
+     "M27": [
+      8841,
+      36552,
+      40192,
+      41804,
+      50927,
+      52578
+     ],
+     "M44": [
+      9761
+     ],
+     "M36": [
+      16359,
+      20235,
+      20564,
+      22870,
+      44444,
+      52017,
+      55189,
+      59335,
+      68972,
+      69059,
+      70040,
+      73237,
+      81442,
+      83864,
+      85512,
+      86197,
+      94999
+     ],
+     "M05": [
+      16899,
+      42248,
+      80639
+     ],
+     "M26": [
+      18488
+     ],
+     "M09": [
+      30913
+     ],
+     "M13": [
+      39902
+     ],
+     "M10": [
+      45870,
+      49225,
+      84400
+     ],
+     "M42": [
+      46793
+     ],
+     "M30": [
+      47283,
+      53399,
+      78310
+     ],
+     "M68": [
+      49316
+     ],
+     "M07": [
+      52280
+     ],
+     "M61": [
+      52845
+     ],
+     "M28": [
+      56293,
+      64056,
+      75003
+     ]
+    }
+   },
+   "941941": {
+    "candidates": 627,
+    "in_real_rcs": 82,
+    "distinct_real_rcs": 24,
+    "class1": 18,
+    "class2": 6,
+    "rejected_by_reason": {
+     "eager backend also fails (uninitialized memory etc.)": 13,
+     "harness artifact": 2,
+     "precision noise: compiled-vs-eager within 4x eager 1-ulp input-perturbation spread": 191,
+     "precision noise (within eager 1-ulp spread, or passes under emulate_precision_casts)": 57,
+     "NaN/inf comparison artifact": 75,
+     "integer UB (div/mod by zero, shift out of range)": 53,
+     "integer overflow / out-of-range float->int cast": 57,
+     "ties in sort/argsort/topk/argmax/cummax/median/mode": 13,
+     "low-precision accumulation/rounding difference (compiled closer to true value or fp16 range overflow)": 11,
+     "explicitly unsupported feature (NotImplementedError NYI)": 1,
+     "not reproduced 2/2 in fresh processes": 2,
+     "precision: cancellation on identical/constant values amplified (rsqrt(eps), near-zero divisor)": 2,
+     "invalid input": 1,
+     "ties in sort/topk/argmax (triage label benign:tie_sensitive_index; not minimized)": 56,
+     "integer overflow (triage label benign?:integer_wraparound; not minimized)": 28
+    },
+    "rejected_total": 562,
+    "uncounted": 67,
+    "rcs": [
+     "M01",
+     "M05",
+     "M07",
+     "M09",
+     "M10",
+     "M12",
+     "M14",
+     "M19",
+     "M21",
+     "M25",
+     "M26",
+     "M27",
+     "M28",
+     "M30",
+     "M36",
+     "M37",
+     "M40",
+     "M44",
+     "M46",
+     "M47",
+     "M52",
+     "M53",
+     "M56",
+     "M68"
+    ],
+    "members": {
+     "M01": [
+      1,
+      11716,
+      31578
+     ],
+     "M25": [
+      381,
+      7336
+     ],
+     "M21": [
+      482
+     ],
+     "M14": [
+      1799,
+      4570,
+      6163,
+      26827,
+      86986,
+      99996
+     ],
+     "M12": [
+      2841,
+      5989,
+      16833,
+      24605,
+      28979,
+      30252,
+      31247,
+      38659,
+      38731,
+      41577,
+      41960,
+      47045,
+      52711,
+      77668,
+      96192
+     ],
+     "M05": [
+      3182,
+      27348,
+      33143
+     ],
+     "M36": [
+      5748,
+      16095,
+      28938,
+      42788,
+      44574,
+      54185,
+      54329,
+      59144,
+      60339,
+      67254,
+      77461,
+      79645,
+      83276,
+      85006,
+      87852,
+      98694
+     ],
+     "M40": [
+      7043,
+      22403
+     ],
+     "M09": [
+      7864,
+      31883
+     ],
+     "M27": [
+      8663,
+      26757,
+      31935,
+      67755,
+      69566,
+      73481,
+      89061,
+      94019
+     ],
+     "M53": [
+      12668
+     ],
+     "M26": [
+      18450
+     ],
+     "M28": [
+      19440,
+      23534,
+      52076,
+      59425,
+      71984,
+      79677,
+      84555,
+      88921
+     ],
+     "M10": [
+      20653,
+      74400
+     ],
+     "M52": [
+      21003
+     ],
+     "M68": [
+      22538
+     ],
+     "M47": [
+      26414
+     ],
+     "M07": [
+      26841
+     ],
+     "M37": [
+      31331
+     ],
+     "M56": [
+      34821
+     ],
+     "M46": [
+      38467,
+      58248,
+      66011
+     ],
+     "M44": [
+      71228
+     ],
+     "M30": [
+      87482
+     ],
+     "M19": [
+      96054
+     ]
+    }
+   }
+  },
+  "pt_D": {
+   "2026": {
+    "candidates": 699,
+    "in_real_rcs": 136,
+    "distinct_real_rcs": 43,
+    "class1": 31,
+    "class2": 12,
+    "rejected_by_reason": {
+     "NaN/inf comparison artifact": 86,
+     "harness artifact": 3,
+     "precision noise: compiled-vs-eager within 4x eager 1-ulp input-perturbation spread": 156,
+     "low-precision accumulation/rounding difference (compiled closer to true value or fp16 range overflow)": 30,
+     "integer UB (div/mod by zero, shift out of range)": 59,
+     "precision noise (within eager 1-ulp spread, or passes under emulate_precision_casts)": 109,
+     "ties in sort/argsort/topk/argmax/cummax/median/mode": 29,
+     "integer overflow / out-of-range float->int cast": 56,
+     "eager backend also fails (uninitialized memory etc.)": 11,
+     "invalid input": 7,
+     "not reproduced 2/2 in fresh processes": 4,
+     "precision: cancellation on identical/constant values amplified (rsqrt(eps), near-zero divisor)": 12,
+     "explicitly unsupported feature (NotImplementedError NYI)": 1,
+     "integer overflow (triage label benign?:integer_wraparound; not minimized)": 22,
+     "ties in sort/topk/argmax (triage label benign:tie_sensitive_index; not minimized)": 66
+    },
+    "rejected_total": 651,
+    "uncounted": 0,
+    "rcs": [
+     "M01",
+     "M03",
+     "M04",
+     "M05",
+     "M06",
+     "M07",
+     "M08",
+     "M09",
+     "M10",
+     "M12",
+     "M13",
+     "M14",
+     "M16",
+     "M17",
+     "M21",
+     "M24",
+     "M25",
+     "M26",
+     "M27",
+     "M28",
+     "M30",
+     "M32",
+     "M33",
+     "M35",
+     "M36",
+     "M37",
+     "M39",
+     "M40",
+     "M41",
+     "M42",
+     "M44",
+     "M45",
+     "M46",
+     "M49",
+     "M51",
+     "M52",
+     "M53",
+     "M54",
+     "M61",
+     "M63",
+     "M64",
+     "M65",
+     "M68"
+    ],
+    "members": {
+     "M01": [
+      66,
+      165904
+     ],
+     "M03": [
+      103178,
+      135939,
+      136399,
+      188598
+     ],
+     "M04": [
+      106068,
+      147386,
+      152696,
+      158130
+     ],
+     "M05": [
+      1931,
+      154657,
+      194408
+     ],
+     "M06": [
+      118697,
+      133596,
+      164526
+     ],
+     "M07": [
+      48,
+      1548,
+      113320
+     ],
+     "M08": [
+      125814
+     ],
+     "M09": [
+      140939
+     ],
+     "M10": [
+      688,
+      162703
+     ],
+     "M12": [
+      100545,
+      121453,
+      139510,
+      140254,
+      149968,
+      158716,
+      181116,
+      183969,
+      187689
+     ],
+     "M13": [
+      103536
+     ],
+     "M14": [
+      110351,
+      115471,
+      122538,
+      125870,
+      139096,
+      145028,
+      177350,
+      181911
+     ],
+     "M16": [
+      107740
+     ],
+     "M17": [
+      160358
+     ],
+     "M21": [
+      118055
+     ],
+     "M24": [
+      110140,
+      120133,
+      128318,
+      159892,
+      166124,
+      184454,
+      191467
+     ],
+     "M25": [
+      1017,
+      101549
+     ],
+     "M26": [
+      101676,
+      152608
+     ],
+     "M27": [
+      711,
+      1428,
+      2130,
+      100165,
+      104344,
+      105324,
+      107893,
+      110440,
+      118483,
+      123630,
+      124400,
+      129484,
+      134198,
+      135531,
+      139919,
+      162087,
+      168022,
+      188252,
+      188763,
+      193758
+     ],
+     "M28": [
+      112006,
+      114782,
+      125414,
+      137117,
+      144605,
+      146384,
+      155661,
+      161631,
+      172673,
+      174129,
+      183635
+     ],
+     "M30": [
+      154746,
+      194674
+     ],
+     "M32": [
+      113105
+     ],
+     "M33": [
+      124564
+     ],
+     "M35": [
+      233
+     ],
+     "M36": [
+      102696,
+      106734,
+      107595,
+      108413,
+      110532,
+      111252,
+      116292,
+      126526,
+      127607,
+      129957,
+      137411,
+      138631,
+      145407,
+      150077,
+      152313,
+      164292,
+      174090,
+      179607,
+      181220,
+      181407,
+      188633,
+      195923,
+      197159
+     ],
+     "M37": [
+      1913,
+      104444
+     ],
+     "M39": [
+      112392
+     ],
+     "M40": [
+      114052,
+      119370
+     ],
+     "M41": [
+      131826
+     ],
+     "M42": [
+      127518
+     ],
+     "M44": [
+      109496
+     ],
+     "M45": [
+      177222
+     ],
+     "M46": [
+      164936,
+      175820
+     ],
+     "M49": [
+      175061
+     ],
+     "M51": [
+      128666
+     ],
+     "M52": [
+      103274
+     ],
+     "M53": [
+      142886
+     ],
+     "M54": [
+      102692
+     ],
+     "M61": [
+      102987
+     ],
+     "M63": [
+      196908
+     ],
+     "M64": [
+      101254,
+      150404
+     ],
+     "M65": [
+      118559
+     ],
+     "M68": [
+      110913
+     ]
+    }
+   },
+   "173173": {
+    "candidates": 696,
+    "in_real_rcs": 103,
+    "distinct_real_rcs": 25,
+    "class1": 20,
+    "class2": 5,
+    "rejected_by_reason": {
+     "harness artifact": 4,
+     "precision noise: compiled-vs-eager within 4x eager 1-ulp input-perturbation spread": 200,
+     "precision noise (within eager 1-ulp spread, or passes under emulate_precision_casts)": 46,
+     "integer overflow / out-of-range float->int cast": 43,
+     "NaN/inf comparison artifact": 81,
+     "eager backend also fails (uninitialized memory etc.)": 16,
+     "low-precision accumulation/rounding difference (compiled closer to true value or fp16 range overflow)": 19,
+     "integer UB (div/mod by zero, shift out of range)": 48,
+     "ties in sort/argsort/topk/argmax/cummax/median/mode": 39,
+     "precision: cancellation on identical/constant values amplified (rsqrt(eps), near-zero divisor)": 7,
+     "not reproduced 2/2 in fresh processes": 9,
+     "explicitly unsupported feature (NotImplementedError NYI)": 1,
+     "invalid input": 1,
+     "ties in sort/topk/argmax (triage label benign:tie_sensitive_index; not minimized)": 101,
+     "integer overflow (triage label benign?:integer_wraparound; not minimized)": 36
+    },
+    "rejected_total": 651,
+    "uncounted": 79,
+    "rcs": [
+     "M01",
+     "M05",
+     "M09",
+     "M10",
+     "M12",
+     "M13",
+     "M14",
+     "M21",
+     "M25",
+     "M26",
+     "M27",
+     "M28",
+     "M30",
+     "M32",
+     "M36",
+     "M37",
+     "M40",
+     "M41",
+     "M42",
+     "M44",
+     "M46",
+     "M52",
+     "M53",
+     "M61",
+     "M68"
+    ],
+    "members": {
+     "M01": [
+      203,
+      4307,
+      15336
+     ],
+     "M53": [
+      271
+     ],
+     "M37": [
+      346,
+      7644
+     ],
+     "M40": [
+      382,
+      2408
+     ],
+     "M13": [
+      538
+     ],
+     "M27": [
+      595,
+      1582,
+      2077,
+      3595,
+      5906,
+      7092,
+      12063,
+      17165,
+      22970,
+      23211,
+      32486,
+      32596,
+      34012,
+      39968,
+      42274,
+      45842,
+      50148,
+      60883,
+      62724,
+      65498,
+      75763,
+      76400,
+      79263,
+      89509,
+      99368
+     ],
+     "M36": [
+      851,
+      1852,
+      3672,
+      13164,
+      14408,
+      25940,
+      28827,
+      29552,
+      38864,
+      47805,
+      52601,
+      55574,
+      59019,
+      59045,
+      61374,
+      65150,
+      72276,
+      87560,
+      90691,
+      91553,
+      91584,
+      98141
+     ],
+     "M09": [
+      1839
+     ],
+     "M05": [
+      2333,
+      12225,
+      22935
+     ],
+     "M68": [
+      4104
+     ],
+     "M12": [
+      4818,
+      19765,
+      38100,
+      69910,
+      72441,
+      77009,
+      81535
+     ],
+     "M14": [
+      7440,
+      16803,
+      38557,
+      45335,
+      52558,
+      85293
+     ],
+     "M25": [
+      7707,
+      11338
+     ],
+     "M26": [
+      8692,
+      31099
+     ],
+     "M44": [
+      10389
+     ],
+     "M28": [
+      15165,
+      29609,
+      29846,
+      33974,
+      50610,
+      56059,
+      57067,
+      66643,
+      74654,
+      75206,
+      89285,
+      91646
+     ],
+     "M52": [
+      17083
+     ],
+     "M30": [
+      23328,
+      38637
+     ],
+     "M61": [
+      27541
+     ],
+     "M42": [
+      40264
+     ],
+     "M46": [
+      45677,
+      72883
+     ],
+     "M10": [
+      52716,
+      58356
+     ],
+     "M41": [
+      62948
+     ],
+     "M21": [
+      66811
+     ],
+     "M32": [
+      73428
+     ]
+    }
+   },
+   "941941": {
+    "candidates": 711,
+    "in_real_rcs": 100,
+    "distinct_real_rcs": 25,
+    "class1": 19,
+    "class2": 6,
+    "rejected_by_reason": {
+     "eager backend also fails (uninitialized memory etc.)": 19,
+     "harness artifact": 3,
+     "precision noise: compiled-vs-eager within 4x eager 1-ulp input-perturbation spread": 196,
+     "NaN/inf comparison artifact": 86,
+     "precision noise (within eager 1-ulp spread, or passes under emulate_precision_casts)": 35,
+     "integer overflow / out-of-range float->int cast": 59,
+     "integer UB (div/mod by zero, shift out of range)": 48,
+     "ties in sort/argsort/topk/argmax/cummax/median/mode": 40,
+     "low-precision accumulation/rounding difference (compiled closer to true value or fp16 range overflow)": 15,
+     "precision: cancellation on identical/constant values amplified (rsqrt(eps), near-zero divisor)": 3,
+     "not reproduced 2/2 in fresh processes": 4,
+     "explicitly unsupported feature (NotImplementedError NYI)": 1,
+     "invalid input": 1,
+     "ties in sort/topk/argmax (triage label benign:tie_sensitive_index; not minimized)": 93,
+     "integer overflow (triage label benign?:integer_wraparound; not minimized)": 30
+    },
+    "rejected_total": 633,
+    "uncounted": 101,
+    "rcs": [
+     "M01",
+     "M05",
+     "M07",
+     "M10",
+     "M12",
+     "M14",
+     "M21",
+     "M25",
+     "M26",
+     "M27",
+     "M28",
+     "M32",
+     "M35",
+     "M36",
+     "M37",
+     "M40",
+     "M41",
+     "M42",
+     "M44",
+     "M47",
+     "M52",
+     "M53",
+     "M56",
+     "M61",
+     "M68"
+    ],
+    "members": {
+     "M01": [
+      9,
+      18594,
+      63332
+     ],
+     "M14": [
+      108,
+      565,
+      6516,
+      14205,
+      16370,
+      37122,
+      37295,
+      77199,
+      102518
+     ],
+     "M27": [
+      282,
+      5511,
+      6160,
+      6576,
+      8401,
+      9506,
+      10980,
+      11403,
+      11883,
+      15135,
+      17957,
+      18017,
+      19443,
+      22304,
+      22315,
+      24085,
+      24854,
+      28813,
+      30980,
+      40807,
+      48891,
+      49748,
+      52545,
+      55307,
+      56274,
+      61168,
+      63007,
+      70515,
+      79069,
+      80539,
+      80566,
+      88792,
+      91131,
+      102900,
+      104239
+     ],
+     "M35": [
+      311
+     ],
+     "M37": [
+      372,
+      78083
+     ],
+     "M26": [
+      1090
+     ],
+     "M41": [
+      1920
+     ],
+     "M36": [
+      2340,
+      19910,
+      20899,
+      38990,
+      52334,
+      52974,
+      61026,
+      61306,
+      61330,
+      65128,
+      70301,
+      72797,
+      83775,
+      89801,
+      93383,
+      101842,
+      102377,
+      102505
+     ],
+     "M05": [
+      2359,
+      39769
+     ],
+     "M42": [
+      2381
+     ],
+     "M21": [
+      2481
+     ],
+     "M12": [
+      2909,
+      4878,
+      15942,
+      42653,
+      67815,
+      94640
+     ],
+     "M25": [
+      3878,
+      5315
+     ],
+     "M28": [
+      6735,
+      63989,
+      88307
+     ],
+     "M32": [
+      7380
+     ],
+     "M53": [
+      13546
+     ],
+     "M10": [
+      19422,
+      80195,
+      81475
+     ],
+     "M61": [
+      22541
+     ],
+     "M68": [
+      22916
+     ],
+     "M40": [
+      27225,
+      29692
+     ],
+     "M44": [
+      28210
+     ],
+     "M47": [
+      30696
+     ],
+     "M56": [
+      34409,
+      81143
+     ],
+     "M07": [
+      37443
+     ],
+     "M52": [
+      60387
+     ]
+    }
+   }
+  },
+  "pt_OAT": {
+   "2026": {
+    "candidates": 214,
+    "in_real_rcs": 10,
+    "distinct_real_rcs": 5,
+    "class1": 3,
+    "class2": 2,
+    "rejected_by_reason": {
+     "precision noise (within eager 1-ulp spread, or passes under emulate_precision_casts)": 86,
+     "eager backend also fails (uninitialized memory etc.)": 41,
+     "precision noise: compiled-vs-eager within 4x eager 1-ulp input-perturbation spread": 39,
+     "not reproduced 2/2 in fresh processes": 20,
+     "integer overflow / out-of-range float->int cast": 4,
+     "NaN/inf comparison artifact": 3,
+     "low-precision accumulation/rounding difference (compiled closer to true value or fp16 range overflow)": 9,
+     "ties in sort/argsort/topk/argmax/cummax/median/mode": 1,
+     "unconfirmed: could not be reduced to a standalone torch-only repro (not counted, listed in caveats)": 1,
+     "integer overflow (triage label benign?:integer_wraparound; not minimized)": 1
+    },
+    "rejected_total": 205,
+    "uncounted": 0,
+    "rcs": [
+     "M29",
+     "M31",
+     "M34",
+     "M59",
+     "M60"
+    ],
+    "members": {
+     "M29": [
+      164,
+      6157
+     ],
+     "M31": [
+      29487,
+      43228,
+      99749
+     ],
+     "M34": [
+      1955
+     ],
+     "M59": [
+      17015,
+      37854,
+      92605
+     ],
+     "M60": [
+      1013
+     ]
+    }
+   },
+   "173": {
+    "candidates": 229,
+    "in_real_rcs": 9,
+    "distinct_real_rcs": 5,
+    "class1": 3,
+    "class2": 2,
+    "rejected_by_reason": {
+     "eager backend also fails (uninitialized memory etc.)": 49,
+     "precision noise (within eager 1-ulp spread, or passes under emulate_precision_casts)": 86,
+     "precision noise: compiled-vs-eager within 4x eager 1-ulp input-perturbation spread": 32,
+     "NaN/inf comparison artifact": 4,
+     "low-precision accumulation/rounding difference (compiled closer to true value or fp16 range overflow)": 11,
+     "not reproduced 2/2 in fresh processes": 8,
+     "integer overflow (triage label benign?:integer_wraparound; not minimized)": 1
+    },
+    "rejected_total": 191,
+    "uncounted": 30,
+    "rcs": [
+     "M29",
+     "M31",
+     "M34",
+     "M59",
+     "M60"
+    ],
+    "members": {
+     "M29": [
+      169,
+      196
+     ],
+     "M60": [
+      5454
+     ],
+     "M34": [
+      7490
+     ],
+     "M31": [
+      13580,
+      21237,
+      26946,
+      46631
+     ],
+     "M59": [
+      29735
+     ]
+    }
+   },
+   "941": {
+    "candidates": 215,
+    "in_real_rcs": 5,
+    "distinct_real_rcs": 4,
+    "class1": 3,
+    "class2": 1,
+    "rejected_by_reason": {
+     "precision noise (within eager 1-ulp spread, or passes under emulate_precision_casts)": 74,
+     "low-precision accumulation/rounding difference (compiled closer to true value or fp16 range overflow)": 14,
+     "precision noise: compiled-vs-eager within 4x eager 1-ulp input-perturbation spread": 27,
+     "eager backend also fails (uninitialized memory etc.)": 64,
+     "not reproduced 2/2 in fresh processes": 9,
+     "NaN/inf comparison artifact": 3
+    },
+    "rejected_total": 191,
+    "uncounted": 19,
+    "rcs": [
+     "M29",
+     "M31",
+     "M34",
+     "M60"
+    ],
+    "members": {
+     "M29": [
+      162,
+      218
+     ],
+     "M60": [
+      995
+     ],
+     "M31": [
+      17667
+     ],
+     "M34": [
+      29095
+     ]
+    }
+   }
+  }
+ },
+ "wf": {
+  "candidates": 241,
+  "in_real_rcs": 9,
+  "distinct_real_rcs": 9,
+  "class1": 6,
+  "class2": 3,
+  "rejected_by_reason": {
+   "RNG difference (passes with fallback_random)": 161,
+   "eager backend also fails (uninitialized memory etc.)": 12,
+   "precision noise: compiled-vs-eager within 4x eager 1-ulp input-perturbation spread": 41,
+   "precision noise (within eager 1-ulp spread, or passes under emulate_precision_casts)": 9,
+   "low-precision accumulation/rounding difference (compiled closer to true value or fp16 range overflow)": 1,
+   "ties in sort/argsort/topk/argmax/cummax/median/mode": 1,
+   "NaN/inf comparison artifact": 4,
+   "integer overflow / out-of-range float->int cast": 1,
+   "invalid input": 1,
+   "not reproduced 2/2 in fresh processes": 1,
+   "ties in sort/topk/argmax (triage label benign:tie_sensitive_index; not minimized)": 3
+  },
+  "rejected_total": 235,
+  "uncounted": 0,
+  "rcs": [
+   "M06",
+   "M11",
+   "M12",
+   "M20",
+   "M27",
+   "M43",
+   "M48",
+   "M55",
+   "M58"
+  ],
+  "members": {
+   "M06": [
+    17031
+   ],
+   "M11": [
+    41035
+   ],
+   "M12": [
+    14743
+   ],
+   "M20": [
+    83780
+   ],
+   "M27": [
+    38085
+   ],
+   "M43": [
+    9909
+   ],
+   "M48": [
+    78776
+   ],
+   "M55": [
+    5904
+   ],
+   "M58": [
+    37597
+   ]
+  }
+ },
+ "per_arm_union3": {
+  "pt_A": {
+   "candidates": 1735,
+   "in_real_rcs": 26,
+   "distinct_real_rcs": 7,
+   "class1": 5,
+   "class2": 2,
+   "rejected_total": 1705,
+   "uncounted": 20,
+   "rejected_by_reason": {
+    "precision noise: compiled-vs-eager within 4x eager 1-ulp input-perturbation spread": 837,
+    "ties in sort/argsort/topk/argmax/cummax/median/mode": 575,
+    "precision noise (within eager 1-ulp spread, or passes under emulate_precision_casts)": 91,
+    "invalid input": 3,
+    "precision: cancellation on identical/constant values amplified (rsqrt(eps), near-zero divisor)": 42,
+    "NaN/inf comparison artifact": 28,
+    "integer overflow / out-of-range float->int cast": 103,
+    "not reproduced 2/2 in fresh processes": 4,
+    "low-precision accumulation/rounding difference (compiled closer to true value or fp16 range overflow)": 6,
+    "integer overflow (triage label benign?:integer_wraparound; not minimized)": 16
+   },
+   "rcs": [
+    "M15",
+    "M30",
+    "M36",
+    "M38",
+    "M40",
+    "M56",
+    "M57"
+   ]
+  },
+  "pt_B": {
+   "candidates": 3294,
+   "in_real_rcs": 741,
+   "distinct_real_rcs": 25,
+   "class1": 19,
+   "class2": 6,
+   "rejected_total": 2670,
+   "uncounted": 163,
+   "rejected_by_reason": {
+    "precision noise: compiled-vs-eager within 4x eager 1-ulp input-perturbation spread": 1069,
+    "precision: cancellation on identical/constant values amplified (rsqrt(eps), near-zero divisor)": 87,
+    "ties in sort/argsort/topk/argmax/cummax/median/mode": 265,
+    "integer UB (div/mod by zero, shift out of range)": 323,
+    "precision noise (within eager 1-ulp spread, or passes under emulate_precision_casts)": 398,
+    "integer overflow / out-of-range float->int cast": 64,
+    "low-precision accumulation/rounding difference (compiled closer to true value or fp16 range overflow)": 88,
+    "invalid input": 2,
+    "NaN/inf comparison artifact": 57,
+    "not reproduced 2/2 in fresh processes": 27,
+    "eager backend also fails (uninitialized memory etc.)": 6,
+    "integer overflow (triage label benign?:integer_wraparound; not minimized)": 268,
+    "ties in sort/topk/argmax (triage label benign:tie_sensitive_index; not minimized)": 12,
+    "harness artifact": 4
+   },
+   "rcs": [
+    "M07",
+    "M08",
+    "M14",
+    "M15",
+    "M18",
+    "M19",
+    "M22",
+    "M23",
+    "M24",
+    "M25",
+    "M27",
+    "M28",
+    "M30",
+    "M31",
+    "M33",
+    "M36",
+    "M40",
+    "M42",
+    "M44",
+    "M47",
+    "M50",
+    "M51",
+    "M56",
+    "M57",
+    "M68"
+   ]
+  },
+  "pt_C": {
+   "candidates": 1866,
+   "in_real_rcs": 271,
+   "distinct_real_rcs": 42,
+   "class1": 30,
+   "class2": 12,
+   "rejected_total": 1712,
+   "uncounted": 142,
+   "rejected_by_reason": {
+    "precision noise: compiled-vs-eager within 4x eager 1-ulp input-perturbation spread": 525,
+    "precision noise (within eager 1-ulp spread, or passes under emulate_precision_casts)": 189,
+    "NaN/inf comparison artifact": 221,
+    "harness artifact": 6,
+    "integer UB (div/mod by zero, shift out of range)": 151,
+    "explicitly unsupported feature (NotImplementedError NYI)": 3,
+    "integer overflow / out-of-range float->int cast": 171,
+    "eager backend also fails (uninitialized memory etc.)": 52,
+    "precision: cancellation on identical/constant values amplified (rsqrt(eps), near-zero divisor)": 19,
+    "ties in sort/argsort/topk/argmax/cummax/median/mode": 64,
+    "low-precision accumulation/rounding difference (compiled closer to true value or fp16 range overflow)": 35,
+    "invalid input": 5,
+    "RNG difference (passes with fallback_random)": 1,
+    "not reproduced 2/2 in fresh processes": 11,
+    "integer overflow (triage label benign?:integer_wraparound; not minimized)": 99,
+    "ties in sort/topk/argmax (triage label benign:tie_sensitive_index; not minimized)": 160
+   },
+   "rcs": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M09",
+    "M10",
+    "M12",
+    "M13",
+    "M14",
+    "M16",
+    "M19",
+    "M21",
+    "M24",
+    "M25",
+    "M26",
+    "M27",
+    "M28",
+    "M30",
+    "M32",
+    "M33",
+    "M35",
+    "M36",
+    "M37",
+    "M39",
+    "M40",
+    "M42",
+    "M44",
+    "M45",
+    "M46",
+    "M47",
+    "M52",
+    "M53",
+    "M56",
+    "M61",
+    "M62",
+    "M64",
+    "M66",
+    "M67",
+    "M68"
+   ]
+  },
+  "pt_D": {
+   "candidates": 2106,
+   "in_real_rcs": 339,
+   "distinct_real_rcs": 45,
+   "class1": 31,
+   "class2": 14,
+   "rejected_total": 1935,
+   "uncounted": 180,
+   "rejected_by_reason": {
+    "NaN/inf comparison artifact": 253,
+    "harness artifact": 10,
+    "precision noise: compiled-vs-eager within 4x eager 1-ulp input-perturbation spread": 552,
+    "low-precision accumulation/rounding difference (compiled closer to true value or fp16 range overflow)": 64,
+    "integer UB (div/mod by zero, shift out of range)": 155,
+    "precision noise (within eager 1-ulp spread, or passes under emulate_precision_casts)": 190,
+    "ties in sort/argsort/topk/argmax/cummax/median/mode": 108,
+    "integer overflow / out-of-range float->int cast": 158,
+    "eager backend also fails (uninitialized memory etc.)": 46,
+    "invalid input": 9,
+    "not reproduced 2/2 in fresh processes": 17,
+    "precision: cancellation on identical/constant values amplified (rsqrt(eps), near-zero divisor)": 22,
+    "explicitly unsupported feature (NotImplementedError NYI)": 3,
+    "integer overflow (triage label benign?:integer_wraparound; not minimized)": 88,
+    "ties in sort/topk/argmax (triage label benign:tie_sensitive_index; not minimized)": 260
+   },
+   "rcs": [
+    "M01",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M12",
+    "M13",
+    "M14",
+    "M16",
+    "M17",
+    "M21",
+    "M24",
+    "M25",
+    "M26",
+    "M27",
+    "M28",
+    "M30",
+    "M32",
+    "M33",
+    "M35",
+    "M36",
+    "M37",
+    "M39",
+    "M40",
+    "M41",
+    "M42",
+    "M44",
+    "M45",
+    "M46",
+    "M47",
+    "M49",
+    "M51",
+    "M52",
+    "M53",
+    "M54",
+    "M56",
+    "M61",
+    "M63",
+    "M64",
+    "M65",
+    "M68"
+   ]
+  },
+  "pt_OAT": {
+   "candidates": 658,
+   "in_real_rcs": 24,
+   "distinct_real_rcs": 5,
+   "class1": 3,
+   "class2": 2,
+   "rejected_total": 587,
+   "uncounted": 49,
+   "rejected_by_reason": {
+    "precision noise (within eager 1-ulp spread, or passes under emulate_precision_casts)": 246,
+    "eager backend also fails (uninitialized memory etc.)": 154,
+    "precision noise: compiled-vs-eager within 4x eager 1-ulp input-perturbation spread": 98,
+    "not reproduced 2/2 in fresh processes": 37,
+    "integer overflow / out-of-range float->int cast": 4,
+    "NaN/inf comparison artifact": 10,
+    "low-precision accumulation/rounding difference (compiled closer to true value or fp16 range overflow)": 34,
+    "ties in sort/argsort/topk/argmax/cummax/median/mode": 1,
+    "unconfirmed: could not be reduced to a standalone torch-only repro (not counted, listed in caveats)": 1,
+    "integer overflow (triage label benign?:integer_wraparound; not minimized)": 2
+   },
+   "rcs": [
+    "M29",
+    "M31",
+    "M34",
+    "M59",
+    "M60"
+   ]
+  }
+ },
+ "union_all": {
+  "distinct_real_rcs": 68,
+  "class1": 44,
+  "class2": 24,
+  "distinct_real_rcs_3seed_arms": 62,
+  "rcs": [
+   "M01",
+   "M02",
+   "M03",
+   "M04",
+   "M05",
+   "M06",
+   "M07",
+   "M08",
+   "M09",
+   "M10",
+   "M11",
+   "M12",
+   "M13",
+   "M14",
+   "M15",
+   "M16",
+   "M17",
+   "M18",
+   "M19",
+   "M20",
+   "M21",
+   "M22",
+   "M23",
+   "M24",
+   "M25",
+   "M26",
+   "M27",
+   "M28",
+   "M29",
+   "M30",
+   "M31",
+   "M32",
+   "M33",
+   "M34",
+   "M35",
+   "M36",
+   "M37",
+   "M38",
+   "M39",
+   "M40",
+   "M41",
+   "M42",
+   "M43",
+   "M44",
+   "M45",
+   "M46",
+   "M47",
+   "M48",
+   "M49",
+   "M50",
+   "M51",
+   "M52",
+   "M53",
+   "M54",
+   "M55",
+   "M56",
+   "M57",
+   "M58",
+   "M59",
+   "M60",
+   "M61",
+   "M62",
+   "M63",
+   "M64",
+   "M65",
+   "M66",
+   "M67",
+   "M68"
+  ]
+ },
+ "per_seed_union_over_arms": {
+  "2026": 62,
+  "173173": 30,
+  "941941": 32,
+  "173": 5,
+  "941": 4
+ },
+ "root_causes": [
+  {
+   "id": "M01",
+   "class": 1,
+   "kind": "crash",
+   "component": "AOTAutograd",
+   "mechanism": "torch.inference_mode() entered inside a compiled function returning a view: AOTAutograd tries to set version_counter on an inference tensor ('Cannot set version_counter for inference tensor').",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/205008",
+    "https://github.com/pytorch/pytorch/issues/170419",
+    "https://github.com/pytorch/pytorch/issues/180823"
+   ],
+   "repro": "repro/M01.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_C": {
+     "2026": 3,
+     "173173": 3,
+     "941941": 3
+    },
+    "pt_D": {
+     "2026": 2,
+     "173173": 3,
+     "941941": 3
+    }
+   },
+   "members": {
+    "pt_C": {
+     "2026": [
+      49,
+      1184,
+      70982
+     ],
+     "173173": [
+      52,
+      2566,
+      18051
+     ],
+     "941941": [
+      1,
+      11716,
+      31578
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      66,
+      165904
+     ],
+     "173173": [
+      203,
+      4307,
+      15336
+     ],
+     "941941": [
+      9,
+      18594,
+      63332
+     ]
+    }
+   }
+  },
+  {
+   "id": "M02",
+   "class": 1,
+   "kind": "crash",
+   "component": "AOTAutograd (sgn on real tensors)",
+   "mechanism": "torch.sgn on a grad-requiring real tensor produced by linear/mm (or a view) breaks AOTAutograd: the sgn backward/functionalization mixes real and fake tensors ('Please convert all Tensors to FakeTensors first ...'; variant: 'copy_() on an invalid python storage').",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/181304"
+   ],
+   "repro": "repro/M02.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_C": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "pt_C": {
+     "2026": [
+      53247
+     ]
+    }
+   }
+  },
+  {
+   "id": "M03",
+   "class": 1,
+   "kind": "wrong result",
+   "component": "AOTAutograd / dispatch mode (complex linalg)",
+   "mechanism": "Complex torch.linalg.matrix_sqrth / torch.linalg.polar (and pinv) return wrong values when executed under a TorchDispatchMode such as AOTAutograd tracing (backend aot_eager/inductor); plain eager and backend='eager' are correct.",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/198118",
+    "https://github.com/pytorch/pytorch/issues/197084"
+   ],
+   "repro": "repro/M03.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_C": {
+     "2026": 1
+    },
+    "pt_D": {
+     "2026": 4
+    }
+   },
+   "members": {
+    "pt_C": {
+     "2026": [
+      55392
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      103178,
+      135939,
+      136399,
+      188598
+     ]
+    }
+   }
+  },
+  {
+   "id": "M04",
+   "class": 1,
+   "kind": "wrong result",
+   "component": "AOTAutograd / functionalization (as_strided)",
+   "mechanism": "as_strided / as_strided_copy on an input whose storage layout is non-contiguous (or expanded) with a storage_offset: the compiled graph resolves size/stride/offset against a different storage than eager, selecting different elements.",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/133512",
+    "https://github.com/pytorch/pytorch/issues/197431"
+   ],
+   "repro": "repro/M04.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_C": {
+     "2026": 3
+    },
+    "pt_D": {
+     "2026": 4
+    }
+   },
+   "members": {
+    "pt_C": {
+     "2026": [
+      5900,
+      8563,
+      33244
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      106068,
+      147386,
+      152696,
+      158130
+     ]
+    }
+   }
+  },
+  {
+   "id": "M05",
+   "class": 1,
+   "kind": "crash",
+   "component": "AOTAutograd / inductor (complex views)",
+   "mechanism": "Inductor's complex `add` decomposition (torch/_inductor/decomposition.py) views complex tensors as their real dtype; with degenerate strides (empty tensors, expanded or size-1 dims) the view.dtype requirements fail: 'self.stride(0) must be divisible by 2 to view Float as ComplexFloat' or 'self.stride(-1) must be 1 to view ComplexFloat as Float, but got 0'. Triggers: empty complex tensors with grad (pinv(hermitian), pad reflect/circular, matrix_power backward), a 0-d complex input of addmv.",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/206385",
+    "https://github.com/pytorch/pytorch/issues/205325",
+    "https://github.com/pytorch/pytorch/issues/163243",
+    "https://github.com/pytorch/pytorch/issues/205325"
+   ],
+   "repro": "repro/M05.py",
+   "confidence": "medium",
+   "own_issue": true,
+   "counts": {
+    "pt_C": {
+     "2026": 4,
+     "173173": 3,
+     "941941": 3
+    },
+    "pt_D": {
+     "2026": 3,
+     "173173": 3,
+     "941941": 2
+    }
+   },
+   "members": {
+    "pt_C": {
+     "2026": [
+      6596,
+      8777,
+      14825,
+      20321
+     ],
+     "173173": [
+      16899,
+      42248,
+      80639
+     ],
+     "941941": [
+      3182,
+      27348,
+      33143
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      1931,
+      154657,
+      194408
+     ],
+     "173173": [
+      2333,
+      12225,
+      22935
+     ],
+     "941941": [
+      2359,
+      39769
+     ]
+    }
+   }
+  },
+  {
+   "id": "M06",
+   "class": 1,
+   "kind": "wrong gradient (eager)",
+   "component": "ATen CUDA kernel (eager upsample_nearest backward)",
+   "mechanism": "Eager CUDA backward of nearest interpolation with a non-integer scale_factor (recompute_scale_factor=False) sends gradients to different source positions than the forward selected; CPU eager and torch.compile agree with each other. Eager-side CUDA defect.",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/97135"
+   ],
+   "repro": "repro/M06.py",
+   "confidence": "medium",
+   "own_issue": false,
+   "counts": {
+    "pt_C": {
+     "2026": 3
+    },
+    "pt_D": {
+     "2026": 3
+    },
+    "WF": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "pt_C": {
+     "2026": [
+      17176,
+      46411,
+      89325
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      118697,
+      133596,
+      164526
+     ]
+    },
+    "WF": {
+     "2026": [
+      17031
+     ]
+    }
+   }
+  },
+  {
+   "id": "M07",
+   "class": 1,
+   "kind": "wrong result (eager)",
+   "component": "ATen CUDA kernel (eager)",
+   "mechanism": "Eager CUDA hardswish/hardsigmoid on float64 use a float32 1/6 constant, giving float32-level error (~3e-7); torch.compile (and CPU eager) compute the exact float64 value. Eager-side numerics defect.",
+   "urls": [
+    "https://github.com/pytorch/pytorch/pull/203717"
+   ],
+   "repro": "repro/M07.py",
+   "confidence": "medium",
+   "own_issue": false,
+   "counts": {
+    "pt_B": {
+     "2026": 5
+    },
+    "pt_C": {
+     "2026": 7,
+     "173173": 1,
+     "941941": 1
+    },
+    "pt_D": {
+     "2026": 3,
+     "941941": 1
+    }
+   },
+   "members": {
+    "pt_B": {
+     "2026": [
+      35277,
+      78466,
+      103358,
+      103395,
+      118766
+     ]
+    },
+    "pt_C": {
+     "2026": [
+      82,
+      705,
+      20458,
+      28802,
+      32311,
+      65282,
+      67022
+     ],
+     "173173": [
+      52280
+     ],
+     "941941": [
+      26841
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      48,
+      1548,
+      113320
+     ],
+     "941941": [
+      37443
+     ]
+    }
+   }
+  },
+  {
+   "id": "M08",
+   "class": 1,
+   "kind": "crash (backward)",
+   "component": "autograd (pow_backward) / dynamic shapes",
+   "mechanism": "torch.pow with a SymInt base (x.shape[0]) and tensor exponent under dynamic=True: pow backward compares a SymInt Scalar ('false INTERNAL ASSERT FAILED ... Scalar.h ... NYI SymInt equality').",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/185715"
+   ],
+   "repro": "repro/M08.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_B": {
+     "173173": 1
+    },
+    "pt_D": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "pt_B": {
+     "173173": [
+      142386
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      125814
+     ]
+    }
+   }
+  },
+  {
+   "id": "M09",
+   "class": 1,
+   "kind": "wrong shape",
+   "component": "decomposition (multilabel_margin_loss)",
+   "mechanism": "multilabel_margin_loss decomposition returns the wrong output shape for 0-d (unbatched scalar) input/target with reduction='none' (() eager vs (1,) compiled).",
+   "urls": [
+    "https://github.com/pytorch/pytorch/pull/205336",
+    "https://github.com/pytorch/pytorch/pull/186074"
+   ],
+   "repro": "repro/M09.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_C": {
+     "2026": 2,
+     "173173": 1,
+     "941941": 2
+    },
+    "pt_D": {
+     "2026": 1,
+     "173173": 1
+    }
+   },
+   "members": {
+    "pt_C": {
+     "2026": [
+      26932,
+      27476
+     ],
+     "173173": [
+      30913
+     ],
+     "941941": [
+      7864,
+      31883
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      140939
+     ],
+     "173173": [
+      1839
+     ]
+    }
+   }
+  },
+  {
+   "id": "M10",
+   "class": 1,
+   "kind": "crash",
+   "component": "decomposition / AOTAutograd (view_copy)",
+   "mechanism": "torch.view_copy of an expanded (zero-stride) tensor: the compiled decomposition views the expanded tensor directly instead of copying first ('Cannot view a tensor with shape ... and strides (0, 1)').",
+   "urls": [
+    "https://github.com/pytorch/pytorch/pull/191480"
+   ],
+   "repro": "repro/M10.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_C": {
+     "2026": 2,
+     "173173": 3,
+     "941941": 2
+    },
+    "pt_D": {
+     "2026": 2,
+     "173173": 2,
+     "941941": 3
+    }
+   },
+   "members": {
+    "pt_C": {
+     "2026": [
+      709,
+      38969
+     ],
+     "173173": [
+      45870,
+      49225,
+      84400
+     ],
+     "941941": [
+      20653,
+      74400
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      688,
+      162703
+     ],
+     "173173": [
+      52716,
+      58356
+     ],
+     "941941": [
+      19422,
+      80195,
+      81475
+     ]
+    }
+   }
+  },
+  {
+   "id": "M11",
+   "class": 1,
+   "kind": "crash",
+   "component": "dynamo (builtin iadd on list with a tensor)",
+   "mechanism": "Extending a list with the rows of a tensor via `list += tensor` fails under torch.compile with every backend: Dynamo executes builtin iadd on fake tensors and raises \"'immutable_list' object does not support mutation\" (a.extend(x) and a += list(x) work).",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/136499"
+   ],
+   "repro": "repro/M11.py",
+   "confidence": "high (identical error and trigger as #136499, which is closed as completed but still fails on the target build)",
+   "own_issue": false,
+   "counts": {
+    "WF": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "WF": {
+     "2026": [
+      41035
+     ]
+    }
+   }
+  },
+  {
+   "id": "M12",
+   "class": 1,
+   "kind": "crash",
+   "component": "dynamo (unbacked symbols)",
+   "mechanism": "Dynamo loses pending unbacked symbols for data-dependent ops (here torch.narrow with a 0-d CUDA tensor start): 'PendingUnbackedSymbolNotFound', also with backend='eager'.",
+   "urls": [
+    "https://github.com/pytorch/pytorch/pull/185256"
+   ],
+   "repro": "repro/M12.py",
+   "confidence": "medium",
+   "own_issue": false,
+   "counts": {
+    "pt_C": {
+     "2026": 9,
+     "173173": 11,
+     "941941": 15
+    },
+    "pt_D": {
+     "2026": 9,
+     "173173": 7,
+     "941941": 6
+    },
+    "WF": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "pt_C": {
+     "2026": [
+      3218,
+      16193,
+      48621,
+      58720,
+      60617,
+      60742,
+      65190,
+      78945,
+      82426
+     ],
+     "173173": [
+      4567,
+      13603,
+      19225,
+      25924,
+      27504,
+      40956,
+      48888,
+      64401,
+      64884,
+      65558,
+      81762
+     ],
+     "941941": [
+      2841,
+      5989,
+      16833,
+      24605,
+      28979,
+      30252,
+      31247,
+      38659,
+      38731,
+      41577,
+      41960,
+      47045,
+      52711,
+      77668,
+      96192
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      100545,
+      121453,
+      139510,
+      140254,
+      149968,
+      158716,
+      181116,
+      183969,
+      187689
+     ],
+     "173173": [
+      4818,
+      19765,
+      38100,
+      69910,
+      72441,
+      77009,
+      81535
+     ],
+     "941941": [
+      2909,
+      4878,
+      15942,
+      42653,
+      67815,
+      94640
+     ]
+    },
+    "WF": {
+     "2026": [
+      14743
+     ]
+    }
+   }
+  },
+  {
+   "id": "M13",
+   "class": 1,
+   "kind": "crash",
+   "component": "dynamo / fake tensor (cov decomposition)",
+   "mechanism": "torch.cov with fweights/aweights under dynamic=True: fake-tensor propagation of the cov decomposition fails (also with backend='eager').",
+   "urls": [
+    "https://github.com/pytorch/pytorch/pull/190669"
+   ],
+   "repro": "repro/M13.py",
+   "confidence": "medium",
+   "own_issue": false,
+   "counts": {
+    "pt_C": {
+     "2026": 1,
+     "173173": 1
+    },
+    "pt_D": {
+     "2026": 1,
+     "173173": 1
+    }
+   },
+   "members": {
+    "pt_C": {
+     "2026": [
+      9962
+     ],
+     "173173": [
+      39902
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      103536
+     ],
+     "173173": [
+      538
+     ]
+    }
+   }
+  },
+  {
+   "id": "M14",
+   "class": 1,
+   "kind": "crash",
+   "component": "dynamo / symbolic shapes (unbacked)",
+   "mechanism": "A data-dependent (unbacked) size that is 1 at runtime is broadcast/expanded against size N: eager broadcasts, compile fails (Inductor 'expected size 1==N' assert; backend=eager runtime assertion u0>=N / fake-tensor non-broadcasting error).",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/206387"
+   ],
+   "repro": "repro/M14.py",
+   "confidence": "medium",
+   "own_issue": true,
+   "counts": {
+    "pt_B": {
+     "2026": 3,
+     "173173": 52,
+     "941941": 54
+    },
+    "pt_C": {
+     "2026": 6,
+     "173173": 8,
+     "941941": 6
+    },
+    "pt_D": {
+     "2026": 8,
+     "173173": 6,
+     "941941": 9
+    }
+   },
+   "members": {
+    "pt_B": {
+     "2026": [
+      983,
+      8748,
+      22196
+     ],
+     "173173": [
+      1933,
+      17896,
+      19304,
+      26965,
+      33292,
+      33447,
+      34243,
+      34263,
+      34264,
+      34340,
+      34349,
+      36041,
+      36050,
+      41987,
+      42005,
+      42019,
+      42023,
+      42052,
+      105458,
+      105468,
+      105483,
+      105532,
+      108804,
+      108845,
+      108848,
+      111541,
+      111549,
+      111568,
+      114361,
+      114365,
+      114419,
+      121531,
+      121541,
+      121559,
+      121575,
+      121578,
+      125938,
+      137067,
+      137078,
+      137088,
+      137112,
+      137117,
+      137125,
+      137135,
+      139468,
+      139469,
+      139505,
+      139512,
+      152749,
+      2000024,
+      2000045,
+      2000279
+     ],
+     "941941": [
+      6623,
+      11285,
+      11312,
+      14295,
+      14308,
+      14314,
+      16334,
+      28353,
+      28367,
+      39544,
+      39566,
+      39581,
+      39598,
+      40112,
+      40141,
+      42540,
+      42804,
+      43582,
+      46107,
+      46147,
+      105743,
+      108895,
+      109215,
+      109298,
+      109310,
+      109381,
+      115442,
+      115449,
+      115496,
+      115545,
+      115559,
+      115572,
+      115594,
+      123544,
+      128825,
+      129308,
+      129347,
+      132467,
+      136974,
+      136987,
+      137026,
+      137102,
+      141247,
+      141276,
+      141902,
+      142310,
+      142342,
+      142435,
+      142466,
+      142474,
+      142475,
+      142479,
+      149358,
+      2001000
+     ]
+    },
+    "pt_C": {
+     "2026": [
+      10039,
+      25066,
+      41355,
+      76884,
+      78029,
+      80217
+     ],
+     "173173": [
+      1035,
+      18075,
+      27550,
+      35911,
+      49051,
+      79709,
+      82490,
+      88370
+     ],
+     "941941": [
+      1799,
+      4570,
+      6163,
+      26827,
+      86986,
+      99996
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      110351,
+      115471,
+      122538,
+      125870,
+      139096,
+      145028,
+      177350,
+      181911
+     ],
+     "173173": [
+      7440,
+      16803,
+      38557,
+      45335,
+      52558,
+      85293
+     ],
+     "941941": [
+      108,
+      565,
+      6516,
+      14205,
+      16370,
+      37122,
+      37295,
+      77199,
+      102518
+     ]
+    }
+   }
+  },
+  {
+   "id": "M15",
+   "class": 1,
+   "kind": "crash",
+   "component": "inductor",
+   "mechanism": "torch.div(float64 CUDA tensor of shape (1,), Python float) with dynamic=True: the scalar reaches the generated Triton kernel as a CPU tensor pointer (CUDA driver error: invalid argument, cuPointerGetAttribute).",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/199676"
+   ],
+   "repro": "repro/M15.py",
+   "confidence": "medium",
+   "own_issue": false,
+   "counts": {
+    "pt_A": {
+     "173173": 1
+    },
+    "pt_B": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "pt_A": {
+     "173173": [
+      47142
+     ]
+    },
+    "pt_B": {
+     "2026": [
+      2306
+     ]
+    }
+   }
+  },
+  {
+   "id": "M16",
+   "class": 1,
+   "kind": "crash",
+   "component": "inductor (bucketize/searchsorted lowering)",
+   "mechanism": "Inductor searchsorted with a sorter on a non-contiguous (transposed) sorted_sequence reads out of bounds (illegal memory access).",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/206761",
+    "https://github.com/pytorch/pytorch/issues/206380"
+   ],
+   "repro": "repro/M16.py",
+   "confidence": "high",
+   "own_issue": true,
+   "counts": {
+    "pt_C": {
+     "2026": 1
+    },
+    "pt_D": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "pt_C": {
+     "2026": [
+      72092
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      107740
+     ]
+    }
+   }
+  },
+  {
+   "id": "M17",
+   "class": 1,
+   "kind": "crash",
+   "component": "inductor (CPU codegen, unsigned int promotion)",
+   "mechanism": "Inductor CPU codegen for torch.fmax on uint64 tensors fails: type promotion Bool/UInt64 unsupported (eager works).",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/58734"
+   ],
+   "repro": "repro/M17.py",
+   "confidence": "medium (linked to umbrella uint16/32/64 support issue)",
+   "own_issue": false,
+   "counts": {
+    "pt_D": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "pt_D": {
+     "2026": [
+      160358
+     ]
+    }
+   }
+  },
+  {
+   "id": "M18",
+   "class": 1,
+   "kind": "wrong dtype",
+   "component": "inductor (decomposition dtype)",
+   "mechanism": "F.soft_margin_loss with mixed-dtype input/target (float16 input, float32 target, reduction='none'): Inductor returns float32 while eager/aot_eager return float16.",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/198994"
+   ],
+   "repro": "repro/M18.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_B": {
+     "2026": 2,
+     "941941": 1
+    }
+   },
+   "members": {
+    "pt_B": {
+     "2026": [
+      41966,
+      47580
+     ],
+     "941941": [
+      111616
+     ]
+    }
+   }
+  },
+  {
+   "id": "M19",
+   "class": 1,
+   "kind": "wrong dtype",
+   "component": "inductor (decomposition dtype)",
+   "mechanism": "F.huber_loss with mixed-dtype input/target (float16 input, float32 target): Inductor returns float32 while eager/aot_eager return float16.",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/197098"
+   ],
+   "repro": "repro/M19.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_B": {
+     "2026": 3
+    },
+    "pt_C": {
+     "941941": 1
+    }
+   },
+   "members": {
+    "pt_B": {
+     "2026": [
+      7680,
+      37566,
+      111882
+     ]
+    },
+    "pt_C": {
+     "941941": [
+      96054
+     ]
+    }
+   }
+  },
+  {
+   "id": "M20",
+   "class": 1,
+   "kind": "crash",
+   "component": "inductor (fuse_attention pattern 24 extra check)",
+   "mechanism": "Inductor's attention fusion pattern 24 (bmm -> + mask -> softmax -> bmm) is applied although the 3-d mask broadcasts the scores to 5-d; compilation fails with 'expand: the requested shape has too few dimensions!' (CUDA; CPU raises a different assertion). Pattern 24 is registered with the uncalled _sfdp_extra_check factory, so its parameter/mask checks never run; calling the check as intended makes the program compile (fusion rejected).",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/198509"
+   ],
+   "repro": "repro/M20.py",
+   "confidence": "high (ablation: pattern_matcher=False compiles; wiring pattern 24 extra check as #198509 describes compiles; the WF program is the pattern-24 code with a 3-d mask)",
+   "own_issue": false,
+   "counts": {
+    "WF": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "WF": {
+     "2026": [
+      83780
+     ]
+    }
+   }
+  },
+  {
+   "id": "M21",
+   "class": 1,
+   "kind": "crash",
+   "component": "inductor (HOP lowering) [private API]",
+   "mechanism": "invoke_quant_packed higher-order op (private API torch._higher_order_ops) returns a tuple that Inductor tries to realize ('tuple' object has no attribute 'realize').",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/206383"
+   ],
+   "repro": "repro/M21.py",
+   "confidence": "high",
+   "own_issue": true,
+   "counts": {
+    "pt_C": {
+     "2026": 1,
+     "173173": 1,
+     "941941": 1
+    },
+    "pt_D": {
+     "2026": 1,
+     "173173": 1,
+     "941941": 1
+    }
+   },
+   "members": {
+    "pt_C": {
+     "2026": [
+      13594
+     ],
+     "173173": [
+      7992
+     ],
+     "941941": [
+      482
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      118055
+     ],
+     "173173": [
+      66811
+     ],
+     "941941": [
+      2481
+     ]
+    }
+   }
+  },
+  {
+   "id": "M22",
+   "class": 1,
+   "kind": "crash",
+   "component": "inductor (index dtype selection / triton codegen)",
+   "mechanism": "Inductor selects int32 index dtype for a kernel whose folded index expression carries a constant coefficient/offset beyond int32 (arange(int64) * C with |C| > 2**31), and Triton fails to compile ('Scalar ... is out of range for type int32').",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/186057",
+    "https://github.com/pytorch/pytorch/pull/186060"
+   ],
+   "repro": "repro/M22.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_B": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "pt_B": {
+     "2026": [
+      118494
+     ]
+    }
+   }
+  },
+  {
+   "id": "M23",
+   "class": 1,
+   "kind": "crash",
+   "component": "inductor (joint_graph pattern)",
+   "mechanism": "Inductor joint-graph mul/softmax pattern guard _other_is_broadcasted_in_dim indexes the shape of a 0-d tensor with dim=-1 (IndexError: list index out of range) for softmax(softmax(x)) on a 0-d input.",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/190418",
+    "https://github.com/pytorch/pytorch/pull/190423"
+   ],
+   "repro": "repro/M23.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_B": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "pt_B": {
+     "2026": [
+      43858
+     ]
+    }
+   }
+  },
+  {
+   "id": "M24",
+   "class": 1,
+   "kind": "wrong result",
+   "component": "inductor (lowering floor_divide)",
+   "mechanism": "Inductor lowers floating-point floor division to floor(a/b) instead of eager's fmod-based algorithm, so quotients just below an integer that round up give results one too high (3 // 0.3 -> 10 vs eager/Python 9).",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/197895"
+   ],
+   "repro": "repro/M24.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_B": {
+     "2026": 1
+    },
+    "pt_C": {
+     "2026": 1
+    },
+    "pt_D": {
+     "2026": 7
+    }
+   },
+   "members": {
+    "pt_B": {
+     "2026": [
+      48141
+     ]
+    },
+    "pt_C": {
+     "2026": [
+      27454
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      110140,
+      120133,
+      128318,
+      159892,
+      166124,
+      184454,
+      191467
+     ]
+    }
+   }
+  },
+  {
+   "id": "M25",
+   "class": 1,
+   "kind": "crash",
+   "component": "inductor (lowering)",
+   "mechanism": "Inductor lowers torch.pow(int tensor, SymInt exponent) under dynamic=True through the Tensor/Tensor overload (LoweringException: expected Tensor, found SymInt).",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/205990"
+   ],
+   "repro": "repro/M25.py",
+   "confidence": "high",
+   "own_issue": true,
+   "counts": {
+    "pt_B": {
+     "2026": 2,
+     "173173": 2,
+     "941941": 2
+    },
+    "pt_C": {
+     "2026": 2,
+     "173173": 2,
+     "941941": 2
+    },
+    "pt_D": {
+     "2026": 2,
+     "173173": 2,
+     "941941": 2
+    }
+   },
+   "members": {
+    "pt_B": {
+     "2026": [
+      248,
+      252
+     ],
+     "173173": [
+      6773,
+      6833
+     ],
+     "941941": [
+      10348,
+      10452
+     ]
+    },
+    "pt_C": {
+     "2026": [
+      6122,
+      9290
+     ],
+     "173173": [
+      6024,
+      7033
+     ],
+     "941941": [
+      381,
+      7336
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      1017,
+      101549
+     ],
+     "173173": [
+      7707,
+      11338
+     ],
+     "941941": [
+      3878,
+      5315
+     ]
+    }
+   }
+  },
+  {
+   "id": "M26",
+   "class": 1,
+   "kind": "crash (backward)",
+   "component": "inductor (lowering)",
+   "mechanism": "avg_pool2d called with 1-element padding (or kernel/stride) lists: Inductor's avg_pool2d_backward lowering asserts len(padding)==2.",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/206382"
+   ],
+   "repro": "repro/M26.py",
+   "confidence": "high",
+   "own_issue": true,
+   "counts": {
+    "pt_C": {
+     "2026": 1,
+     "173173": 1,
+     "941941": 1
+    },
+    "pt_D": {
+     "2026": 2,
+     "173173": 2,
+     "941941": 1
+    }
+   },
+   "members": {
+    "pt_C": {
+     "2026": [
+      3625
+     ],
+     "173173": [
+      18488
+     ],
+     "941941": [
+      18450
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      101676,
+      152608
+     ],
+     "173173": [
+      8692,
+      31099
+     ],
+     "941941": [
+      1090
+     ]
+    }
+   }
+  },
+  {
+   "id": "M27",
+   "class": 1,
+   "kind": "wrong gradient",
+   "component": "inductor (lowering)",
+   "mechanism": "Inductor's avg_pool backward lowering divides the overhanging last window (ceil_mode=True, count_include_pad=True) by the full kernel size; compiled input gradient differs from eager (forward correct).",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/198119",
+    "https://github.com/pytorch/pytorch/pull/202675"
+   ],
+   "repro": "repro/M27.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_B": {
+     "2026": 19,
+     "173173": 15,
+     "941941": 12
+    },
+    "pt_C": {
+     "2026": 8,
+     "173173": 6,
+     "941941": 8
+    },
+    "pt_D": {
+     "2026": 20,
+     "173173": 25,
+     "941941": 35
+    },
+    "WF": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "pt_B": {
+     "2026": [
+      1612,
+      3306,
+      3832,
+      7082,
+      9064,
+      17634,
+      22129,
+      24753,
+      28915,
+      34332,
+      35059,
+      45368,
+      45889,
+      52129,
+      65324,
+      78414,
+      115129,
+      119316,
+      119590
+     ],
+     "173173": [
+      12233,
+      17865,
+      22998,
+      23359,
+      24764,
+      40265,
+      100299,
+      101132,
+      121991,
+      130457,
+      135304,
+      135629,
+      144206,
+      146368,
+      151280
+     ],
+     "941941": [
+      9174,
+      17871,
+      21047,
+      40549,
+      103047,
+      115736,
+      117032,
+      120164,
+      134065,
+      135575,
+      2001133,
+      2002653
+     ]
+    },
+    "pt_C": {
+     "2026": [
+      332,
+      3683,
+      5312,
+      28209,
+      52332,
+      55898,
+      76024,
+      95277
+     ],
+     "173173": [
+      8841,
+      36552,
+      40192,
+      41804,
+      50927,
+      52578
+     ],
+     "941941": [
+      8663,
+      26757,
+      31935,
+      67755,
+      69566,
+      73481,
+      89061,
+      94019
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      711,
+      1428,
+      2130,
+      100165,
+      104344,
+      105324,
+      107893,
+      110440,
+      118483,
+      123630,
+      124400,
+      129484,
+      134198,
+      135531,
+      139919,
+      162087,
+      168022,
+      188252,
+      188763,
+      193758
+     ],
+     "173173": [
+      595,
+      1582,
+      2077,
+      3595,
+      5906,
+      7092,
+      12063,
+      17165,
+      22970,
+      23211,
+      32486,
+      32596,
+      34012,
+      39968,
+      42274,
+      45842,
+      50148,
+      60883,
+      62724,
+      65498,
+      75763,
+      76400,
+      79263,
+      89509,
+      99368
+     ],
+     "941941": [
+      282,
+      5511,
+      6160,
+      6576,
+      8401,
+      9506,
+      10980,
+      11403,
+      11883,
+      15135,
+      17957,
+      18017,
+      19443,
+      22304,
+      22315,
+      24085,
+      24854,
+      28813,
+      30980,
+      40807,
+      48891,
+      49748,
+      52545,
+      55307,
+      56274,
+      61168,
+      63007,
+      70515,
+      79069,
+      80539,
+      80566,
+      88792,
+      91131,
+      102900,
+      104239
+     ]
+    },
+    "WF": {
+     "2026": [
+      38085
+     ]
+    }
+   }
+  },
+  {
+   "id": "M28",
+   "class": 1,
+   "kind": "wrong gradient",
+   "component": "inductor (recompute / reduction backward)",
+   "mechanism": "Compiled backward of amax/amin (and aminmax) builds the equality mask from an input value Inductor recomputes in the backward kernel; the recompute is not bitwise equal to the forward value, so the mask is empty or partial and gradients become NaN (0/0) or are dropped.",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/186799"
+   ],
+   "repro": "repro/M28.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_B": {
+     "2026": 110,
+     "173173": 43,
+     "941941": 32
+    },
+    "pt_C": {
+     "2026": 4,
+     "173173": 3,
+     "941941": 8
+    },
+    "pt_D": {
+     "2026": 11,
+     "173173": 12,
+     "941941": 3
+    }
+   },
+   "members": {
+    "pt_B": {
+     "2026": [
+      429,
+      910,
+      4521,
+      4908,
+      4921,
+      6144,
+      7936,
+      9280,
+      9485,
+      10017,
+      10485,
+      10971,
+      11160,
+      13366,
+      15346,
+      17089,
+      18550,
+      18911,
+      18995,
+      19559,
+      20756,
+      21096,
+      21127,
+      22896,
+      24325,
+      25300,
+      27301,
+      29324,
+      30656,
+      31512,
+      33772,
+      33788,
+      34593,
+      35785,
+      36306,
+      37588,
+      37644,
+      40486,
+      40555,
+      40557,
+      42548,
+      43875,
+      46096,
+      46335,
+      49501,
+      49844,
+      51043,
+      51397,
+      52568,
+      52601,
+      55558,
+      57330,
+      58520,
+      58749,
+      60638,
+      61065,
+      63227,
+      63238,
+      64750,
+      64778,
+      66467,
+      66560,
+      68702,
+      70780,
+      71582,
+      71611,
+      72240,
+      73303,
+      74115,
+      74133,
+      75399,
+      77722,
+      101102,
+      101259,
+      102304,
+      102981,
+      103088,
+      103097,
+      103886,
+      103944,
+      105103,
+      105110,
+      105111,
+      105112,
+      105684,
+      105697,
+      105700,
+      105702,
+      105752,
+      105787,
+      106286,
+      110577,
+      112463,
+      112471,
+      112829,
+      112852,
+      113434,
+      113467,
+      116289,
+      116461,
+      116860,
+      117866,
+      118022,
+      118186,
+      119475,
+      120510,
+      120541,
+      120665,
+      121073,
+      121167
+     ],
+     "173173": [
+      1165,
+      1184,
+      3088,
+      6850,
+      7194,
+      7564,
+      9702,
+      12047,
+      14252,
+      16369,
+      16439,
+      18173,
+      18913,
+      21557,
+      26568,
+      26854,
+      32922,
+      32995,
+      37816,
+      106257,
+      106261,
+      106270,
+      106300,
+      109810,
+      109865,
+      119882,
+      119904,
+      126425,
+      126429,
+      126462,
+      128049,
+      131255,
+      131266,
+      132847,
+      133678,
+      133700,
+      133702,
+      144611,
+      145945,
+      148453,
+      2000155,
+      2000224,
+      2000916
+     ],
+     "941941": [
+      246,
+      250,
+      529,
+      623,
+      5478,
+      7260,
+      13768,
+      14174,
+      15744,
+      15760,
+      17367,
+      32022,
+      32024,
+      34079,
+      36023,
+      37460,
+      41956,
+      44599,
+      105899,
+      106775,
+      107657,
+      108943,
+      120929,
+      123333,
+      129462,
+      130977,
+      143290,
+      146227,
+      147072,
+      149851,
+      2000967,
+      2002396
+     ]
+    },
+    "pt_C": {
+     "2026": [
+      49657,
+      52041,
+      72607,
+      72994
+     ],
+     "173173": [
+      56293,
+      64056,
+      75003
+     ],
+     "941941": [
+      19440,
+      23534,
+      52076,
+      59425,
+      71984,
+      79677,
+      84555,
+      88921
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      112006,
+      114782,
+      125414,
+      137117,
+      144605,
+      146384,
+      155661,
+      161631,
+      172673,
+      174129,
+      183635
+     ],
+     "173173": [
+      15165,
+      29609,
+      29846,
+      33974,
+      50610,
+      56059,
+      57067,
+      66643,
+      74654,
+      75206,
+      89285,
+      91646
+     ],
+     "941941": [
+      6735,
+      63989,
+      88307
+     ]
+    }
+   }
+  },
+  {
+   "id": "M29",
+   "class": 1,
+   "kind": "crash",
+   "component": "inductor (scheduler fusion)",
+   "mechanism": "Inductor scheduler can_fuse_vertical asserts 'expected rnumel1 == 1 and rnumel2 != 1, got 1 and 1' when fusing reductions over size-1/long rows (here max -> zero-padded cat -> add -> amin -> cat).",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/202850"
+   ],
+   "repro": "repro/M29.py",
+   "confidence": "medium",
+   "own_issue": false,
+   "counts": {
+    "pt_OAT": {
+     "2026": 2,
+     "173": 2,
+     "941": 2
+    }
+   },
+   "members": {
+    "pt_OAT": {
+     "2026": [
+      164,
+      6157
+     ],
+     "173": [
+      169,
+      196
+     ],
+     "941": [
+      162,
+      218
+     ]
+    }
+   }
+  },
+  {
+   "id": "M30",
+   "class": 1,
+   "kind": "crash",
+   "component": "inductor (SDPA layout constraint)",
+   "mechanism": "scaled_dot_product_attention on CUDA with head_dim==1 and grad: when k or v is an Inductor-produced intermediate, its size-1 last dim gets stride!=1 and the efficient-attention kernel rejects it ('key/value/query: last dimension must be contiguous').",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/138317",
+    "https://github.com/pytorch/pytorch/pull/202297"
+   ],
+   "repro": "repro/M30.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_A": {
+     "2026": 2,
+     "173173": 2,
+     "941941": 2
+    },
+    "pt_B": {
+     "2026": 3,
+     "173173": 3,
+     "941941": 3
+    },
+    "pt_C": {
+     "2026": 2,
+     "173173": 3,
+     "941941": 1
+    },
+    "pt_D": {
+     "2026": 2,
+     "173173": 2
+    }
+   },
+   "members": {
+    "pt_A": {
+     "2026": [
+      17653,
+      36126
+     ],
+     "173173": [
+      61,
+      44450
+     ],
+     "941941": [
+      10416,
+      72608
+     ]
+    },
+    "pt_B": {
+     "2026": [
+      4715,
+      29965,
+      31920
+     ],
+     "173173": [
+      69,
+      10631,
+      23779
+     ],
+     "941941": [
+      2528,
+      2541,
+      45652
+     ]
+    },
+    "pt_C": {
+     "2026": [
+      48106,
+      92314
+     ],
+     "173173": [
+      47283,
+      53399,
+      78310
+     ],
+     "941941": [
+      87482
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      154746,
+      194674
+     ],
+     "173173": [
+      23328,
+      38637
+     ]
+    }
+   }
+  },
+  {
+   "id": "M31",
+   "class": 1,
+   "kind": "crash",
+   "component": "inductor (sizevars index simplification / Identity sympy function, cat lowering)",
+   "mechanism": "Inductor CUDA: cat-of-(flattened broadcast add, zeros) -> slice -> cat with zeros -> slice makes LoopBody index simplification (sizevars.simplify_with_ranges -> visit_modular_indexing -> remove_zero_terms) recurse forever through Identity.__ge__ (_identity_atom_compare): RecursionError.",
+   "urls": [
+    "https://github.com/pytorch/pytorch/pull/205884"
+   ],
+   "repro": "repro/M31.py",
+   "confidence": "medium-high (new symptom/path; closest reports differ in symptom or code path)",
+   "own_issue": false,
+   "counts": {
+    "pt_B": {
+     "941941": 1
+    },
+    "pt_OAT": {
+     "2026": 3,
+     "173": 4,
+     "941": 1
+    }
+   },
+   "members": {
+    "pt_B": {
+     "941941": [
+      25386
+     ]
+    },
+    "pt_OAT": {
+     "2026": [
+      29487,
+      43228,
+      99749
+     ],
+     "173": [
+      13580,
+      21237,
+      26946,
+      46631
+     ],
+     "941": [
+      17667
+     ]
+    }
+   }
+  },
+  {
+   "id": "M32",
+   "class": 1,
+   "kind": "crash",
+   "component": "inductor (tiling)",
+   "mechanism": "Inductor tiling assertion ('Unexpected tiling') on int16 maximum/fmax/cumsum with mixed layouts under dynamic shapes.",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/201978"
+   ],
+   "repro": "repro/M32.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_C": {
+     "2026": 1
+    },
+    "pt_D": {
+     "2026": 1,
+     "173173": 1,
+     "941941": 1
+    }
+   },
+   "members": {
+    "pt_C": {
+     "2026": [
+      19108
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      113105
+     ],
+     "173173": [
+      73428
+     ],
+     "941941": [
+      7380
+     ]
+    }
+   }
+  },
+  {
+   "id": "M33",
+   "class": 1,
+   "kind": "wrong result",
+   "component": "inductor (triton codegen div)",
+   "mechanism": "Inductor CUDA float32 true division of integer tensors is not correctly rounded (21/-7 slightly below -3), so floor()/trunc of exact integer quotients is off by one.",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/184408",
+    "https://github.com/pytorch/pytorch/pull/201323"
+   ],
+   "repro": "repro/M33.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_B": {
+     "2026": 1
+    },
+    "pt_C": {
+     "2026": 1
+    },
+    "pt_D": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "pt_B": {
+     "2026": [
+      860
+     ]
+    },
+    "pt_C": {
+     "2026": [
+      79399
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      124564
+     ]
+    }
+   }
+  },
+  {
+   "id": "M34",
+   "class": 1,
+   "kind": "crash",
+   "component": "inductor (triton codegen indexing)",
+   "mechanism": "Inductor emits a raw ModularIndexing(...) (unexpanded sympy function) into a tl.load address when a slice of a pointwise-lowered cat/repeat buffer is concatenated and reduced; Triton compilation fails with NameError('ModularIndexing is not defined').",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/204916",
+    "https://github.com/pytorch/pytorch/pull/205312"
+   ],
+   "repro": "repro/M34.py",
+   "confidence": "medium",
+   "own_issue": false,
+   "counts": {
+    "pt_OAT": {
+     "2026": 1,
+     "173": 1,
+     "941": 1
+    }
+   },
+   "members": {
+    "pt_OAT": {
+     "2026": [
+      1955
+     ],
+     "173": [
+      7490
+     ],
+     "941": [
+      29095
+     ]
+    }
+   }
+  },
+  {
+   "id": "M35",
+   "class": 1,
+   "kind": "crash",
+   "component": "inductor (triton codegen)",
+   "mechanism": "Inductor emits tl.atomic_add for int8/uint8/int16 accumulation (index_add, scatter_add, scatter_reduce sum, index_put accumulate) and Triton fails to compile ('atomic_add does not support int8').",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/202878"
+   ],
+   "repro": "repro/M35.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_C": {
+     "2026": 1
+    },
+    "pt_D": {
+     "2026": 1,
+     "941941": 1
+    }
+   },
+   "members": {
+    "pt_C": {
+     "2026": [
+      876
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      233
+     ],
+     "941941": [
+      311
+     ]
+    }
+   }
+  },
+  {
+   "id": "M36",
+   "class": 1,
+   "kind": "wrong result",
+   "component": "inductor (triton lowering remainder/fmod)",
+   "mechanism": "Inductor (CUDA) computes floating-point torch.remainder as a - floor(a/b)*b, which is wrong for large |a/b| (results far outside [0,b), -inf or NaN); eager computes it exactly. (fmod is correct on this build.)",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/194345"
+   ],
+   "repro": "repro/M36.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_A": {
+     "2026": 1,
+     "941941": 3
+    },
+    "pt_B": {
+     "2026": 2,
+     "173173": 188,
+     "941941": 155
+    },
+    "pt_C": {
+     "2026": 25,
+     "173173": 17,
+     "941941": 16
+    },
+    "pt_D": {
+     "2026": 23,
+     "173173": 22,
+     "941941": 18
+    }
+   },
+   "members": {
+    "pt_A": {
+     "2026": [
+      13150
+     ],
+     "941941": [
+      37940,
+      60995,
+      71147
+     ]
+    },
+    "pt_B": {
+     "2026": [
+      11216,
+      101691
+     ],
+     "173173": [
+      1368,
+      2992,
+      3014,
+      3026,
+      3040,
+      3050,
+      8705,
+      8710,
+      8717,
+      8724,
+      8738,
+      8741,
+      8749,
+      8762,
+      8775,
+      12304,
+      13571,
+      13578,
+      13580,
+      13587,
+      13610,
+      14325,
+      14348,
+      14391,
+      15128,
+      15375,
+      15390,
+      16478,
+      16480,
+      20667,
+      20669,
+      20671,
+      20672,
+      20698,
+      20715,
+      22424,
+      22428,
+      23267,
+      23277,
+      23514,
+      23520,
+      23524,
+      23526,
+      23533,
+      23536,
+      23540,
+      23549,
+      23570,
+      23578,
+      23598,
+      23605,
+      28830,
+      28850,
+      28870,
+      30290,
+      30291,
+      30340,
+      30349,
+      30350,
+      30363,
+      31408,
+      31416,
+      31422,
+      31481,
+      31483,
+      31491,
+      31498,
+      31529,
+      31560,
+      31573,
+      37162,
+      37192,
+      37217,
+      37224,
+      37233,
+      37241,
+      41890,
+      41898,
+      100095,
+      100127,
+      100142,
+      100143,
+      100172,
+      100466,
+      100510,
+      100514,
+      100569,
+      100581,
+      102674,
+      102700,
+      107666,
+      108316,
+      108333,
+      108334,
+      108348,
+      108350,
+      108358,
+      108365,
+      111122,
+      111123,
+      112590,
+      113214,
+      113222,
+      113639,
+      116934,
+      116941,
+      116961,
+      117005,
+      117011,
+      119954,
+      120484,
+      120485,
+      120536,
+      120562,
+      121803,
+      123652,
+      123686,
+      123715,
+      124893,
+      124905,
+      124914,
+      124941,
+      124957,
+      124967,
+      124979,
+      128182,
+      128185,
+      128201,
+      128224,
+      128244,
+      130063,
+      130103,
+      131657,
+      131723,
+      135202,
+      135219,
+      135279,
+      135299,
+      136848,
+      136855,
+      136871,
+      136880,
+      136883,
+      137794,
+      137815,
+      137871,
+      139708,
+      141551,
+      141552,
+      141614,
+      141620,
+      142561,
+      142635,
+      142649,
+      142678,
+      143060,
+      146816,
+      146819,
+      146834,
+      146859,
+      147027,
+      147031,
+      147053,
+      147056,
+      147057,
+      147070,
+      147106,
+      147115,
+      148632,
+      148878,
+      150324,
+      153405,
+      153747,
+      153827,
+      155238,
+      155262,
+      155766,
+      155783,
+      155796,
+      155798,
+      155811,
+      155813,
+      155818,
+      155837,
+      155858,
+      2001680,
+      2001692,
+      2001748
+     ],
+     "941941": [
+      476,
+      1295,
+      1332,
+      1741,
+      3510,
+      3569,
+      3929,
+      3953,
+      3963,
+      3966,
+      3969,
+      3971,
+      3975,
+      3978,
+      3987,
+      3999,
+      4006,
+      4022,
+      9230,
+      9756,
+      9771,
+      9775,
+      12899,
+      12915,
+      12936,
+      12964,
+      12966,
+      13800,
+      13812,
+      16619,
+      16660,
+      16670,
+      18134,
+      18148,
+      18157,
+      20961,
+      21023,
+      21031,
+      21887,
+      21904,
+      21913,
+      21916,
+      21928,
+      21930,
+      21937,
+      21940,
+      21955,
+      21966,
+      21976,
+      28386,
+      28422,
+      28870,
+      28919,
+      28962,
+      36051,
+      36062,
+      36093,
+      41892,
+      41900,
+      41901,
+      41918,
+      41930,
+      41934,
+      41936,
+      41938,
+      41940,
+      47728,
+      47743,
+      47744,
+      47750,
+      47773,
+      47792,
+      47805,
+      47813,
+      47946,
+      47955,
+      47961,
+      47984,
+      47995,
+      48002,
+      48023,
+      48024,
+      105969,
+      106000,
+      106010,
+      106551,
+      106576,
+      107223,
+      107265,
+      107270,
+      107284,
+      107286,
+      111843,
+      111883,
+      111917,
+      111938,
+      111959,
+      111999,
+      112007,
+      112012,
+      112016,
+      116307,
+      116360,
+      120355,
+      121469,
+      121489,
+      121534,
+      125736,
+      128107,
+      131122,
+      131141,
+      131440,
+      131472,
+      132176,
+      132199,
+      132255,
+      133604,
+      133653,
+      134672,
+      136032,
+      136085,
+      137751,
+      137762,
+      138030,
+      138054,
+      138232,
+      138277,
+      138365,
+      138414,
+      140721,
+      140734,
+      140744,
+      140763,
+      142103,
+      142108,
+      142110,
+      142112,
+      142130,
+      142167,
+      143406,
+      143423,
+      143450,
+      143469,
+      143470,
+      143473,
+      143478,
+      147559,
+      147560,
+      147579,
+      147597,
+      147610,
+      147618,
+      147622,
+      150418,
+      2000775
+     ]
+    },
+    "pt_C": {
+     "2026": [
+      11105,
+      13338,
+      15087,
+      18137,
+      20400,
+      21285,
+      41856,
+      46957,
+      47241,
+      47415,
+      51312,
+      58221,
+      59497,
+      60449,
+      61733,
+      62150,
+      66700,
+      69751,
+      75436,
+      79718,
+      83216,
+      85498,
+      87870,
+      99134,
+      99327
+     ],
+     "173173": [
+      16359,
+      20235,
+      20564,
+      22870,
+      44444,
+      52017,
+      55189,
+      59335,
+      68972,
+      69059,
+      70040,
+      73237,
+      81442,
+      83864,
+      85512,
+      86197,
+      94999
+     ],
+     "941941": [
+      5748,
+      16095,
+      28938,
+      42788,
+      44574,
+      54185,
+      54329,
+      59144,
+      60339,
+      67254,
+      77461,
+      79645,
+      83276,
+      85006,
+      87852,
+      98694
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      102696,
+      106734,
+      107595,
+      108413,
+      110532,
+      111252,
+      116292,
+      126526,
+      127607,
+      129957,
+      137411,
+      138631,
+      145407,
+      150077,
+      152313,
+      164292,
+      174090,
+      179607,
+      181220,
+      181407,
+      188633,
+      195923,
+      197159
+     ],
+     "173173": [
+      851,
+      1852,
+      3672,
+      13164,
+      14408,
+      25940,
+      28827,
+      29552,
+      38864,
+      47805,
+      52601,
+      55574,
+      59019,
+      59045,
+      61374,
+      65150,
+      72276,
+      87560,
+      90691,
+      91553,
+      91584,
+      98141
+     ],
+     "941941": [
+      2340,
+      19910,
+      20899,
+      38990,
+      52334,
+      52974,
+      61026,
+      61306,
+      61330,
+      65128,
+      70301,
+      72797,
+      83775,
+      89801,
+      93383,
+      101842,
+      102377,
+      102505
+     ]
+    }
+   }
+  },
+  {
+   "id": "M37",
+   "class": 1,
+   "kind": "crash",
+   "component": "inductor (triton signature)",
+   "mechanism": "A complex64/complex128 CUDA buffer reaches a generated Triton kernel signature and Inductor has no Triton type for it (KeyError: 'complex64'); old trigger (bool->complex casts) is fixed, other triggers (as_strided_scatter, view_as_complex of non-contiguous, complex constants) remain.",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/188718",
+    "https://github.com/pytorch/pytorch/issues/191330"
+   ],
+   "repro": "repro/M37.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_C": {
+     "2026": 2,
+     "173173": 2,
+     "941941": 1
+    },
+    "pt_D": {
+     "2026": 2,
+     "173173": 2,
+     "941941": 2
+    }
+   },
+   "members": {
+    "pt_C": {
+     "2026": [
+      1868,
+      23199
+     ],
+     "173173": [
+      6114,
+      9551
+     ],
+     "941941": [
+      31331
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      1913,
+      104444
+     ],
+     "173173": [
+      346,
+      7644
+     ],
+     "941941": [
+      372,
+      78083
+     ]
+    }
+   }
+  },
+  {
+   "id": "M38",
+   "class": 1,
+   "kind": "crash",
+   "component": "inductor (value ranges / sympy)",
+   "mechanism": "With dynamic=True, a Python float -inf combined with symbolic float/int expressions makes Inductor's symbolic value-range analysis produce NaN ('AssertionError: sympy expression is NaN').",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/190417",
+    "https://github.com/pytorch/pytorch/pull/190420"
+   ],
+   "repro": "repro/M38.py",
+   "confidence": "medium",
+   "own_issue": false,
+   "counts": {
+    "pt_A": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "pt_A": {
+     "2026": [
+      20689
+     ]
+    }
+   }
+  },
+  {
+   "id": "M39",
+   "class": 1,
+   "kind": "wrong result",
+   "component": "inductor (welford reduction)",
+   "mechanism": "Inductor's var_mean/std_mean over an empty reduction returns mean 0.0 instead of NaN.",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/197108",
+    "https://github.com/pytorch/pytorch/pull/197165",
+    "https://github.com/pytorch/pytorch/pull/204461"
+   ],
+   "repro": "repro/M39.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_C": {
+     "2026": 1
+    },
+    "pt_D": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "pt_C": {
+     "2026": [
+      4104
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      112392
+     ]
+    }
+   }
+  },
+  {
+   "id": "M40",
+   "class": 1,
+   "kind": "crash (backward)",
+   "component": "inductor / AOTAutograd partitioner",
+   "mechanism": "A value from Tensor.item() used in a dynamic forward whose output is multiplied by a grad-requiring tensor: the compiled backward references the unbacked symbol (zuf0/u1) that is never bound in the backward graph (NameError).",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/205017"
+   ],
+   "repro": "repro/M40.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_A": {
+     "2026": 2,
+     "173173": 2,
+     "941941": 2
+    },
+    "pt_B": {
+     "2026": 2,
+     "173173": 2,
+     "941941": 2
+    },
+    "pt_C": {
+     "2026": 2,
+     "173173": 2,
+     "941941": 2
+    },
+    "pt_D": {
+     "2026": 2,
+     "173173": 2,
+     "941941": 2
+    }
+   },
+   "members": {
+    "pt_A": {
+     "2026": [
+      4772,
+      6690
+     ],
+     "173173": [
+      1198,
+      6385
+     ],
+     "941941": [
+      661,
+      5577
+     ]
+    },
+    "pt_B": {
+     "2026": [
+      7635,
+      18814
+     ],
+     "173173": [
+      1387,
+      13462
+     ],
+     "941941": [
+      1313,
+      3738
+     ]
+    },
+    "pt_C": {
+     "2026": [
+      868,
+      50524
+     ],
+     "173173": [
+      434,
+      561
+     ],
+     "941941": [
+      7043,
+      22403
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      114052,
+      119370
+     ],
+     "173173": [
+      382,
+      2408
+     ],
+     "941941": [
+      27225,
+      29692
+     ]
+    }
+   }
+  },
+  {
+   "id": "M41",
+   "class": 1,
+   "kind": "crash",
+   "component": "inductor / meta (constant_pad_nd in FFT)",
+   "mechanism": "FFT with n larger than the input (padding via constant_pad_nd) on a non-contiguous input under dynamic shapes with grad: compiled output strides of constant_pad_nd disagree with the meta strides, failing assert_size_stride.",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/166514",
+    "https://github.com/pytorch/pytorch/pull/168107",
+    "https://github.com/pytorch/pytorch/issues/144187"
+   ],
+   "repro": "repro/M41.py",
+   "confidence": "medium",
+   "own_issue": false,
+   "counts": {
+    "pt_D": {
+     "2026": 1,
+     "173173": 1,
+     "941941": 1
+    }
+   },
+   "members": {
+    "pt_D": {
+     "2026": [
+      131826
+     ],
+     "173173": [
+      62948
+     ],
+     "941941": [
+      1920
+     ]
+    }
+   }
+  },
+  {
+   "id": "M42",
+   "class": 1,
+   "kind": "crash",
+   "component": "meta / AOTAutograd",
+   "mechanism": "Backward of F.interpolate(mode='bicubic', antialias=True) with a symbolic output size (dynamic=True) hits 'isIntList() INTERNAL ASSERT' (missing meta for _upsample_bicubic2d_aa_backward).",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/197622"
+   ],
+   "repro": "repro/M42.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_B": {
+     "2026": 1,
+     "173173": 1,
+     "941941": 1
+    },
+    "pt_C": {
+     "2026": 1,
+     "173173": 1
+    },
+    "pt_D": {
+     "2026": 1,
+     "173173": 1,
+     "941941": 1
+    }
+   },
+   "members": {
+    "pt_B": {
+     "2026": [
+      116560
+     ],
+     "173173": [
+      125215
+     ],
+     "941941": [
+      20202
+     ]
+    },
+    "pt_C": {
+     "2026": [
+      26707
+     ],
+     "173173": [
+      46793
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      127518
+     ],
+     "173173": [
+      40264
+     ],
+     "941941": [
+      2381
+     ]
+    }
+   }
+  },
+  {
+   "id": "M43",
+   "class": 1,
+   "kind": "crash",
+   "component": "meta registration (convolution_backward memory format) / inductor layout optimization",
+   "mechanism": "Backward of ConvTranspose2d with many input channels and out_channels=1 under torch.compile (CUDA): the convolution_backward meta kernel predicts a contiguous grad_input but CUDA returns channels_last, failing assert_size_stride ('expected size 128==128, stride 27==1 at dim=1').",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/171622"
+   ],
+   "repro": "repro/M43.py",
+   "confidence": "high (same error on convolution_backward; the #171622 reproducer itself still fails on the target build)",
+   "own_issue": false,
+   "counts": {
+    "WF": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "WF": {
+     "2026": [
+      9909
+     ]
+    }
+   }
+  },
+  {
+   "id": "M44",
+   "class": 1,
+   "kind": "crash",
+   "component": "meta registration (unique_consecutive)",
+   "mechanism": "unique_consecutive with a negative dim: the fake/meta kernel reports a result of the wrong rank ('AssertionError: wrong number of dimensions').",
+   "urls": [
+    "https://github.com/pytorch/pytorch/issues/206381"
+   ],
+   "repro": "repro/M44.py",
+   "confidence": "high",
+   "own_issue": true,
+   "counts": {
+    "pt_B": {
+     "173173": 1
+    },
+    "pt_C": {
+     "2026": 1,
+     "173173": 1,
+     "941941": 1
+    },
+    "pt_D": {
+     "2026": 1,
+     "173173": 1,
+     "941941": 1
+    }
+   },
+   "members": {
+    "pt_B": {
+     "173173": [
+      17730
+     ]
+    },
+    "pt_C": {
+     "2026": [
+      17653
+     ],
+     "173173": [
+      9761
+     ],
+     "941941": [
+      71228
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      109496
+     ],
+     "173173": [
+      10389
+     ],
+     "941941": [
+      28210
+     ]
+    }
+   }
+  },
+  {
+   "id": "M45",
+   "class": 2,
+   "kind": "wrong gradient",
+   "component": "AOTAutograd (output that is an overlapping view of an intermediate)",
+   "mechanism": "Wrong gradient when a compiled function returns an overlapping view of an intermediate tensor (Tensor.unfold with step < size, or torch.as_strided with overlapping elements). The grad_output of the overlapping positions is not summed: the compiled backward keeps the value written last (the result changes with the memory layout of grad_output). Also with backend='aot_eager'; passes when the view is cloned, for non-overlapping views, and when the same view is taken of a graph input.",
+   "urls": [],
+   "repro": "repro/M45.py",
+   "confidence": "high (deterministic; CPU and CUDA; aot_eager and inductor; probe with distinct grad_output values shows last-write-wins)",
+   "own_issue": false,
+   "counts": {
+    "pt_C": {
+     "2026": 4
+    },
+    "pt_D": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "pt_C": {
+     "2026": [
+      7728,
+      21006,
+      38136,
+      67189
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      177222
+     ]
+    }
+   }
+  },
+  {
+   "id": "M46",
+   "class": 2,
+   "kind": "crash",
+   "component": "AOTAutograd / functionalization (inference_mode)",
+   "mechanism": "F.instance_norm with running statistics inside torch.inference_mode() within a compiled function (CUDA): functionalization/partitioning asserts on the in-place running-stat update through a repeat() view ('AssertionError: n=copy__1, n.args[0]=repeat_...').",
+   "urls": [],
+   "repro": "repro/M46.py",
+   "confidence": "medium",
+   "own_issue": false,
+   "counts": {
+    "pt_C": {
+     "2026": 1,
+     "173173": 2,
+     "941941": 3
+    },
+    "pt_D": {
+     "2026": 2,
+     "173173": 2
+    }
+   },
+   "members": {
+    "pt_C": {
+     "2026": [
+      21948
+     ],
+     "173173": [
+      3773,
+      9018
+     ],
+     "941941": [
+      38467,
+      58248,
+      66011
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      164936,
+      175820
+     ],
+     "173173": [
+      45677,
+      72883
+     ]
+    }
+   }
+  },
+  {
+   "id": "M47",
+   "class": 2,
+   "kind": "crash",
+   "component": "AOTAutograd / symbolic shapes (var_backward)",
+   "mechanism": "torch.var/var_mean with correction equal to the reduced size (N-correction==0) under dynamic=True with grad: tracing var's backward divides by the SymInt (N-correction) and raises ZeroDivisionError at compile time (eager returns inf).",
+   "urls": [],
+   "repro": "repro/M47.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_B": {
+     "2026": 1,
+     "173173": 1,
+     "941941": 1
+    },
+    "pt_C": {
+     "2026": 1,
+     "941941": 1
+    },
+    "pt_D": {
+     "941941": 1
+    }
+   },
+   "members": {
+    "pt_B": {
+     "2026": [
+      1347
+     ],
+     "173173": [
+      7067
+     ],
+     "941941": [
+      420
+     ]
+    },
+    "pt_C": {
+     "2026": [
+      13556
+     ],
+     "941941": [
+      26414
+     ]
+    },
+    "pt_D": {
+     "941941": [
+      30696
+     ]
+    }
+   }
+  },
+  {
+   "id": "M48",
+   "class": 2,
+   "kind": "wrong result",
+   "component": "ATen cuDNN conv_transpose2d (result depends on the memory format of an earlier call)",
+   "mechanism": "Wrong result in eager CUDA: cuDNN conv_transpose2d with an (N, 1, 1, 1) output (C_out = 1, 1x1 output) returns a wrong value when the same problem was run before with the other memory format (contiguous vs channels_last); whichever format is used second is wrong. The output tensor is both contiguous and channels_last, so a cached cuDNN plan/algorithm for one input layout appears to be reused for the other. torch.compile surfaces it because Inductor's layout optimization runs the convolution with a channels_last input after eager ran it contiguous.",
+   "urls": [],
+   "repro": "repro/M48.py",
+   "confidence": "high (deterministic, call-order dependent; cudnn disabled is correct; 2x2 output or C_out=2 is correct)",
+   "own_issue": false,
+   "counts": {
+    "WF": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "WF": {
+     "2026": [
+      78776
+     ]
+    }
+   }
+  },
+  {
+   "id": "M49",
+   "class": 2,
+   "kind": "wrong dtype",
+   "component": "decomposition (addr dtype)",
+   "mechanism": "torch.addr with a 0-d float32 self and float16 vectors: eager result dtype is float32, Inductor's decomposition returns float16 (0-d self excluded from promotion).",
+   "urls": [],
+   "repro": "repro/M49.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_D": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "pt_D": {
+     "2026": [
+      175061
+     ]
+    }
+   }
+  },
+  {
+   "id": "M50",
+   "class": 2,
+   "kind": "crash",
+   "component": "inductor (codegen index dtype selection)",
+   "mechanism": "torch.roll on an unfold() view with dynamic=True on CUDA: Inductor's int32-overflow check substitutes values into index expressions and PythonMod.eval asserts on a negative literal (AssertionError: -3).",
+   "urls": [],
+   "repro": "repro/M50.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_B": {
+     "2026": 2
+    }
+   },
+   "members": {
+    "pt_B": {
+     "2026": [
+      1293,
+      19624
+     ]
+    }
+   }
+  },
+  {
+   "id": "M51",
+   "class": 2,
+   "kind": "wrong result",
+   "component": "inductor (constant folding / triton codegen)",
+   "mechanism": "Inductor (CUDA/Triton) constant-folds integer torch.fmod of constants with Python modulo semantics (fmod(3,-10) -> -7 instead of 3) when the constant reaches fmod through cummax/cummin over a size-1 dim.",
+   "urls": [],
+   "repro": "repro/M51.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_B": {
+     "2026": 1
+    },
+    "pt_D": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "pt_B": {
+     "2026": [
+      57192
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      128666
+     ]
+    }
+   }
+  },
+  {
+   "id": "M52",
+   "class": 2,
+   "kind": "crash (backward)",
+   "component": "inductor (index_propagation)",
+   "mechanism": "Backward of torch.native_group_norm compiled with dynamic=True: Inductor index propagation builds a float TypedExpr from a symbolic size expression and fails with 'TypeError: Cannot convert expression to float'.",
+   "urls": [],
+   "repro": "repro/M52.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_C": {
+     "2026": 1,
+     "173173": 1,
+     "941941": 1
+    },
+    "pt_D": {
+     "2026": 1,
+     "173173": 1,
+     "941941": 1
+    }
+   },
+   "members": {
+    "pt_C": {
+     "2026": [
+      8188
+     ],
+     "173173": [
+      2509
+     ],
+     "941941": [
+      21003
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      103274
+     ],
+     "173173": [
+      17083
+     ],
+     "941941": [
+      60387
+     ]
+    }
+   }
+  },
+  {
+   "id": "M53",
+   "class": 2,
+   "kind": "crash",
+   "component": "inductor (lerp lowering, complex Python scalar weight)",
+   "mechanism": "Inductor fails to compile torch.lerp with a complex Python scalar weight on complex tensors: \"TypeError: '>=' not supported between instances of 'complex' and 'float'\" (the lowering compares the weight with 0.5). With and without grad; backend='aot_eager' passes.",
+   "urls": [],
+   "repro": "repro/M53.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_C": {
+     "2026": 1,
+     "173173": 1,
+     "941941": 1
+    },
+    "pt_D": {
+     "2026": 1,
+     "173173": 1,
+     "941941": 1
+    }
+   },
+   "members": {
+    "pt_C": {
+     "2026": [
+      80955
+     ],
+     "173173": [
+      319
+     ],
+     "941941": [
+      12668
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      142886
+     ],
+     "173173": [
+      271
+     ],
+     "941941": [
+      13546
+     ]
+    }
+   }
+  },
+  {
+   "id": "M54",
+   "class": 2,
+   "kind": "crash",
+   "component": "inductor (lowering select on 0-d view)",
+   "mechanism": "torch.take on a 0-d tensor produced inside the graph with a 0-d index: Inductor lowering of the resulting select.int on a 0-d view raises 'LoweringException: NotImplementedError: View'.",
+   "urls": [],
+   "repro": "repro/M54.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_D": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "pt_D": {
+     "2026": [
+      102692
+     ]
+    }
+   }
+  },
+  {
+   "id": "M55",
+   "class": 2,
+   "kind": "crash",
+   "component": "inductor (pattern_matcher replacement re-trace, bool inputs)",
+   "mechanism": "Compiling attention-like code whose value tensor is bool (cast to the float dtype inside) fails with 'Only Tensors of floating point and complex dtype can require gradients': the pattern matcher's check_fn re-creates the matched inputs with requires_grad and only skips integer dtypes, so a bool input reaches empty_strided(requires_grad=True).",
+   "urls": [],
+   "repro": "repro/M55.py",
+   "confidence": "high (CPU and CUDA; pattern_matcher=False and a float value tensor both compile)",
+   "own_issue": false,
+   "counts": {
+    "WF": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "WF": {
+     "2026": [
+      5904
+     ]
+    }
+   }
+  },
+  {
+   "id": "M56",
+   "class": 2,
+   "kind": "crash",
+   "component": "inductor (post-grad add+mm -> addmm rewrite with a dynamic Python float as a CPU 0-d tensor)",
+   "mechanism": "torch.add(python float, matmul(...)) on CUDA with dynamic=True: the float becomes a CPU scalar tensor and the mm/addmm path fails with a cpu/cuda device mismatch.",
+   "urls": [],
+   "repro": "repro/M56.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_A": {
+     "2026": 2,
+     "173173": 2,
+     "941941": 2
+    },
+    "pt_B": {
+     "2026": 1,
+     "173173": 2,
+     "941941": 2
+    },
+    "pt_C": {
+     "2026": 1,
+     "941941": 1
+    },
+    "pt_D": {
+     "941941": 2
+    }
+   },
+   "members": {
+    "pt_A": {
+     "2026": [
+      12280,
+      32167
+     ],
+     "173173": [
+      4802,
+      71056
+     ],
+     "941941": [
+      25727,
+      35262
+     ]
+    },
+    "pt_B": {
+     "2026": [
+      7329
+     ],
+     "173173": [
+      15700,
+      115588
+     ],
+     "941941": [
+      104301,
+      114362
+     ]
+    },
+    "pt_C": {
+     "2026": [
+      62407
+     ],
+     "941941": [
+      34821
+     ]
+    },
+    "pt_D": {
+     "941941": [
+      34409,
+      81143
+     ]
+    }
+   }
+  },
+  {
+   "id": "M57",
+   "class": 2,
+   "kind": "crash",
+   "component": "inductor (post_grad pattern)",
+   "mechanism": "Inductor post-grad addcdiv/FMA re-fusion pattern matches inp + (t1/t2)*value with a Python-number inp and crashes in _is_addcdiv_fma_eligible ('int' object has no attribute 'meta').",
+   "urls": [],
+   "repro": "repro/M57.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_A": {
+     "2026": 1,
+     "941941": 1
+    },
+    "pt_B": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "pt_A": {
+     "2026": [
+      5686
+     ],
+     "941941": [
+      58552
+     ]
+    },
+    "pt_B": {
+     "2026": [
+      6024
+     ]
+    }
+   }
+  },
+  {
+   "id": "M58",
+   "class": 2,
+   "kind": "wrong result",
+   "component": "inductor (post_grad pointless_cumsum_replacement)",
+   "mechanism": "Wrong result: torch.full(shape, v, dtype=float32/float16).cumsum(dim, dtype=<integer>) under torch.compile. Inductor's post-grad pattern pointless_cumsum_replacement (fx_passes/post_grad.py) rewrites cumsum(full) to arange*fill and, for an integer out dtype, converts the raw Python fill value with int() instead of first rounding it to full()'s float dtype; 0.9999999993 (float32 1.0) becomes 0, so compiled returns [0,0,0,0] vs eager [1,2,3,4].",
+   "urls": [],
+   "repro": "repro/M58.py",
+   "confidence": "high (deterministic; CPU and CUDA; float32 and float16 (0.9999); pattern_matcher=False fixes it on CPU; emulate_precision_casts=True does not)",
+   "own_issue": false,
+   "counts": {
+    "WF": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "WF": {
+     "2026": [
+      37597
+     ]
+    }
+   }
+  },
+  {
+   "id": "M59",
+   "class": 2,
+   "kind": "crash",
+   "component": "inductor (scheduler fusion / memory planning, CUDA)",
+   "mechanism": "Inductor CUDA scheduler/memory planning raises 'Cycle detected in memory planning' when a mean-centred tensor feeds one reduction directly and a second reduction via cat-with-zeros+reshape+slice, with the result concatenated to an input. Not mix-order-reduction specific.",
+   "urls": [],
+   "repro": "repro/M59.py",
+   "confidence": "high for 17015 (reduced by hand from it); 37854 merged by identical error signature + same op family (mean/cat-zeros/slice/amax), medium",
+   "own_issue": false,
+   "counts": {
+    "pt_OAT": {
+     "2026": 3,
+     "173": 1
+    }
+   },
+   "members": {
+    "pt_OAT": {
+     "2026": [
+      17015,
+      37854,
+      92605
+     ],
+     "173": [
+      29735
+     ]
+    }
+   }
+  },
+  {
+   "id": "M60",
+   "class": 2,
+   "kind": "crash",
+   "component": "inductor (scheduler fusion planning)",
+   "mechanism": "Inductor's staged-reduction fusion planning (StagedReductionPlan.plan_from_topology) unpacks a fused foreach node's group as (numel, rnumel) and fails ('not enough values to unpack (expected 2, got 1)') when a normalisation + grouped abs-max feeds torch._foreach_abs.",
+   "urls": [],
+   "repro": "repro/M60.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_OAT": {
+     "2026": 1,
+     "173": 1,
+     "941": 1
+    }
+   },
+   "members": {
+    "pt_OAT": {
+     "2026": [
+      1013
+     ],
+     "173": [
+      5454
+     ],
+     "941": [
+      995
+     ]
+    }
+   }
+  },
+  {
+   "id": "M61",
+   "class": 2,
+   "kind": "crash (backward)",
+   "component": "inductor (scheduler)",
+   "mechanism": "Backward of max_unpool2d/3d whose output is sliced (reshape(-1)[:k]) under dynamic=True: Inductor's scheduler topological sort fails ('topological sort did not consume all nodes').",
+   "urls": [],
+   "repro": "repro/M61.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_C": {
+     "2026": 1,
+     "173173": 1
+    },
+    "pt_D": {
+     "2026": 1,
+     "173173": 1,
+     "941941": 1
+    }
+   },
+   "members": {
+    "pt_C": {
+     "2026": [
+      42642
+     ],
+     "173173": [
+      52845
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      102987
+     ],
+     "173173": [
+      27541
+     ],
+     "941941": [
+      22541
+     ]
+    }
+   }
+  },
+  {
+   "id": "M62",
+   "class": 2,
+   "kind": "crash (backward)",
+   "component": "inductor (split_iteration_ranges)",
+   "mechanism": "Backward of a complex64 conv2d under dynamic=True on CUDA: Inductor's iteration-range splitting raises CantSplit ('2 not divisible by <symbolic product>'), apparently splitting the real/imag pair against a symbolic size.",
+   "urls": [],
+   "repro": "repro/M62.py",
+   "confidence": "medium",
+   "own_issue": false,
+   "counts": {
+    "pt_C": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "pt_C": {
+     "2026": [
+      62646
+     ]
+    }
+   }
+  },
+  {
+   "id": "M63",
+   "class": 2,
+   "kind": "wrong result",
+   "component": "inductor (Triton codegen: masked-out bool load in the broadcast path filled with True)",
+   "mechanism": "On CUDA, a single-element/broadcast load of a bool buffer under a mask (e.g. a padded position of constant_pad_nd or F.unfold/im2col) is emitted as tl.where(mask, tl.load(ptr + <negative offset>), True): the masked-out value for bool defaults to True (TritonKernel.load, zero = 'True' for torch.bool) and the load is issued without a mask. F.pad(x_bool, (1,1,1,1))[0,0,0,0].float() gives 1.0 instead of 0.0.",
+   "urls": [],
+   "repro": "repro/M63.py",
+   "confidence": "high (deterministic; generated code shows the True fill; CPU and uint8 pass)",
+   "own_issue": false,
+   "counts": {
+    "pt_D": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "pt_D": {
+     "2026": [
+      196908
+     ]
+    }
+   }
+  },
+  {
+   "id": "M64",
+   "class": 2,
+   "kind": "wrong gradient (precision)",
+   "component": "inductor (Triton printer: true division of symbolic sizes evaluated in float32)",
+   "mechanism": "On CUDA with dynamic=True, Inductor prints the true division of symbolic integer sizes as `(ks0 / 3)` in the Triton kernel; int / int is float32 in Triton, so float64 code that uses a size ratio is only float32-accurate. F.interpolate (linear, bilinear, bicubic, trilinear; forward and backward) computes its scale this way.",
+   "urls": [],
+   "repro": "repro/M64.py",
+   "confidence": "high (all members fixed by printing IntTrueDiv in float64: coord_check/last/diag.py with PATCH_INTTRUEDIV=1)",
+   "own_issue": false,
+   "counts": {
+    "pt_C": {
+     "2026": 2
+    },
+    "pt_D": {
+     "2026": 2
+    }
+   },
+   "members": {
+    "pt_C": {
+     "2026": [
+      83902,
+      96463
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      101254,
+      150404
+     ]
+    }
+   }
+  },
+  {
+   "id": "M65",
+   "class": 2,
+   "kind": "crash",
+   "component": "inductor / meta (combinations, complex)",
+   "mechanism": "torch.combinations(with_replacement=True) on a complex64 CUDA tensor: compiled output strides disagree with the fake/meta strides (assert_size_stride fails).",
+   "urls": [],
+   "repro": "repro/M65.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_D": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "pt_D": {
+     "2026": [
+      118559
+     ]
+    }
+   }
+  },
+  {
+   "id": "M66",
+   "class": 2,
+   "kind": "crash (backward)",
+   "component": "meta / AOTAutograd (solve_triangular backward, complex)",
+   "mechanism": "Compiled backward of torch.linalg.solve_triangular on complex inputs: output strides disagree with the meta strides, failing assert_size_stride.",
+   "urls": [],
+   "repro": "repro/M66.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_C": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "pt_C": {
+     "2026": [
+      80904
+     ]
+    }
+   }
+  },
+  {
+   "id": "M67",
+   "class": 2,
+   "kind": "crash",
+   "component": "meta / fake tensor (masked_select)",
+   "mechanism": "torch.masked_select with a mask that broadcasts the input to a larger shape: the fake/meta size bound assumes the result has at most input.numel() elements, so the compiled graph fails a runtime assertion (u0 <= N), also with backend='eager'.",
+   "urls": [],
+   "repro": "repro/M67.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_C": {
+     "2026": 1
+    }
+   },
+   "members": {
+    "pt_C": {
+     "2026": [
+      719
+     ]
+    }
+   }
+  },
+  {
+   "id": "M68",
+   "class": 2,
+   "kind": "crash",
+   "component": "meta registration (pow.Scalar) / inductor stride assert",
+   "mechanism": "torch.pow(Python int, non-contiguous integer tensor): the meta/fake output strides of aten.pow.Scalar differ from the eager kernel's, so the compiled graph's assert_size_stride fails.",
+   "urls": [],
+   "repro": "repro/M68.py",
+   "confidence": "high",
+   "own_issue": false,
+   "counts": {
+    "pt_B": {
+     "941941": 1
+    },
+    "pt_C": {
+     "2026": 1,
+     "173173": 1,
+     "941941": 1
+    },
+    "pt_D": {
+     "2026": 1,
+     "173173": 1,
+     "941941": 1
+    }
+   },
+   "members": {
+    "pt_B": {
+     "941941": [
+      10425
+     ]
+    },
+    "pt_C": {
+     "2026": [
+      45846
+     ],
+     "173173": [
+      49316
+     ],
+     "941941": [
+      22538
+     ]
+    },
+    "pt_D": {
+     "2026": [
+      110913
+     ],
+     "173173": [
+      4104
+     ],
+     "941941": [
+      22916
+     ]
+    }
+   }
+  }
+ ]
+}

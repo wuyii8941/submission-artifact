@@ -1,0 +1,6 @@
+eager 33.666666666666664 True
+torch.testing.assert_close default: PASS
+static 33.666666666666664 True
+torch.testing.assert_close default: PASS
+dynamic 33.66666793823242 True
+torch.testing.assert_close default: PASS

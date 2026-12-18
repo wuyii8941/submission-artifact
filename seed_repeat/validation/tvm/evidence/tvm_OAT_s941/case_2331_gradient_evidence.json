@@ -1,0 +1,13 @@
+{
+  "case_id": 2331,
+  "program_sha256": "09ea2049467216a08ae73caf9a5c1fb837c5043f56363792b409c8be6e17287e",
+  "pass_sequence": "mod_seq = tvm.transform.Sequential([relax.transform.LazySetOutput(), relax.transform.Gradient(\"main\"), relax.transform.AttachGlobalSymbol(), relax.transform.AnnotateTIROpPattern()])(mod)",
+  "diagnostic": "RuntimeError: Check failed: (target_index >= 0 && target_index < static_cast<int>(tuple->fields.size())) is false: target_index should be in the range of the number of return values of the function. But the specified target_index is 0, while the number of return values is 0",
+  "replay_keys": [
+    "RuntimeError: Check failed: (target_index >= # && target_index < static_cast<int>(tuple->fields.size())) is false: target_index should be in",
+    "RuntimeError: Check failed: (target_index >= # && target_index < static_cast<int>(tuple->fields.size())) is false: target_index should be in"
+  ],
+  "lazy_output_source": "/data1/tzh/tvm_latest/src/relax/transform/lazy_transform_params.cc:182",
+  "gradient_source": "/data1/tzh/tvm_latest/src/relax/transform/gradient.cc:739",
+  "conclusion": "LazySetOutput returns an empty tuple after delivering the outputs by callback. Gradient then requests output 0. The trace confirms zero return values at that point."
+}

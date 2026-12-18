@@ -1,0 +1,12 @@
+/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+Traceback (most recent call last):
+  File "/data1/tzh/new_experiments/main_eval_v1/analysis/rootcause/draft_audit_20261204/controls/M64_pixel_1130/example.py", line 14, in <module>
+    torch.testing.assert_close(y, torch.zeros_like(y))
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/testing/_comparison.py", line 1689, in assert_close
+    raise error_metas[0].to_error(msg)
+AssertionError: Scalars are not close!
+
+Expected 0.0 but got -0.00027567148208618164.
+Absolute difference: 0.00027567148208618164 (up to 1e-07 allowed)
+Relative difference: inf (up to 1e-07 allowed)

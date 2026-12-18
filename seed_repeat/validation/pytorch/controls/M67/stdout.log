@@ -1,0 +1,2 @@
+eager: torch.Size([10])
+compiled: torch.Size([10])

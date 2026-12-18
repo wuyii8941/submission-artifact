@@ -113,5 +113,6 @@ Paths inside the scripts and recorded JSONs reflect the original environment
   `code/vendor/torchfuzz/`.
 
 The reported main evaluation and the ablation use seed 2026.
-`PREREG.md` documents the full three-seed plan; runs for the other seeds are
-not part of this snapshot.
+`PREREG.md` documents the full three-seed plan. Results for the other two
+seeds (173173 and 941941), using the same counting basis, are in
+`../seed_repeat/` (PyTorch and TVM results, coverage/K2 and validation).

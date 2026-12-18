@@ -1,0 +1,2 @@
+eager: tensor([-0.3333])
+compiled: tensor([-0.3333])

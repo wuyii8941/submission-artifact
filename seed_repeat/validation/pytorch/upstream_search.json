@@ -1,0 +1,1269 @@
+{
+  "repo": "pytorch/pytorch",
+  "on": "2026-12-04",
+  "note": "Result lists are bounded per query. Empty searches do not prove novelty. Issue lookup includes open and closed records. Only titles, identifiers and links are retained.",
+  "issues": {
+    "45": {
+      "q": "\"overlapping\" \"unfold\" gradient",
+      "items": [
+        {
+          "n": 201971,
+          "title": "[Feature Request] Native 1D sliding window extrema (min/max) for torch.signal / torch.nn.functional",
+          "url": "https://github.com/pytorch/pytorch/issues/201971"
+        },
+        {
+          "n": 178988,
+          "title": "Cannot build documentation (`RecursionError`)",
+          "url": "https://github.com/pytorch/pytorch/issues/178988"
+        },
+        {
+          "n": 98143,
+          "title": "[pt2] `add` + `unfold` + `abs_` produces wrong results",
+          "url": "https://github.com/pytorch/pytorch/issues/98143"
+        },
+        {
+          "n": 17501,
+          "title": "Tensor unfold backward is slow",
+          "url": "https://github.com/pytorch/pytorch/issues/17501"
+        },
+        {
+          "n": 20806,
+          "title": "Stabilize gradient for unfolded Tensor",
+          "url": "https://github.com/pytorch/pytorch/issues/20806"
+        }
+      ]
+    },
+    "46": {
+      "q": "\"instance_norm\" \"inference_mode\" repeat",
+      "items": []
+    },
+    "47": {
+      "q": "\"correction\" \"ZeroDivisionError\" var",
+      "items": []
+    },
+    "48": {
+      "q": "\"conv_transpose2d\" \"channels_last\" wrong",
+      "items": [
+        {
+          "n": 207239,
+          "title": "[cuDNN v8] Silent wrong output in conv_transpose2d (and torch.compile) due to CacheKeyWrapper ignoring y memory format",
+          "url": "https://github.com/pytorch/pytorch/issues/207239"
+        },
+        {
+          "n": 184027,
+          "title": "[inductor] `torch.compile` crashes on convolutions when weight is a plain tensor — stride prediction mismatch",
+          "url": "https://github.com/pytorch/pytorch/issues/184027"
+        },
+        {
+          "n": 51933,
+          "title": "Performance bugs of transpose2d on A100",
+          "url": "https://github.com/pytorch/pytorch/issues/51933"
+        },
+        {
+          "n": 184026,
+          "title": "[inductor] `torch.compile` crashes on `conv_transpose2d` with `output_padding` — stride prediction mismatch",
+          "url": "https://github.com/pytorch/pytorch/issues/184026"
+        }
+      ]
+    },
+    "49": {
+      "q": "\"torch.addr\" dtype compile",
+      "items": [
+        {
+          "n": 205062,
+          "title": "`torch.compile` converts an out-of-dtype literal instead of raising: `F.pad(..., value=300)` fills with `44`, `F.threshold(..., value=300)` gives `127` on Ubuntu and `44` on Windows",
+          "url": "https://github.com/pytorch/pytorch/issues/205062"
+        },
+        {
+          "n": 205507,
+          "title": "`torch.compile` drops the checked-conversion guard for out-of-range scalar arguments: `fill_(70000)` on float16 writes `inf` where eager raises",
+          "url": "https://github.com/pytorch/pytorch/issues/205507"
+        },
+        {
+          "n": 178988,
+          "title": "Cannot build documentation (`RecursionError`)",
+          "url": "https://github.com/pytorch/pytorch/issues/178988"
+        },
+        {
+          "n": 146900,
+          "title": "PyTorch Profiler Data Is Corrupted When Using with_stack=True",
+          "url": "https://github.com/pytorch/pytorch/issues/146900"
+        },
+        {
+          "n": 104102,
+          "title": "Inductor does not check input SymInt invariant on GraphModules passed in",
+          "url": "https://github.com/pytorch/pytorch/issues/104102"
+        },
+        {
+          "n": 127049,
+          "title": "[dynamo] Fake tensor impl for Tensor.add_ not checking for errors",
+          "url": "https://github.com/pytorch/pytorch/issues/127049"
+        }
+      ]
+    },
+    "50": {
+      "q": "\"torch.roll\" unfold \"AssertionError\"",
+      "items": [
+        {
+          "n": 181624,
+          "title": "`InductorError: AssertionError` in `simplify_and_reorder` during scheduler node fusion for model with `unfold → scaled_dot_product_attention → roll → LayerNorm`",
+          "url": "https://github.com/pytorch/pytorch/issues/181624"
+        }
+      ]
+    },
+    "51": {
+      "q": "\"fmod\" \"negative\" constant folding",
+      "items": [
+        {
+          "n": 96538,
+          "title": "[ONNX] FX exporter 'test_pytorch_onnx_onnxruntime.py' tracker",
+          "url": "https://github.com/pytorch/pytorch/issues/96538"
+        },
+        {
+          "n": 115509,
+          "title": "Dynamo ONNX export fails ",
+          "url": "https://github.com/pytorch/pytorch/issues/115509"
+        }
+      ]
+    },
+    "52": {
+      "q": "\"native_group_norm\" \"Cannot convert expression to float\"",
+      "items": []
+    },
+    "53": {
+      "q": "\"lerp\" \"complex\" \"not supported between instances\"",
+      "items": []
+    },
+    "54": {
+      "q": "\"torch.take\" \"NotImplementedError: View\"",
+      "items": []
+    },
+    "55": {
+      "q": "\"attention\" pattern \"Only Tensors of floating point and complex dtype\"",
+      "items": []
+    },
+    "56": {
+      "q": "\"addmm\" \"FakeTensorDeviceMismatchError\" scalar",
+      "items": []
+    },
+    "57": {
+      "q": "\"_is_addcdiv_fma_eligible\"",
+      "items": []
+    },
+    "58": {
+      "q": "\"pointless_cumsum_replacement\"",
+      "items": [
+        {
+          "n": 193876,
+          "title": "[inductor] Compiling two `torch.full -> cumsum` graphs with different fill constants in one process raises InductorError (FakeTensor/Node in pointless_cumsum_replacement)",
+          "url": "https://github.com/pytorch/pytorch/issues/193876"
+        },
+        {
+          "n": 189518,
+          "title": "Inductor's pointless_cumsum_replacement drops cumsum's explicit dtype argument",
+          "url": "https://github.com/pytorch/pytorch/issues/189518"
+        },
+        {
+          "n": 193265,
+          "title": "[inductor] torch.compile fails to compile cumsum on a 0-dim constant tensor: IndexError: tuple index out of range (0-dim variant of #179571, persists on torch 2.12.0)",
+          "url": "https://github.com/pytorch/pytorch/issues/193265"
+        },
+        {
+          "n": 193263,
+          "title": "[inductor] torch.compile fails to compile cumsum on a 0-dim constant tensor: IndexError: tuple index out of range (0-dim variant of #179571, persists on torch 2.12.0)",
+          "url": "https://github.com/pytorch/pytorch/issues/193263"
+        },
+        {
+          "n": 194062,
+          "title": "[inductor] [silent incorrectness] torch.full ignores dtype when fill_value is symbolic",
+          "url": "https://github.com/pytorch/pytorch/issues/194062"
+        },
+        {
+          "n": 178046,
+          "title": "`torch.compile` silently accepts `nn.Parameter` as `fill_value` in `torch.full()` where eager raises TypeError",
+          "url": "https://github.com/pytorch/pytorch/issues/178046"
+        },
+        {
+          "n": 179571,
+          "title": "`torch.compile` raises error for constant-tensor cumsum pattern (`torch.full → cumsum`) while eager mode succeeds",
+          "url": "https://github.com/pytorch/pytorch/issues/179571"
+        }
+      ]
+    },
+    "59": {
+      "q": "\"Cycle detected in memory planning\" nested",
+      "items": []
+    },
+    "60": {
+      "q": "\"plan_from_topology\" reduction foreach",
+      "items": []
+    },
+    "61": {
+      "q": "\"max_unpool2d\" \"topological sort\"",
+      "items": []
+    },
+    "62": {
+      "q": "\"CantSplit\" complex conv2d",
+      "items": []
+    },
+    "63": {
+      "q": "bool pad \"True\" padding inductor",
+      "items": [
+        {
+          "n": 192510,
+          "title": "[inductor][aot_autograd] user defined triton kernels view output buffer storages are not preserved",
+          "url": "https://github.com/pytorch/pytorch/issues/192510"
+        },
+        {
+          "n": 170562,
+          "title": "PadMMTest.test_original_aten_preserved_pad_mm fails",
+          "url": "https://github.com/pytorch/pytorch/issues/170562"
+        },
+        {
+          "n": 160939,
+          "title": "Strange failure modes of while_loop under torch.compile -- possibly due to internal array stride",
+          "url": "https://github.com/pytorch/pytorch/issues/160939"
+        },
+        {
+          "n": 141287,
+          "title": "MPS operator coverage tracking issue (2.6+ version)",
+          "url": "https://github.com/pytorch/pytorch/issues/141287"
+        },
+        {
+          "n": 203614,
+          "title": "[`torch compile`] Wrong output under sdpa decode optimizations in transformers",
+          "url": "https://github.com/pytorch/pytorch/issues/203614"
+        },
+        {
+          "n": 178988,
+          "title": "Cannot build documentation (`RecursionError`)",
+          "url": "https://github.com/pytorch/pytorch/issues/178988"
+        },
+        {
+          "n": 185510,
+          "title": "[Dynamo] TypeError: cannot determine truth value of Relational during stride sorting with dynamic=True",
+          "url": "https://github.com/pytorch/pytorch/issues/185510"
+        }
+      ]
+    },
+    "64": {
+      "q": "\"IntTrueDiv\" float64",
+      "items": []
+    },
+    "65": {
+      "q": "\"combinations\" \"stride\" complex",
+      "items": [
+        {
+          "n": 74748,
+          "title": "[jiterator] Jiterate Complex Ops",
+          "url": "https://github.com/pytorch/pytorch/issues/74748"
+        },
+        {
+          "n": 156238,
+          "title": "Upgrade torch._scaled_grouped_mm to SM100+",
+          "url": "https://github.com/pytorch/pytorch/issues/156238"
+        },
+        {
+          "n": 103518,
+          "title": "`gradcheck` produces false positives with sparse inputs when `masked=False`.",
+          "url": "https://github.com/pytorch/pytorch/issues/103518"
+        },
+        {
+          "n": 88838,
+          "title": "[RFC] PyTorch DistributedTensor",
+          "url": "https://github.com/pytorch/pytorch/issues/88838"
+        },
+        {
+          "n": 178988,
+          "title": "Cannot build documentation (`RecursionError`)",
+          "url": "https://github.com/pytorch/pytorch/issues/178988"
+        },
+        {
+          "n": 135934,
+          "title": "[ONNX] Validate and/or remove implementation for ComposeImplicitAutograd ops",
+          "url": "https://github.com/pytorch/pytorch/issues/135934"
+        }
+      ]
+    },
+    "66": {
+      "q": "\"solve_triangular\" \"stride\" backward compile",
+      "items": [
+        {
+          "n": 206755,
+          "title": "[AOTAutograd] torch.cond backward fails in _bound_stride when one branch calls linalg.qr",
+          "url": "https://github.com/pytorch/pytorch/issues/206755"
+        }
+      ]
+    },
+    "67": {
+      "q": "\"masked_select\" broadcast \"numel\" compile",
+      "items": []
+    },
+    "68": {
+      "q": "\"aten.pow.Scalar\" \"stride\" compile",
+      "items": []
+    }
+  },
+  "prs": {
+    "45": {
+      "q": "\"overlapping\" \"aot\" gradient unfold",
+      "items": [
+        {
+          "n": 205026,
+          "title": "[functionalization] Keep uncovered base elements when mutating through a gapped unfold view",
+          "url": "https://github.com/pytorch/pytorch/pull/205026"
+        },
+        {
+          "n": 198658,
+          "title": "Fix functionalization of mutations through expand()",
+          "url": "https://github.com/pytorch/pytorch/pull/198658"
+        }
+      ]
+    },
+    "46": {
+      "q": "\"instance_norm\" \"inference_mode\"",
+      "items": []
+    },
+    "47": {
+      "q": "var correction zero division",
+      "items": [
+        {
+          "n": 182945,
+          "title": "Add pattern matcher to deduplicate var and std calculation",
+          "url": "https://github.com/pytorch/pytorch/pull/182945"
+        },
+        {
+          "n": 204281,
+          "title": "[Inductor] Generalize tiled axis handling (#204281)",
+          "url": "https://github.com/pytorch/pytorch/pull/204281"
+        },
+        {
+          "n": 204074,
+          "title": "Run the vec_test_all_types tests in CI and fix fused multiply-add for Half and BFloat16",
+          "url": "https://github.com/pytorch/pytorch/pull/204074"
+        },
+        {
+          "n": 195050,
+          "title": "[_native][2/8] Add shared CuTeDSL and reduction machinery",
+          "url": "https://github.com/pytorch/pytorch/pull/195050"
+        },
+        {
+          "n": 194112,
+          "title": "Fix integer overflow in max_pool1d shape checks",
+          "url": "https://github.com/pytorch/pytorch/pull/194112"
+        }
+      ]
+    },
+    "48": {
+      "q": "\"CacheKeyWrapper\" transposed",
+      "items": []
+    },
+    "49": {
+      "q": "\"addr\" dtype promotion",
+      "items": [
+        {
+          "n": 203771,
+          "title": "[Inductor] Keep native addr in strict mode and add an addr meta",
+          "url": "https://github.com/pytorch/pytorch/pull/203771"
+        },
+        {
+          "n": 204463,
+          "title": "[ONNX] Add operator-owned type promotion helpers",
+          "url": "https://github.com/pytorch/pytorch/pull/204463"
+        },
+        {
+          "n": 204549,
+          "title": "[ONNX] Remove the FX type promotion pass",
+          "url": "https://github.com/pytorch/pytorch/pull/204549"
+        },
+        {
+          "n": 206836,
+          "title": "[Inductor] Preserve TensorIterator output strides with unbacked shapes",
+          "url": "https://github.com/pytorch/pytorch/pull/206836"
+        },
+        {
+          "n": 184632,
+          "title": "Fix CUDA fake strides for mixed dtype pointwise ops",
+          "url": "https://github.com/pytorch/pytorch/pull/184632"
+        }
+      ]
+    },
+    "50": {
+      "q": "\"PythonMod\" negative \"inductor\"",
+      "items": [
+        {
+          "n": 201523,
+          "title": "[dynamic shapes] Fix Mod and PythonMod folding to 0 on sympy's wrong is_integer",
+          "url": "https://github.com/pytorch/pytorch/pull/201523"
+        },
+        {
+          "n": 199897,
+          "title": "Fix SymInt.__round__ for negative ndigits",
+          "url": "https://github.com/pytorch/pytorch/pull/199897"
+        },
+        {
+          "n": 206272,
+          "title": "[dynamic shapes] fix crash in python_mod",
+          "url": "https://github.com/pytorch/pytorch/pull/206272"
+        },
+        {
+          "n": 184392,
+          "title": "Fix ModularIndexing printer semantics",
+          "url": "https://github.com/pytorch/pytorch/pull/184392"
+        },
+        {
+          "n": 196590,
+          "title": "[dynamo] Specialize symbolic list.pop() indices",
+          "url": "https://github.com/pytorch/pytorch/pull/196590"
+        }
+      ]
+    },
+    "51": {
+      "q": "fmod negative constant folding inductor",
+      "items": []
+    },
+    "52": {
+      "q": "native_group_norm symbolic float backward",
+      "items": [
+        {
+          "n": 186414,
+          "title": "native_group_norm: Handle non-contiguous tensors, rather than throwing",
+          "url": "https://github.com/pytorch/pytorch/pull/186414"
+        },
+        {
+          "n": 88356,
+          "title": "malfet/wip symshape ctrl flow",
+          "url": "https://github.com/pytorch/pytorch/pull/88356"
+        }
+      ]
+    },
+    "53": {
+      "q": "lerp complex scalar inductor",
+      "items": [
+        {
+          "n": 203817,
+          "title": "[Inductor] Generate strict CUDA complex lerp, scalar mul and where",
+          "url": "https://github.com/pytorch/pytorch/pull/203817"
+        },
+        {
+          "n": 203795,
+          "title": "[Inductor] Add native CUDA iteration masks and strict loss, activation and complex decompositions",
+          "url": "https://github.com/pytorch/pytorch/pull/203795"
+        },
+        {
+          "n": 197193,
+          "title": "[inductor] Fix torch.lerp with bool tensors: promote lerp.Tensor args before sub/addcmul",
+          "url": "https://github.com/pytorch/pytorch/pull/197193"
+        },
+        {
+          "n": 203012,
+          "title": "[complex] Decompose a tested set of ops in ComplexTensor",
+          "url": "https://github.com/pytorch/pytorch/pull/203012"
+        },
+        {
+          "n": 206721,
+          "title": "[Inductor] Test complex arithmetic, storage views, and backward provenance",
+          "url": "https://github.com/pytorch/pytorch/pull/206721"
+        }
+      ]
+    },
+    "54": {
+      "q": "torch.take scalar inductor",
+      "items": []
+    },
+    "55": {
+      "q": "attention pattern bool requires_grad",
+      "items": [
+        {
+          "n": 195227,
+          "title": "[MPS] Add special_ndtri",
+          "url": "https://github.com/pytorch/pytorch/pull/195227"
+        },
+        {
+          "n": 196170,
+          "title": "[nn] Fix NaN gradients in MHA for fully-masked rows when `needs_weights=True`",
+          "url": "https://github.com/pytorch/pytorch/pull/196170"
+        },
+        {
+          "n": 199149,
+          "title": "[autograd] Error on double backward through saved intermediates",
+          "url": "https://github.com/pytorch/pytorch/pull/199149"
+        },
+        {
+          "n": 191846,
+          "title": "Add optional parallel (`associative-scan`) backward for `scan`",
+          "url": "https://github.com/pytorch/pytorch/pull/191846"
+        },
+        {
+          "n": 176265,
+          "title": "Add backward batching rules for SDPA and fix attn_bias under vmap",
+          "url": "https://github.com/pytorch/pytorch/pull/176265"
+        }
+      ]
+    },
+    "56": {
+      "q": "addmm python scalar device mismatch",
+      "items": [
+        {
+          "n": 207087,
+          "title": "[Inductor][XPU] Add persistent and non-persistent descriptor bmm templates",
+          "url": "https://github.com/pytorch/pytorch/pull/207087"
+        },
+        {
+          "n": 201190,
+          "title": "ATen: Enable ROCm rowwise BF16 scaled_addmm (#201190)",
+          "url": "https://github.com/pytorch/pytorch/pull/201190"
+        },
+        {
+          "n": 200449,
+          "title": "[inductor][NVGEMM] Restore dynamic shapes for dense GEMM",
+          "url": "https://github.com/pytorch/pytorch/pull/200449"
+        },
+        {
+          "n": 201704,
+          "title": "[complex] Add InterleavedComplexTensor for mutated and aliased inputs",
+          "url": "https://github.com/pytorch/pytorch/pull/201704"
+        },
+        {
+          "n": 193369,
+          "title": "Enable a reference CPU MXFP scaled_mm path",
+          "url": "https://github.com/pytorch/pytorch/pull/193369"
+        }
+      ]
+    },
+    "57": {
+      "q": "addcdiv scalar pattern inductor",
+      "items": [
+        {
+          "n": 201223,
+          "title": "[optim] Support Tensor betas in foreach Adam without capturable",
+          "url": "https://github.com/pytorch/pytorch/pull/201223"
+        },
+        {
+          "n": 191003,
+          "title": "Fix ternary operator reference input metadata.",
+          "url": "https://github.com/pytorch/pytorch/pull/191003"
+        },
+        {
+          "n": 196868,
+          "title": "Fix reduction backward failing for real inputs with dtype=<complex>",
+          "url": "https://github.com/pytorch/pytorch/pull/196868"
+        },
+        {
+          "n": 200484,
+          "title": "[Feature Refactoring] Support PrivateUse1 backends in capturable optimizer detection",
+          "url": "https://github.com/pytorch/pytorch/pull/200484"
+        },
+        {
+          "n": 192890,
+          "title": "[Testcase Refactoring] Classify Dynamo decomposition tests by hardware",
+          "url": "https://github.com/pytorch/pytorch/pull/192890"
+        }
+      ]
+    },
+    "58": {
+      "q": "\"pointless_cumsum_replacement\"",
+      "items": [
+        {
+          "n": 193959,
+          "title": "[inductor] Don't match pointless_cumsum_replacement on a symbolic fill",
+          "url": "https://github.com/pytorch/pytorch/pull/193959"
+        },
+        {
+          "n": 193422,
+          "title": "[inductor] Skip pointless cumsum optimization for scalars",
+          "url": "https://github.com/pytorch/pytorch/pull/193422"
+        },
+        {
+          "n": 189551,
+          "title": "Fix pointless_cumsum_replacement dropping cumsum's explicit dtype",
+          "url": "https://github.com/pytorch/pytorch/pull/189551"
+        },
+        {
+          "n": 189533,
+          "title": "[Inductor] Honor cumsum dtype in pointless_cumsum pattern",
+          "url": "https://github.com/pytorch/pytorch/pull/189533"
+        },
+        {
+          "n": 190328,
+          "title": "[Inductor] Reland: Honor cumsum dtype in pointless_cumsum pattern",
+          "url": "https://github.com/pytorch/pytorch/pull/190328"
+        }
+      ]
+    },
+    "59": {
+      "q": "\"nested reduction\" cycle",
+      "items": [
+        {
+          "n": 202739,
+          "title": "[inductor] support dynamic-shape staged sub-parent epilogue fusion",
+          "url": "https://github.com/pytorch/pytorch/pull/202739"
+        },
+        {
+          "n": 204281,
+          "title": "[Inductor] Generalize tiled axis handling (#204281)",
+          "url": "https://github.com/pytorch/pytorch/pull/204281"
+        },
+        {
+          "n": 186450,
+          "title": "Make _preload_cuda_deps best-effort for partial CUDA-wheel installs",
+          "url": "https://github.com/pytorch/pytorch/pull/186450"
+        },
+        {
+          "n": 181713,
+          "title": "Redesign Dynamo module guards around structural fingerprints",
+          "url": "https://github.com/pytorch/pytorch/pull/181713"
+        }
+      ]
+    },
+    "60": {
+      "q": "staged reduction foreach unpack",
+      "items": []
+    },
+    "61": {
+      "q": "max_unpool2d backward topological",
+      "items": []
+    },
+    "62": {
+      "q": "complex conv2d CantSplit",
+      "items": []
+    },
+    "63": {
+      "q": "inductor bool padding wrong value",
+      "items": [
+        {
+          "n": 207707,
+          "title": "[inductor] Keep a masked fill in the dtype of the load it fills",
+          "url": "https://github.com/pytorch/pytorch/pull/207707"
+        },
+        {
+          "n": 205041,
+          "title": "[nn] Keep Python int fill values exact in F.pad constant mode",
+          "url": "https://github.com/pytorch/pytorch/pull/205041"
+        },
+        {
+          "n": 206480,
+          "title": "[inductor] Raise on out-of-range fill scalars like eager",
+          "url": "https://github.com/pytorch/pytorch/pull/206480"
+        },
+        {
+          "n": 203486,
+          "title": "[Inductor] Lower embedding_bag forward to a jagged reduction",
+          "url": "https://github.com/pytorch/pytorch/pull/203486"
+        },
+        {
+          "n": 204202,
+          "title": "[Inductor] [ROCm] [FlyDSL] Extend general gfx950 FlexAttention kernels",
+          "url": "https://github.com/pytorch/pytorch/pull/204202"
+        }
+      ]
+    },
+    "64": {
+      "q": "IntTrueDiv precision triton",
+      "items": [
+        {
+          "n": 126905,
+          "title": "Complete revamp of float/promotion sympy handling",
+          "url": "https://github.com/pytorch/pytorch/pull/126905"
+        }
+      ]
+    },
+    "65": {
+      "q": "combinations stride complex",
+      "items": [
+        {
+          "n": 206720,
+          "title": "[Inductor] Add tests for strict CUDA sum, GEMV, batch norm and complex lowerings",
+          "url": "https://github.com/pytorch/pytorch/pull/206720"
+        },
+        {
+          "n": 206713,
+          "title": "[Inductor] Add masked-sum prim and preserve symbolic FX metadata",
+          "url": "https://github.com/pytorch/pytorch/pull/206713"
+        },
+        {
+          "n": 200532,
+          "title": "Fix linalg.solve_triangular negating the result for neg-bit out",
+          "url": "https://github.com/pytorch/pytorch/pull/200532"
+        },
+        {
+          "n": 204779,
+          "title": "[complex][inductor] Dispatch real-input complex constructors in WrapComplexMode",
+          "url": "https://github.com/pytorch/pytorch/pull/204779"
+        },
+        {
+          "n": 198032,
+          "title": "[ROCm] grid_sampler_2d backward: channel-parallel kernel, default on gfx1250",
+          "url": "https://github.com/pytorch/pytorch/pull/198032"
+        }
+      ]
+    },
+    "66": {
+      "q": "solve_triangular backward strides complex",
+      "items": [
+        {
+          "n": 185304,
+          "title": "Fix while_loop stride metadata preservation",
+          "url": "https://github.com/pytorch/pytorch/pull/185304"
+        },
+        {
+          "n": 72935,
+          "title": "Add linalg.lu_solve",
+          "url": "https://github.com/pytorch/pytorch/pull/72935"
+        },
+        {
+          "n": 69828,
+          "title": "Add torch.linalg.ldl_factor_ex and torch.linalg.ldl_solve",
+          "url": "https://github.com/pytorch/pytorch/pull/69828"
+        },
+        {
+          "n": 63568,
+          "title": "Add linalg.solve_triangular",
+          "url": "https://github.com/pytorch/pytorch/pull/63568"
+        }
+      ]
+    },
+    "67": {
+      "q": "masked_select broadcast fake",
+      "items": [
+        {
+          "n": 84496,
+          "title": "[ONNX] Update ONNX documentation to include unsupported operators",
+          "url": "https://github.com/pytorch/pytorch/pull/84496"
+        }
+      ]
+    },
+    "68": {
+      "q": "\"pow.Scalar\" stride",
+      "items": [
+        {
+          "n": 61374,
+          "title": "A WIP patch for discussions of next steps",
+          "url": "https://github.com/pytorch/pytorch/pull/61374"
+        },
+        {
+          "n": 53973,
+          "title": "Restore storage on meta tensors; increase meta coverage",
+          "url": "https://github.com/pytorch/pytorch/pull/53973"
+        }
+      ]
+    }
+  },
+  "secondary": {
+    "recent": {
+      "q": "repo:pytorch/pytorch author:NingAloha created:2026-11-26..2026-12-04",
+      "items": [
+        {
+          "n": 207867,
+          "title": "[inductor] max-autotune conv lowering crashes on unrealized View/PermuteView inputs (AttributeError layout / NotImplementedError View)",
+          "url": "https://github.com/pytorch/pytorch/issues/207867"
+        },
+        {
+          "n": 207866,
+          "title": "[inductor] max-autotune Triton conv template silently returns wrong result when output has exactly one element (store mask dropped)",
+          "url": "https://github.com/pytorch/pytorch/issues/207866"
+        },
+        {
+          "n": 207753,
+          "title": "[torch.compile][decomp] mse_loss_backward, smooth_l1_loss_backward, and huber_loss_backward raise ZeroDivisionError on 0-numel tensors",
+          "url": "https://github.com/pytorch/pytorch/issues/207753"
+        },
+        {
+          "n": 207751,
+          "title": "[Inductor][Dynamic Shapes] `AssertionError: For s56*(((s34*s85)//(s56*s71))), expected [s56] to have been codegen-ed.` in backward `codegen_inputs` when inferred `-1` reshape dim is 1",
+          "url": "https://github.com/pytorch/pytorch/issues/207751"
+        },
+        {
+          "n": 207750,
+          "title": "[Inductor] `remove_no_ops` clobbers `meta[\"val\"]` storage identity, causing `donated_buffer` to silently overwrite live forward output during `.backward()`",
+          "url": "https://github.com/pytorch/pytorch/issues/207750"
+        },
+        {
+          "n": 207726,
+          "title": "[Inductor][cuDNN] `convolution_backward` crashes with `assert_tensor_metadata` stride mismatch on `(N, C, 1, 1)` inputs (`ConvShared.cpp` forces `grad_output` to `Contiguous`)",
+          "url": "https://github.com/pytorch/pytorch/issues/207726"
+        },
+        {
+          "n": 207460,
+          "title": "[Inductor][dynamic=True] CantSplit: 3 not divisible by 3*s45**2 - 12*s45 + 12 in no_grad() with training-mode BatchNorm2d and AvgPool2d(ceil_mode=True)",
+          "url": "https://github.com/pytorch/pytorch/issues/207460"
+        },
+        {
+          "n": 207459,
+          "title": "[Inductor][dynamic=True] CantSplit: 80*s5 not divisible by ((s5**2)//s5) because FloorDiv(s**2, s) is not simplified to s",
+          "url": "https://github.com/pytorch/pytorch/issues/207459"
+        },
+        {
+          "n": 207456,
+          "title": "[Dynamo][SymbolicShapes] Slicing with data-dependent 1-element tensor indices crashes with InternalTorchDynamoError: PendingUnbackedSymbolNotFound",
+          "url": "https://github.com/pytorch/pytorch/issues/207456"
+        },
+        {
+          "n": 207454,
+          "title": "[SymbolicShapes][dynamic=True] ValueRanges.mul crashes with TypeError(\"Cannot convert expression to float\") on unsimplified ToFloat(6.0) during interpolate",
+          "url": "https://github.com/pytorch/pytorch/issues/207454"
+        },
+        {
+          "n": 207453,
+          "title": "[Inductor][dynamic=True] ConvTranspose2d with symbolic zero-sized output crashes with ZeroDivisionError under no_grad (and triggers require_strides AssertionError during AOT backward compile)",
+          "url": "https://github.com/pytorch/pytorch/issues/207453"
+        },
+        {
+          "n": 207452,
+          "title": "[FakeTensor][Inductor] quantize_per_tensor(..., torch.quint8) returns incorrect dtype metadata under torch.compile",
+          "url": "https://github.com/pytorch/pytorch/issues/207452"
+        },
+        {
+          "n": 207451,
+          "title": "[Inductor] CUDA: comprehensive_padding updates cat buffer stride but unbacked slice consumer retains stale unpadded stride (silent wrong values)",
+          "url": "https://github.com/pytorch/pytorch/issues/207451"
+        },
+        {
+          "n": 207239,
+          "title": "[cuDNN v8] Silent wrong output in conv_transpose2d (and torch.compile) due to CacheKeyWrapper ignoring y memory format",
+          "url": "https://github.com/pytorch/pytorch/issues/207239"
+        }
+      ]
+    },
+    "unfold": {
+      "q": "repo:pytorch/pytorch in:title unfold gradient",
+      "items": [
+        {
+          "n": 20806,
+          "title": "Stabilize gradient for unfolded Tensor",
+          "url": "https://github.com/pytorch/pytorch/issues/20806"
+        }
+      ]
+    },
+    "sym": {
+      "q": "repo:pytorch/pytorch in:title masked_select broadcast",
+      "items": []
+    },
+    "bool": {
+      "q": "repo:pytorch/pytorch in:title bool padding inductor",
+      "items": []
+    },
+    "fmod": {
+      "q": "repo:pytorch/pytorch in:title fmod",
+      "items": [
+        {
+          "n": 207542,
+          "title": "[Inductor] `_floor_div_floating` omits eager `fmod` fixup, causing off-by-1 float32 floor division mismatches",
+          "url": "https://github.com/pytorch/pytorch/issues/207542"
+        },
+        {
+          "n": 193753,
+          "title": "torch.fmod and torch.remainder return NaN on the vectorized path where the scalar path is correct (the fmod half of #77742)",
+          "url": "https://github.com/pytorch/pytorch/issues/193753"
+        },
+        {
+          "n": 194345,
+          "title": "[inductor][cuda] `torch.remainder` / `torch.fmod` wrong results under `torch.compile` on CUDA for large |a/b| ratios",
+          "url": "https://github.com/pytorch/pytorch/issues/194345"
+        },
+        {
+          "n": 143649,
+          "title": "Floating Point Exception (core dumped) when running floordiv/remainder/fmod under torch.compile",
+          "url": "https://github.com/pytorch/pytorch/issues/143649"
+        },
+        {
+          "n": 86074,
+          "title": "torch.remainder and torch.fmod produce wrong results",
+          "url": "https://github.com/pytorch/pytorch/issues/86074"
+        },
+        {
+          "n": 101666,
+          "title": "Unexpected behavior of fmod op in some float32 input",
+          "url": "https://github.com/pytorch/pytorch/issues/101666"
+        },
+        {
+          "n": 22803,
+          "title": "Port `fmod` operator from the TH code to Aten",
+          "url": "https://github.com/pytorch/pytorch/issues/22803"
+        },
+        {
+          "n": 153203,
+          "title": "FPE Crash in torch.fmod with large negative integer modulo value",
+          "url": "https://github.com/pytorch/pytorch/issues/153203"
+        },
+        {
+          "n": 120597,
+          "title": "floating point exception on `torch.fmod` when x is large negative integer and y is `-1`",
+          "url": "https://github.com/pytorch/pytorch/issues/120597"
+        },
+        {
+          "n": 186875,
+          "title": "[Inductor] fmod/remainder with Python float scalar diverge from eager for bf16/fp16 on CPU (same class as #185517)",
+          "url": "https://github.com/pytorch/pytorch/issues/186875"
+        },
+        {
+          "n": 42246,
+          "title": "`torch.tensor([1, 2], dtype=torch.int).fmod(torch.tensor(0, dtype=torch.float))` leads to \"RuntimeError: result type Float can't be cast to the desired output type Int\"",
+          "url": "https://github.com/pytorch/pytorch/issues/42246"
+        },
+        {
+          "n": 190041,
+          "title": "FPE in torch.fmod with int32 minimum value and -1 divisor",
+          "url": "https://github.com/pytorch/pytorch/issues/190041"
+        },
+        {
+          "n": 154420,
+          "title": "`torch.fmod` and `torch.remainder` crash in `Inductor`",
+          "url": "https://github.com/pytorch/pytorch/issues/154420"
+        },
+        {
+          "n": 180033,
+          "title": "DISABLED test_binary_ufunc_numerical_fmod_backend_inductor_default_cuda_float32 (__main__.TestOpInfoPropertiesCUDA)",
+          "url": "https://github.com/pytorch/pytorch/issues/180033"
+        },
+        {
+          "n": 180032,
+          "title": "DISABLED test_binary_ufunc_numerical_fmod_backend_inductor_default_cuda_bfloat16 (__main__.TestOpInfoPropertiesCUDA)",
+          "url": "https://github.com/pytorch/pytorch/issues/180032"
+        },
+        {
+          "n": 165649,
+          "title": "`torch.fmod` crashes on integer tensors when dividend is the minimum representable value and divisor is -1",
+          "url": "https://github.com/pytorch/pytorch/issues/165649"
+        },
+        {
+          "n": 132788,
+          "title": "DISABLED test_compile_backward_fmod_cuda_float32 (__main__.TestNestedTensorOpInfoCUDA)",
+          "url": "https://github.com/pytorch/pytorch/issues/132788"
+        },
+        {
+          "n": 132661,
+          "title": "DISABLED test_compile_forward_fmod_cuda_float32 (__main__.TestNestedTensorOpInfoCUDA)",
+          "url": "https://github.com/pytorch/pytorch/issues/132661"
+        },
+        {
+          "n": 97333,
+          "title": "`torch.fmod` produces inconsistent results in eager and compile mode",
+          "url": "https://github.com/pytorch/pytorch/issues/97333"
+        },
+        {
+          "n": 95147,
+          "title": "DISABLED test_fn_grad_fmod_cuda_float64 (__main__.TestBwdGradientsCUDA)",
+          "url": "https://github.com/pytorch/pytorch/issues/95147"
+        },
+        {
+          "n": 95148,
+          "title": "DISABLED test_inplace_grad_fmod_cuda_float64 (__main__.TestBwdGradientsCUDA)",
+          "url": "https://github.com/pytorch/pytorch/issues/95148"
+        },
+        {
+          "n": 100614,
+          "title": "DISABLED test_inplace_gradgrad_fmod_cuda_float64 (__main__.TestBwdGradientsCUDA)",
+          "url": "https://github.com/pytorch/pytorch/issues/100614"
+        },
+        {
+          "n": 93082,
+          "title": "DISABLED test_fn_gradgrad_fmod_cuda_float64 (__main__.TestBwdGradientsCUDA)",
+          "url": "https://github.com/pytorch/pytorch/issues/93082"
+        },
+        {
+          "n": 100602,
+          "title": "DISABLED test_inplace_gradgrad_fmod_cuda_float64 (__main__.TestBwdGradientsCUDA)",
+          "url": "https://github.com/pytorch/pytorch/issues/100602"
+        },
+        {
+          "n": 95344,
+          "title": "DISABLED test_inplace_gradgrad_fmod_cuda_float64 (__main__.TestBwdGradientsCUDA)",
+          "url": "https://github.com/pytorch/pytorch/issues/95344"
+        }
+      ]
+    },
+    "addr": {
+      "q": "repo:pytorch/pytorch in:title addr dtype",
+      "items": [
+        {
+          "n": 76785,
+          "title": "`addr, baddmm, dist, l1_loss` will backward fail when input tensors have different dtypes",
+          "url": "https://github.com/pytorch/pytorch/issues/76785"
+        },
+        {
+          "n": 74329,
+          "title": "CompositeImplicitAutograd addr implementation does not have correct behavior for bool (meta gives wrong dtype)",
+          "url": "https://github.com/pytorch/pytorch/issues/74329"
+        },
+        {
+          "n": 95434,
+          "title": "It seems that `torch.Tensor.addmv` and `torch.Tensor.addr` will check some inputs' dtype if and only if in `backward()`",
+          "url": "https://github.com/pytorch/pytorch/issues/95434"
+        }
+      ]
+    },
+    "rng": {
+      "q": "repo:pytorch/pytorch in:title solve_triangular stride",
+      "items": []
+    },
+    "interp": {
+      "q": "repo:pytorch/pytorch \"float64\" \"size ratio\"",
+      "items": [
+        {
+          "n": 204117,
+          "title": "F.interpolate(mode='area') is adaptive average pooling rather than area-weighted resampling, and the docs do not define it",
+          "url": "https://github.com/pytorch/pytorch/issues/204117"
+        },
+        {
+          "n": 201757,
+          "title": "linalg.eigvalsh: cuSOLVER fp32 loses ~3 orders of accuracy vs LAPACK and MAGMA on a well-conditioned symmetric matrix",
+          "url": "https://github.com/pytorch/pytorch/issues/201757"
+        },
+        {
+          "n": 205658,
+          "title": "[CPU] relu, clamp, hardtanh and relu6 are 1.6-3x slower on main since #200101",
+          "url": "https://github.com/pytorch/pytorch/issues/205658"
+        },
+        {
+          "n": 54351,
+          "title": "Numpy.float64 vs native python float breaks DDP",
+          "url": "https://github.com/pytorch/pytorch/issues/54351"
+        },
+        {
+          "n": 151667,
+          "title": "[MPS] MultiheadAttention with masks and dropout produces NaNs",
+          "url": "https://github.com/pytorch/pytorch/issues/151667"
+        },
+        {
+          "n": 174549,
+          "title": "[Inconsistency] `torch.nn.FractionalMaxPool2d` generates lower result with `torch.compile`",
+          "url": "https://github.com/pytorch/pytorch/issues/174549"
+        },
+        {
+          "n": 180164,
+          "title": "torch.compile` silently zeroes `x.grad` for the pattern `slice_scatter(x, y, dim=K).sum(dim=K)` — backward is wrong, forward is correct",
+          "url": "https://github.com/pytorch/pytorch/issues/180164"
+        },
+        {
+          "n": 141538,
+          "title": "[Inductor] `FractionalMaxPool2d` triggers inconsistent results when using `torch.compile()`",
+          "url": "https://github.com/pytorch/pytorch/issues/141538"
+        },
+        {
+          "n": 33054,
+          "title": "Migrate `masked_select` from TH to ATen (CUDA)",
+          "url": "https://github.com/pytorch/pytorch/issues/33054"
+        }
+      ]
+    },
+    "loop": {
+      "q": "repo:pytorch/pytorch in:title \"nested reduction\"",
+      "items": []
+    }
+  },
+  "wider": {
+    "m47": {
+      "q": "var correction in:title",
+      "items": [
+        {
+          "n": 206927,
+          "title": "[Inductor] var(correction=-1) returns 0 when masked_select is empty",
+          "url": "https://github.com/pytorch/pytorch/issues/206927"
+        },
+        {
+          "n": 204581,
+          "title": "[Bug] MaskedTensor var/std mis-handle unbiased and correction arguments",
+          "url": "https://github.com/pytorch/pytorch/issues/204581"
+        },
+        {
+          "n": 203573,
+          "title": "prims.var: _var_reduction_meta() missing required positional 'correction' (fake tensor meta)",
+          "url": "https://github.com/pytorch/pytorch/issues/203573"
+        },
+        {
+          "n": 203572,
+          "title": "prims.var: var_() lowering rejects positional correction (signature mismatch with schema)",
+          "url": "https://github.com/pytorch/pytorch/issues/203572"
+        },
+        {
+          "n": 203566,
+          "title": "[inductor] prims.var lowering rejects a positional correction",
+          "url": "https://github.com/pytorch/pytorch/issues/203566"
+        },
+        {
+          "n": 161083,
+          "title": "torch.export fails for var when correction is negative",
+          "url": "https://github.com/pytorch/pytorch/issues/161083"
+        },
+        {
+          "n": 165414,
+          "title": "DISABLED test_var_correction_xpu (__main__.GPUTests)",
+          "url": "https://github.com/pytorch/pytorch/issues/165414"
+        },
+        {
+          "n": 153691,
+          "title": "DISABLED test_var_correction_mps (__main__.GPUTests)",
+          "url": "https://github.com/pytorch/pytorch/issues/153691"
+        },
+        {
+          "n": 61492,
+          "title": "Replace unbiased parameter in torch.(std|var|std_mean|var_mean) with correction=0",
+          "url": "https://github.com/pytorch/pytorch/issues/61492"
+        },
+        {
+          "n": 109186,
+          "title": "torch.var outputs inf for correction>N",
+          "url": "https://github.com/pytorch/pytorch/issues/109186"
+        }
+      ]
+    },
+    "m52": {
+      "q": "group_norm symbolic in:title",
+      "items": []
+    },
+    "m53": {
+      "q": "lerp complex in:title",
+      "items": [
+        {
+          "n": 54048,
+          "title": "[complex] torch.lerp does not support CUDA",
+          "url": "https://github.com/pytorch/pytorch/issues/54048"
+        },
+        {
+          "n": 53606,
+          "title": "Add complex autograd support for torch.lerp",
+          "url": "https://github.com/pytorch/pytorch/issues/53606"
+        }
+      ]
+    },
+    "m54": {
+      "q": "take 0-dim in:title",
+      "items": [
+        {
+          "n": 201806,
+          "title": "CUDA illegal memory access in aten::take with 0-dim self and out-of-range int64 index",
+          "url": "https://github.com/pytorch/pytorch/issues/201806"
+        }
+      ]
+    },
+    "m55": {
+      "q": "bool pattern attention compile in:title",
+      "items": []
+    },
+    "m56": {
+      "q": "addmm device mismatch scalar in:title",
+      "items": []
+    },
+    "m57": {
+      "q": "addcdiv FMA in:title",
+      "items": [
+        {
+          "n": 183987,
+          "title": "`torch.compile` crashes on `addcmul_`/`addcdiv_` backward — missing autograd formula for `prims.fma`",
+          "url": "https://github.com/pytorch/pytorch/issues/183987"
+        }
+      ]
+    },
+    "m59": {
+      "q": "\"Cycle detected in memory planning\"",
+      "items": []
+    },
+    "m60": {
+      "q": "\"plan_from_topology\"",
+      "items": []
+    },
+    "m61": {
+      "q": "\"topological sort did not consume all nodes\"",
+      "items": []
+    },
+    "m62": {
+      "q": "CantSplit in:title",
+      "items": [
+        {
+          "n": 204997,
+          "title": "[inductor] CantSplit: symbolic gcd equal to the denominator up to sign is not recognized",
+          "url": "https://github.com/pytorch/pytorch/issues/204997"
+        },
+        {
+          "n": 207459,
+          "title": "[Inductor][dynamic=True] CantSplit: 80*s5 not divisible by ((s5**2)//s5) because FloorDiv(s**2, s) is not simplified to s",
+          "url": "https://github.com/pytorch/pytorch/issues/207459"
+        },
+        {
+          "n": 207460,
+          "title": "[Inductor][dynamic=True] CantSplit: 3 not divisible by 3*s45**2 - 12*s45 + 12 in no_grad() with training-mode BatchNorm2d and AvgPool2d(ceil_mode=True)",
+          "url": "https://github.com/pytorch/pytorch/issues/207460"
+        },
+        {
+          "n": 193723,
+          "title": "torch.compile fails on variable sequence lengths in NaFlex ViT with Inductor CantSplit",
+          "url": "https://github.com/pytorch/pytorch/issues/193723"
+        },
+        {
+          "n": 186426,
+          "title": "CantSplit(\"s*a + s not divisible by s\") in mix-order reduction with dynamic shapes",
+          "url": "https://github.com/pytorch/pytorch/issues/186426"
+        },
+        {
+          "n": 183696,
+          "title": "`torch.compile(dynamic=True)` backward fails with `InductorError: CantSplit` on chained residual blocks scattering into a wider buffer",
+          "url": "https://github.com/pytorch/pytorch/issues/183696"
+        },
+        {
+          "n": 178676,
+          "title": "`torch.compile` crashes with `CantSplit` TypeError on valid model using `split_with_sizes` + `reshape` + `cat` pattern",
+          "url": "https://github.com/pytorch/pytorch/issues/178676"
+        },
+        {
+          "n": 163871,
+          "title": "[Fuzzer][Eager/Compile Divergence] torch._inductor.exc.InductorError: CantSplit:",
+          "url": "https://github.com/pytorch/pytorch/issues/163871"
+        }
+      ]
+    },
+    "m67": {
+      "q": "\"masked_select\" in:title compile",
+      "items": [
+        {
+          "n": 205292,
+          "title": "`unique`, `unique_consecutive`, `bincount`, `nonzero` and `masked_select` on an empty tensor built inside the compiled function fail to compile",
+          "url": "https://github.com/pytorch/pytorch/issues/205292"
+        },
+        {
+          "n": 196221,
+          "title": "torch.compile crashes with an internal FakeTensor assertion for torch.func.grad with masked_select",
+          "url": "https://github.com/pytorch/pytorch/issues/196221"
+        }
+      ]
+    },
+    "m68": {
+      "q": "\"pow.Scalar\" in:title",
+      "items": []
+    },
+    "m64": {
+      "q": "float64 interpolate in:title precision",
+      "items": []
+    },
+    "m51": {
+      "q": "\"constant folding\" \"fmod\"",
+      "items": [
+        {
+          "n": 96538,
+          "title": "[ONNX] FX exporter 'test_pytorch_onnx_onnxruntime.py' tracker",
+          "url": "https://github.com/pytorch/pytorch/issues/96538"
+        },
+        {
+          "n": 115509,
+          "title": "Dynamo ONNX export fails ",
+          "url": "https://github.com/pytorch/pytorch/issues/115509"
+        },
+        {
+          "n": 87313,
+          "title": "Improper model conversion from PyTorch to ONNX with torch.onnx.OperatorExportTypes.ONNX_ATEN flag ",
+          "url": "https://github.com/pytorch/pytorch/issues/87313"
+        }
+      ]
+    },
+    "m45": {
+      "q": "\"overlapping\" gradients in:title",
+      "items": [
+        {
+          "n": 202364,
+          "title": "[AOTAutograd] Incorrect gradients after in-place as_strided_ on a non-overlapping view",
+          "url": "https://github.com/pytorch/pytorch/issues/202364"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "group": "tvm_C_s941941",
+  "case_id": "4342",
+  "correction": "host_constant",
+  "observations": [
+    {
+      "device": "cuda:0",
+      "dtype": "torch.float64",
+      "shape": []
+    },
+    {
+      "device": "cuda:0",
+      "dtype": "torch.float64",
+      "shape": []
+    }
+  ],
+  "source_sha256": "1e6aa2bd4e0778ca1a09433361c2f12dd00bd2a5044b83e03d216edefa3a0a3e",
+  "oracle": {
+    "status": "pass",
+    "forward": [],
+    "t_compile": 1.0420145988464355,
+    "t_total": 6.359003067016602
+  }
+}

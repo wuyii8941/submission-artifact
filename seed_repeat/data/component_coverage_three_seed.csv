@@ -1,0 +1,10 @@
+component,method,final_seeds,line_mean_pct,line_sd_pp,branch_mean_pct,branch_sd_pp
+TorchInductor Python,TorchFuzz,3,31.1835,0.1466,17.5839,0.1697
+TorchInductor Python,Ours,3,35.3616,0.3967,22.3743,0.4117
+TorchInductor Python,OATest,3,30.79,0.04,17.2374,0.0339
+TorchInductor Python,w/o structure,3,31.2559,0.0477,17.6528,0.0628
+TorchInductor Python,w/o conditions,3,35.1181,0.314,22.0623,0.3084
+TorchInductor Python,w/o feedback,3,35.5411,0.0299,22.5779,0.0257
+TVM Relax transform .cc,TorchFuzz,3,27.3883,0.0053,10.76,0.002
+TVM Relax transform .cc,Ours,3,28.35,0.0561,11.4962,0.0618
+TVM Relax transform .cc,OATest,0,,,,

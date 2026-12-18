@@ -1,0 +1,2 @@
+eager: tensor([0.1574, 0.0751, 0.0483], grad_fn=<VarBackward0>)
+compiled: tensor([0.1574, 0.0751, 0.0483], grad_fn=<CompiledFunctionBackward>)

@@ -1,0 +1,2 @@
+eager tensor([inf], grad_fn=<VarBackward0>) (tensor([[-inf, inf]]),)
+constant reference tensor([nan])

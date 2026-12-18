@@ -1,0 +1,2 @@
+[19:50:51] src/codegen/llvm/llvm_instance.cc:224: Error: Using LLVM 17.0.6 with `-mcpu=neoverse-v3ae` is not valid in `-mtriple=aarch64-linux-gnu`, using default `-mcpu=generic`
+unchanged candidate_crash tvm_compile RuntimeError: Check failed: tensor.device().device_type == kDLCPU (2 vs. 1) : can only hash CPU tensor [{'device': 'cuda:0', 'dtype': 'torch.float32', 'shape': []}]

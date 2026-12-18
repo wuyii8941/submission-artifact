@@ -1,0 +1,18 @@
+{
+  "5835_original": {
+    "outcome": "error",
+    "diagnostic": "TypeError: Cannot convert from type `Map[K, some value is ffi.Array]` to `Map<str, ir.IntImm>`"
+  },
+  "5835_control": {
+    "outcome": "ok",
+    "result": "passed"
+  },
+  "7206_original": {
+    "outcome": "error",
+    "diagnostic": "ValueError: Matmul requires the reduction length of the operands to be equal.  However, the LHS z has shape R.shape([4, 2, 9, 8]), while the RHS x_1 has shape R.shape([4, 1, 9, 8]).  The reduction dimensions of T.int64(8) and T.int64(9) are not equal."
+  },
+  "7206_control": {
+    "outcome": "ok",
+    "result": "R.Tensor((4, 2, 9, 8), dtype=\"float32\")"
+  }
+}

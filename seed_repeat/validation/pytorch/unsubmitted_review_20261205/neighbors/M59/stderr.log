@@ -1,0 +1,70 @@
+E1205 21:28:48.391000 2734683 torch/_inductor/memory.py:1097] [0/0] Memory planning validation failed
+E1205 21:28:48.391000 2734683 torch/_inductor/memory.py:1097] [0/0] Traceback (most recent call last):
+E1205 21:28:48.391000 2734683 torch/_inductor/memory.py:1097] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/memory.py", line 1094, in reorder_for_peak_memory
+E1205 21:28:48.391000 2734683 torch/_inductor/memory.py:1097] [0/0]     validate_graph_acyclic(nodes)
+E1205 21:28:48.391000 2734683 torch/_inductor/memory.py:1097] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/memory.py", line 978, in validate_graph_acyclic
+E1205 21:28:48.391000 2734683 torch/_inductor/memory.py:1097] [0/0]     dfs_visit(node)
+E1205 21:28:48.391000 2734683 torch/_inductor/memory.py:1097] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/memory.py", line 970, in dfs_visit
+E1205 21:28:48.391000 2734683 torch/_inductor/memory.py:1097] [0/0]     dfs_visit(pred_node)
+E1205 21:28:48.391000 2734683 torch/_inductor/memory.py:1097] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/memory.py", line 970, in dfs_visit
+E1205 21:28:48.391000 2734683 torch/_inductor/memory.py:1097] [0/0]     dfs_visit(pred_node)
+E1205 21:28:48.391000 2734683 torch/_inductor/memory.py:1097] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/memory.py", line 970, in dfs_visit
+E1205 21:28:48.391000 2734683 torch/_inductor/memory.py:1097] [0/0]     dfs_visit(pred_node)
+E1205 21:28:48.391000 2734683 torch/_inductor/memory.py:1097] [0/0]   [Previous line repeated 1 more time]
+E1205 21:28:48.391000 2734683 torch/_inductor/memory.py:1097] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/memory.py", line 958, in dfs_visit
+E1205 21:28:48.391000 2734683 torch/_inductor/memory.py:1097] [0/0]     raise RuntimeError(
+E1205 21:28:48.391000 2734683 torch/_inductor/memory.py:1097] [0/0] RuntimeError: Cycle detected in memory planning graphPath containing cycle (i -> j: j is a dependency of i): op2 -> op0_op1_op6 -> op5 -> op4 -> op2 This indicates invalid dependency relationships in the scheduler graph
+Traceback (most recent call last):
+  File "/data1/tzh/new_experiments/main_eval_v1/analysis/rootcause/draft_audit_20261204/unsubmitted_review_20261205/check_neighbors.py", line 61, in <module>
+    execute(sys.argv[1])
+  File "/data1/tzh/new_experiments/main_eval_v1/analysis/rootcause/draft_audit_20261204/unsubmitted_review_20261205/check_neighbors.py", line 19, in execute
+    exec(compile(src, str(root / "runs" / case / "positive/example.py"), "exec"), {})
+  File "/data1/tzh/new_experiments/main_eval_v1/analysis/rootcause/draft_audit_20261204/unsubmitted_review_20261205/runs/M59/positive/example.py", line 11, in <module>
+    print("compiled", torch.compile(f)(x, pad).shape)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1381, in compile_wrapper
+    raise e.remove_dynamo_frames() from None
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 1389, in _compile_fx_inner
+    raise InductorError(e, currentframe()).with_traceback(
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 1366, in _compile_fx_inner
+    mb_compiled_graph = fx_codegen_and_compile(
+                        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 2228, in fx_codegen_and_compile
+    return scheme.codegen_and_compile(gm, example_inputs, inputs_to_check, graph_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 1971, in codegen_and_compile
+    compiled_module = graph.compile_to_module()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/graph.py", line 3173, in compile_to_module
+    return self._compile_to_module()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/graph.py", line 3179, in _compile_to_module
+    self.codegen_with_cpp_wrapper() if self.cpp_wrapper else self.codegen()
+                                                             ^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/graph.py", line 3111, in codegen
+    self._update_scheduler()
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/graph.py", line 3105, in _update_scheduler
+    self.scheduler = Scheduler(self.operations)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/scheduler.py", line 6266, in __init__
+    self._init(nodes)
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/scheduler.py", line 6421, in _init
+    self.nodes = reorder_for_peak_memory(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/memory.py", line 1094, in reorder_for_peak_memory
+    validate_graph_acyclic(nodes)
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/memory.py", line 978, in validate_graph_acyclic
+    dfs_visit(node)
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/memory.py", line 970, in dfs_visit
+    dfs_visit(pred_node)
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/memory.py", line 970, in dfs_visit
+    dfs_visit(pred_node)
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/memory.py", line 970, in dfs_visit
+    dfs_visit(pred_node)
+  [Previous line repeated 1 more time]
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/memory.py", line 958, in dfs_visit
+    raise RuntimeError(
+torch._inductor.exc.InductorError: RuntimeError: Cycle detected in memory planning graphPath containing cycle (i -> j: j is a dependency of i): op2 -> op0_op1_op6 -> op5 -> op4 -> op2 This indicates invalid dependency relationships in the scheduler graph
+
+Set TORCHDYNAMO_VERBOSE=1 for the full Dynamo stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+

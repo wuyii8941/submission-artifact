@@ -1,0 +1,4510 @@
+{
+  "checked_at": "2026-12-15T01:02:32.846688+08:00",
+  "tvm_commit": "3102b6a2c33725669c0b13e76ea5cc926a10d287",
+  "cases": [
+    {
+      "id": "F03",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/F03_squeeze_none_shape.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/drafts/F03_squeeze_none_shape.md",
+      "original_sha256": "806d617462a04b5e9bba3888b221ac970c306c6b403a34c2b1250aabde460202",
+      "previous_group": "withheld",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "F03",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "TypeError: object of type 'NoneType' has no len()"
+          ],
+          "gpu": "15",
+          "exitcode": 0,
+          "seconds": 12.893,
+          "code_sha256": "5fc75dbe2a71db9b8cb69e43d39948c3d15eb7ba718117b067fb26a8e8d7d9c5",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:54:27.678111+08:00"
+        },
+        {
+          "case": "F03",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "TypeError: object of type 'NoneType' has no len()"
+          ],
+          "gpu": "14",
+          "exitcode": 0,
+          "seconds": 12.891,
+          "code_sha256": "5fc75dbe2a71db9b8cb69e43d39948c3d15eb7ba718117b067fb26a8e8d7d9c5",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:54:27.677056+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "13"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              7
+            ],
+            "dtype": "torch.float32",
+            "device": "cpu"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{s27: VR[3, int_oo]}"
+      ],
+      "imported_types": [],
+      "errors": [
+        {
+          "kind": "import_error",
+          "type": "TypeError",
+          "message": "object of type 'NoneType' has no len()"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [
+        {
+          "name": "control_static_r1",
+          "receipt": {
+            "case": "F03",
+            "mode": "control_static",
+            "repeat": 1,
+            "expected": [],
+            "gpu": "15",
+            "exitcode": 0,
+            "seconds": 12.19,
+            "code_sha256": "b8a23dba9c5794374837d44dec77e3332430ceca5cdca491c895f53712425e4c",
+            "missing": [],
+            "kinds": [
+              "environment",
+              "eager_ok",
+              "export_ok",
+              "import_ok",
+              "compile_ok",
+              "runtime_ok",
+              "snippet_complete",
+              "worker_complete"
+            ],
+            "completed_at": "2026-12-15T01:00:29.592987+08:00"
+          },
+          "errors": [],
+          "runtime_ok": true,
+          "eager_ok": true,
+          "export_ok": true
+        }
+      ],
+      "output_excerpt": [
+        "TypeError: object of type 'NoneType' has no len()"
+      ]
+    },
+    {
+      "id": "F05",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/F05_clamp_symbolic_max.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/drafts/F05_clamp_symbolic_max.md",
+      "original_sha256": "39ddb94e7e4a0f98ba86e1953d09cfd91b6c6649df276de77d31647f6d39c282",
+      "previous_group": "root_cause",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "F05",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "TypeError: broadcast_to requires the input data to be Tensor. However, the given one is ir.PrimType"
+          ],
+          "gpu": "12",
+          "exitcode": 0,
+          "seconds": 12.889,
+          "code_sha256": "e0b15788a264492166c1262de904fde076a43b80156d4cee1e75026c245d2ca1",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:54:27.675883+08:00"
+        },
+        {
+          "case": "F05",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "TypeError: broadcast_to requires the input data to be Tensor. However, the given one is ir.PrimType"
+          ],
+          "gpu": "15",
+          "exitcode": 0,
+          "seconds": 13.796,
+          "code_sha256": "e0b15788a264492166c1262de904fde076a43b80156d4cee1e75026c245d2ca1",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:54:41.482293+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "14"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              20
+            ],
+            "dtype": "torch.float32",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{s77: VR[2, int_oo]}"
+      ],
+      "imported_types": [],
+      "errors": [
+        {
+          "kind": "import_error",
+          "type": "TypeError",
+          "message": "broadcast_to requires the input data to be Tensor. However, the given one is ir.PrimType"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [
+        {
+          "name": "control_r1",
+          "receipt": {
+            "case": "F05",
+            "mode": "control",
+            "repeat": 1,
+            "expected": [],
+            "gpu": "13",
+            "exitcode": 0,
+            "seconds": 12.593,
+            "code_sha256": "5b299f3a940b636c7c6462bc0fcf3ae2124b090dfe92862f110144b73b508ea5",
+            "missing": [],
+            "kinds": [
+              "environment",
+              "eager_ok",
+              "export_ok",
+              "import_ok",
+              "compile_ok",
+              "runtime_ok",
+              "snippet_complete",
+              "worker_complete"
+            ],
+            "completed_at": "2026-12-15T01:00:51.516643+08:00"
+          },
+          "errors": [],
+          "runtime_ok": true,
+          "eager_ok": true,
+          "export_ok": true
+        }
+      ],
+      "output_excerpt": [
+        "TypeError: broadcast_to requires the input data to be Tensor. However, the given one is ir.PrimType"
+      ]
+    },
+    {
+      "id": "F10",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/F10_squeeze_symbolic.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/drafts/F10_squeeze_symbolic.md",
+      "original_sha256": "83e0c2307b1c97a5faae36abb869ed62a5cd0f634436814491d461a47611a6b6",
+      "previous_group": "root_cause",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "F10",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "Relax result T.Tuple(R.Tensor((), dtype=\"int32\"))"
+          ],
+          "gpu": "13",
+          "exitcode": 0,
+          "seconds": 13.495,
+          "code_sha256": "72a1b31170c795b40119db79343a9e21be9b2c6edf294762239b52e5f26e8cca",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:54:41.181558+08:00"
+        },
+        {
+          "case": "F10",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "Relax result T.Tuple(R.Tensor((), dtype=\"int32\"))"
+          ],
+          "gpu": "12",
+          "exitcode": 0,
+          "seconds": 13.649,
+          "code_sha256": "72a1b31170c795b40119db79343a9e21be9b2c6edf294762239b52e5f26e8cca",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:54:41.332039+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "15"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              4,
+              160
+            ],
+            "dtype": "torch.int32",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{s77: VR[2, int_oo], s27: VR[2, int_oo]}"
+      ],
+      "imported_types": [
+        "T.Tuple(R.Tensor((), dtype=\"int32\"))"
+      ],
+      "errors": [
+        {
+          "kind": "runtime_error",
+          "type": "AssertionError",
+          "message": "The values for attribute 'shape' do not match: torch.Size([]) != torch.Size([4, 160])."
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [
+        {
+          "name": "control_static_r1",
+          "receipt": {
+            "case": "F10",
+            "mode": "control_static",
+            "repeat": 1,
+            "expected": [],
+            "gpu": "14",
+            "exitcode": 0,
+            "seconds": 12.344,
+            "code_sha256": "cf6938b52dfc7db28e111dedb328947b091fba9c832f923edead65ac1dad7b25",
+            "missing": [],
+            "kinds": [
+              "environment",
+              "eager_ok",
+              "export_ok",
+              "import_ok",
+              "snippet_complete",
+              "compile_ok",
+              "runtime_ok",
+              "worker_complete"
+            ],
+            "completed_at": "2026-12-15T01:00:28.585129+08:00"
+          },
+          "errors": [],
+          "runtime_ok": true,
+          "eager_ok": true,
+          "export_ok": true
+        }
+      ],
+      "output_excerpt": [
+        "Relax result T.Tuple(R.Tensor((), dtype=\"int32\"))"
+      ]
+    },
+    {
+      "id": "F13",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/F13_sort_0d.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/drafts/F13_sort_0d.md",
+      "original_sha256": "1bf2b3e73a837bfe9fc376e8919e85fab3386001f9e2124973199e1838346e7b",
+      "previous_group": "root_cause",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "F13",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "ValueError: GatherElements requires axis to be within the input dimension range [0, -1]. However, the given axis is 0"
+          ],
+          "gpu": "14",
+          "exitcode": 0,
+          "seconds": 16.955,
+          "code_sha256": "1425bc7d404e0ab864808f03fcfd9adb42bd30b6a8a24f3902bd830ad19ba11d",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:54:57.987382+08:00"
+        },
+        {
+          "case": "F13",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "ValueError: GatherElements requires axis to be within the input dimension range [0, -1]. However, the given axis is 0"
+          ],
+          "gpu": "13",
+          "exitcode": 0,
+          "seconds": 16.955,
+          "code_sha256": "1425bc7d404e0ab864808f03fcfd9adb42bd30b6a8a24f3902bd830ad19ba11d",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:54:58.137683+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "12"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [],
+            "dtype": "torch.float32",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{}"
+      ],
+      "imported_types": [],
+      "errors": [
+        {
+          "kind": "import_error",
+          "type": "ValueError",
+          "message": "GatherElements requires axis to be within the input dimension range [0, -1]. However, the given axis is 0"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [
+        {
+          "name": "control_r1",
+          "receipt": {
+            "case": "F13",
+            "mode": "control",
+            "repeat": 1,
+            "expected": [],
+            "gpu": "12",
+            "exitcode": 0,
+            "seconds": 14.947,
+            "code_sha256": "537c95a7a6b86a6738d1e493109e5a47bfe86f83cffadf2f30e3c4d65482953a",
+            "missing": [],
+            "kinds": [
+              "environment",
+              "eager_ok",
+              "export_ok",
+              "import_ok",
+              "compile_ok",
+              "runtime_ok",
+              "snippet_complete",
+              "worker_complete"
+            ],
+            "completed_at": "2026-12-15T01:00:55.474533+08:00"
+          },
+          "errors": [],
+          "runtime_ok": true,
+          "eager_ok": true,
+          "export_ok": true
+        }
+      ],
+      "output_excerpt": [
+        "ValueError: GatherElements requires axis to be within the input dimension range [0, -1]. However, the given axis is 0"
+      ]
+    },
+    {
+      "id": "F14",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/F14_group_norm_no_affine.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/drafts/F14_group_norm_no_affine.md",
+      "original_sha256": "294dd18a0aaf0fc6c4020a192538cb77322b0b969eebeda56c7ee541a6c4a35f",
+      "previous_group": "root_cause",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "F14",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "TypeError: Mismatched type on argument #2 when calling: `ir.Call(0: Optional<ir.Type>, 1: ir.Expr, 2: Array<ir.Expr>, 3: Optional<ir.Attrs>, 4: Array<ir.Type>, 5: ir.Location) -> ir.Call`. Expected `Array<ir.Expr>` but got `Array[index 1: None]`"
+          ],
+          "gpu": "15",
+          "exitcode": 0,
+          "seconds": 13.294,
+          "code_sha256": "111b909a9cdf5bffc7b968e89fbc9fe330bf95caf4ca181b9a4d1212f35d4892",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:55:12.634142+08:00"
+        },
+        {
+          "case": "F14",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "TypeError: Mismatched type on argument #2 when calling: `ir.Call(0: Optional<ir.Type>, 1: ir.Expr, 2: Array<ir.Expr>, 3: Optional<ir.Attrs>, 4: Array<ir.Type>, 5: ir.Location) -> ir.Call`. Expected `Array<ir.Expr>` but got `Array[index 1: None]`"
+          ],
+          "gpu": "14",
+          "exitcode": 0,
+          "seconds": 13.493,
+          "code_sha256": "111b909a9cdf5bffc7b968e89fbc9fe330bf95caf4ca181b9a4d1212f35d4892",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:55:11.481856+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "13"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              4,
+              1
+            ],
+            "dtype": "torch.float32",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{}"
+      ],
+      "imported_types": [],
+      "errors": [
+        {
+          "kind": "import_error",
+          "type": "TypeError",
+          "message": "Mismatched type on argument #2 when calling: `ir.Call(0: Optional<ir.Type>, 1: ir.Expr, 2: Array<ir.Expr>, 3: Optional<ir.Attrs>, 4: Array<ir.Type>, 5: ir.Location) -> ir.Call`. Expected `Array<ir.Expr>` but got `Array[index 1: None]`"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [
+        {
+          "name": "control_r1",
+          "receipt": {
+            "case": "F14",
+            "mode": "control",
+            "repeat": 1,
+            "expected": [],
+            "gpu": "15",
+            "exitcode": 0,
+            "seconds": 14.646,
+            "code_sha256": "1e818cc9586dc78145b5c5ec3667a01c6c4060c228a2985de36a1994e39afc13",
+            "missing": [],
+            "kinds": [
+              "environment",
+              "eager_ok",
+              "export_ok",
+              "import_ok",
+              "compile_ok",
+              "runtime_ok",
+              "snippet_complete",
+              "worker_complete"
+            ],
+            "completed_at": "2026-12-15T01:01:09.882484+08:00"
+          },
+          "errors": [],
+          "runtime_ok": true,
+          "eager_ok": true,
+          "export_ok": true
+        }
+      ],
+      "output_excerpt": [
+        "TypeError: Mismatched type on argument #2 when calling: `ir.Call(0: Optional<ir.Type>, 1: ir.Expr, 2: Array<ir.Expr>, 3: Optional<ir.Attrs>, 4: Array<ir.Type>, 5: ir.Location) -> ir.Call`. Expected `Array<ir.Expr>` but got `Array[index 1: None]`"
+      ]
+    },
+    {
+      "id": "F15",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/F15_batch_norm_dynamic.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/drafts/F15_batch_norm_dynamic.md",
+      "original_sha256": "d8d89fa932d6745a36fb7d6cd28b7101afcb1a55ed2c82b162235a2b2b0a9780",
+      "previous_group": "root_cause",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "F15",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'"
+          ],
+          "gpu": "12",
+          "exitcode": 0,
+          "seconds": 12.642,
+          "code_sha256": "1eaa05596f06b5843f43c2dc75cea8e18688d6f34f9dd887350ff461bc816c57",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:55:11.832484+08:00"
+        },
+        {
+          "case": "F15",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'"
+          ],
+          "gpu": "15",
+          "exitcode": 0,
+          "seconds": 13.245,
+          "code_sha256": "1eaa05596f06b5843f43c2dc75cea8e18688d6f34f9dd887350ff461bc816c57",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:55:25.879832+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "14"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              10,
+              17
+            ],
+            "dtype": "torch.float32",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{s77: VR[2, int_oo], s23: VR[2, int_oo]}"
+      ],
+      "imported_types": [],
+      "errors": [
+        {
+          "kind": "import_error",
+          "type": "TypeError",
+          "message": "int() argument must be a string, a bytes-like object or a real number, not 'Var'"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [
+        {
+          "name": "control_static_r1",
+          "receipt": {
+            "case": "F15",
+            "mode": "control_static",
+            "repeat": 1,
+            "expected": [],
+            "gpu": "13",
+            "exitcode": 0,
+            "seconds": 12.893,
+            "code_sha256": "ca3bcca3afd5db63ab67cc6607572462b6679132732e3069419436ae15ab9148",
+            "missing": [],
+            "kinds": [
+              "environment",
+              "eager_ok",
+              "export_ok",
+              "import_ok",
+              "compile_ok",
+              "runtime_ok",
+              "snippet_complete",
+              "worker_complete"
+            ],
+            "completed_at": "2026-12-15T01:00:26.029248+08:00"
+          },
+          "errors": [],
+          "runtime_ok": true,
+          "eager_ok": true,
+          "export_ok": true
+        }
+      ],
+      "output_excerpt": [
+        "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'"
+      ]
+    },
+    {
+      "id": "F16",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/F16_max_pool3d_default_stride.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/drafts/F16_max_pool3d_default_stride.md",
+      "original_sha256": "244e48db309dd239c5e395600fc675d1696acc899b01fc9051f278e104b0f1c2",
+      "previous_group": "root_cause",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "F16",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "RuntimeError: strides must contain 3 values"
+          ],
+          "gpu": "13",
+          "exitcode": 0,
+          "seconds": 12.089,
+          "code_sha256": "ee83bce9b67476464ab819b2573afb1a1c2373f926fd43eb3e04aaddfa572bc2",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:55:23.322577+08:00"
+        },
+        {
+          "case": "F16",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "RuntimeError: strides must contain 3 values"
+          ],
+          "gpu": "12",
+          "exitcode": 0,
+          "seconds": 11.94,
+          "code_sha256": "ee83bce9b67476464ab819b2573afb1a1c2373f926fd43eb3e04aaddfa572bc2",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:55:23.773162+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "15"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              1,
+              2,
+              3,
+              4,
+              3
+            ],
+            "dtype": "torch.float32",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{}"
+      ],
+      "imported_types": [],
+      "errors": [
+        {
+          "kind": "import_error",
+          "type": "RuntimeError",
+          "message": "strides must contain 3 values"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [
+        {
+          "name": "control_r1",
+          "receipt": {
+            "case": "F16",
+            "mode": "control",
+            "repeat": 1,
+            "expected": [],
+            "gpu": "14",
+            "exitcode": 0,
+            "seconds": 14.002,
+            "code_sha256": "096d99f9f5cfe8ee6a6d0c22dbad35a7ae4334c8e875709662389dcadb0c3d16",
+            "missing": [],
+            "kinds": [
+              "environment",
+              "eager_ok",
+              "export_ok",
+              "import_ok",
+              "compile_ok",
+              "runtime_ok",
+              "snippet_complete",
+              "worker_complete"
+            ],
+            "completed_at": "2026-12-15T01:01:09.401699+08:00"
+          },
+          "errors": [],
+          "runtime_ok": true,
+          "eager_ok": true,
+          "export_ok": true
+        }
+      ],
+      "output_excerpt": [
+        "RuntimeError: strides must contain 3 values"
+      ]
+    },
+    {
+      "id": "F17",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/F17_topk_0d.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/drafts/F17_topk_0d.md",
+      "original_sha256": "9b878478e3a7ab1357b59399444184572570b82a268619f4318d56016599c316",
+      "previous_group": "root_cause",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "F17",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "IndexError: Index 0 out of bounds 0"
+          ],
+          "gpu": "14",
+          "exitcode": 0,
+          "seconds": 14.546,
+          "code_sha256": "6a7882f0a78e7b178d2a085b21fb70daff33fcd6d9bad370f6e7c0346342848e",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:55:41.179586+08:00"
+        },
+        {
+          "case": "F17",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "IndexError: Index 0 out of bounds 0"
+          ],
+          "gpu": "13",
+          "exitcode": 0,
+          "seconds": 14.548,
+          "code_sha256": "6a7882f0a78e7b178d2a085b21fb70daff33fcd6d9bad370f6e7c0346342848e",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:55:41.064178+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "12"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [],
+            "dtype": "torch.float32",
+            "device": "cuda:0"
+          },
+          {
+            "shape": [],
+            "dtype": "torch.int64",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{}"
+      ],
+      "imported_types": [],
+      "errors": [
+        {
+          "kind": "import_error",
+          "type": "IndexError",
+          "message": "Index 0 out of bounds 0"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [
+        {
+          "name": "control_r1",
+          "receipt": {
+            "case": "F17",
+            "mode": "control",
+            "repeat": 1,
+            "expected": [],
+            "gpu": "13",
+            "exitcode": 0,
+            "seconds": 15.201,
+            "code_sha256": "921318239f58899da4c15bc2ae5eb3e33d6a399925bb9d22dad8c25e8a6ca7b0",
+            "missing": [],
+            "kinds": [
+              "environment",
+              "eager_ok",
+              "export_ok",
+              "import_ok",
+              "compile_ok",
+              "runtime_ok",
+              "snippet_complete",
+              "worker_complete"
+            ],
+            "completed_at": "2026-12-15T01:01:06.719330+08:00"
+          },
+          "errors": [],
+          "runtime_ok": true,
+          "eager_ok": true,
+          "export_ok": true
+        }
+      ],
+      "output_excerpt": [
+        "IndexError: Index 0 out of bounds 0"
+      ]
+    },
+    {
+      "id": "F20",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/F20_scalar_tensor_runtime.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/drafts/F20_scalar_tensor_runtime.md",
+      "original_sha256": "7dbd248b168be961651f5fa789f9a15f7596dccfb575ca062683db450b873ca3",
+      "previous_group": "root_cause",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "F20",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "ValueError: value has to be scalar or Tensor"
+          ],
+          "gpu": "15",
+          "exitcode": 0,
+          "seconds": 12.943,
+          "code_sha256": "c7dd4861e03903508a28681f5f1bced094871398f0f9e21db32de5057fe75177",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:55:53.807186+08:00"
+        },
+        {
+          "case": "F20",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "ValueError: value has to be scalar or Tensor"
+          ],
+          "gpu": "14",
+          "exitcode": 0,
+          "seconds": 12.742,
+          "code_sha256": "c7dd4861e03903508a28681f5f1bced094871398f0f9e21db32de5057fe75177",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:55:53.922756+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "13"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [],
+            "dtype": "torch.float32",
+            "device": "cpu"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{zuf0: VR[-oo, oo]}"
+      ],
+      "imported_types": [],
+      "errors": [
+        {
+          "kind": "import_error",
+          "type": "ValueError",
+          "message": "value has to be scalar or Tensor"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [
+        {
+          "name": "control_r1",
+          "receipt": {
+            "case": "F20",
+            "mode": "control",
+            "repeat": 1,
+            "expected": [],
+            "gpu": "12",
+            "exitcode": 0,
+            "seconds": 13.543,
+            "code_sha256": "7883f632606ed05be1db0e8ebe275e9cbec390ed8e42c6afb1bbface0370a3f2",
+            "missing": [],
+            "kinds": [
+              "environment",
+              "eager_ok",
+              "export_ok",
+              "import_ok",
+              "compile_ok",
+              "runtime_ok",
+              "snippet_complete",
+              "worker_complete"
+            ],
+            "completed_at": "2026-12-15T01:01:09.030872+08:00"
+          },
+          "errors": [],
+          "runtime_ok": true,
+          "eager_ok": true,
+          "export_ok": true
+        }
+      ],
+      "output_excerpt": [
+        "ValueError: value has to be scalar or Tensor"
+      ]
+    },
+    {
+      "id": "F24",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/F24_upsample_symbolic.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/drafts/F24_upsample_symbolic.md",
+      "original_sha256": "a5a6f090ecfbf79a1bf3766125d08f4bc6baa435701684254e957d9388c35ee8",
+      "previous_group": "root_cause",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "F24",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "AttributeError: 'Var' object has no attribute 'value'"
+          ],
+          "gpu": "12",
+          "exitcode": 0,
+          "seconds": 13.043,
+          "code_sha256": "d95613ce86d56c1bcc8da975d9fe02520854bcc327a004b78fd29c63c729f05e",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:55:53.506605+08:00"
+        },
+        {
+          "case": "F24",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "AttributeError: 'Var' object has no attribute 'value'"
+          ],
+          "gpu": "15",
+          "exitcode": 0,
+          "seconds": 12.042,
+          "code_sha256": "d95613ce86d56c1bcc8da975d9fe02520854bcc327a004b78fd29c63c729f05e",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:56:05.850042+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "14"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              2,
+              4,
+              24,
+              34
+            ],
+            "dtype": "torch.float32",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{s77: VR[2, int_oo], s27: VR[2, 15], s53: VR[2, int_oo], s0: VR[2, int_oo]}"
+      ],
+      "imported_types": [],
+      "errors": [
+        {
+          "kind": "import_error",
+          "type": "AttributeError",
+          "message": "'Var' object has no attribute 'value'"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [
+        {
+          "name": "control_static_r1",
+          "receipt": {
+            "case": "F24",
+            "mode": "control_static",
+            "repeat": 1,
+            "expected": [],
+            "gpu": "12",
+            "exitcode": 0,
+            "seconds": 12.34,
+            "code_sha256": "a2a80b8ec88f9b3e8aaf9268245c01c7b0251e9342ede9eeb57c063a4ea87cc6",
+            "missing": [],
+            "kinds": [
+              "environment",
+              "eager_ok",
+              "export_ok",
+              "import_ok",
+              "compile_ok",
+              "runtime_ok",
+              "snippet_complete",
+              "worker_complete"
+            ],
+            "completed_at": "2026-12-15T01:00:28.484784+08:00"
+          },
+          "errors": [],
+          "runtime_ok": true,
+          "eager_ok": true,
+          "export_ok": true
+        }
+      ],
+      "output_excerpt": [
+        "AttributeError: 'Var' object has no attribute 'value'"
+      ]
+    },
+    {
+      "id": "F25",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/F25_chunk_dynamic_axis.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/drafts/F25_chunk_dynamic_axis.md",
+      "original_sha256": "57918b43f9856b2e0ec302766ca3f77ddfc5340eeab873b868ba3d49b852ded2",
+      "previous_group": "withheld",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "F25",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "AttributeError: 'Mul' object has no attribute 'value'"
+          ],
+          "gpu": "13",
+          "exitcode": 0,
+          "seconds": 11.79,
+          "code_sha256": "27c6b2151e65d55bda1b6c0990635518d9b35cf506b9949aebed589fc5274afc",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:56:05.976523+08:00"
+        },
+        {
+          "case": "F25",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "AttributeError: 'Mul' object has no attribute 'value'"
+          ],
+          "gpu": "12",
+          "exitcode": 0,
+          "seconds": 10.94,
+          "code_sha256": "27c6b2151e65d55bda1b6c0990635518d9b35cf506b9949aebed589fc5274afc",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:56:04.447396+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "15"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              1,
+              4,
+              1
+            ],
+            "dtype": "torch.float64",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{2*s44: VR[4, 40], s44: VR[2, 20]}"
+      ],
+      "imported_types": [],
+      "errors": [
+        {
+          "kind": "import_error",
+          "type": "AttributeError",
+          "message": "'Mul' object has no attribute 'value'"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [
+        {
+          "name": "control_static_r1",
+          "receipt": {
+            "case": "F25",
+            "mode": "control_static",
+            "repeat": 1,
+            "expected": [],
+            "gpu": "15",
+            "exitcode": 0,
+            "seconds": 11.489,
+            "code_sha256": "eb1b1a6dbc50a63a0c84a107554535184e3870d79ddf28567c88cbb5ec674baa",
+            "missing": [],
+            "kinds": [
+              "environment",
+              "eager_ok",
+              "export_ok",
+              "import_ok",
+              "compile_ok",
+              "runtime_ok",
+              "snippet_complete",
+              "worker_complete"
+            ],
+            "completed_at": "2026-12-15T01:00:41.083596+08:00"
+          },
+          "errors": [],
+          "runtime_ok": true,
+          "eager_ok": true,
+          "export_ok": true
+        }
+      ],
+      "output_excerpt": [
+        "AttributeError: 'Mul' object has no attribute 'value'"
+      ]
+    },
+    {
+      "id": "F30",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/F30_cuda_const_hash.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/drafts/F30_cuda_const_hash.md",
+      "original_sha256": "728d26576a057a34fc2e4f5847b3dcd8131d9eaee5f6dbefe514511f7f223b23",
+      "previous_group": "root_cause",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "F30",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "RuntimeError: Check failed: tensor.device().device_type == kDLCPU (2 vs. 1) : can only hash CPU tensor"
+          ],
+          "gpu": "14",
+          "exitcode": 0,
+          "seconds": 11.839,
+          "code_sha256": "992b47fcd0dd3059dc44a61723c62322076090212d679a3c899d9344ad4d1ebd",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:56:18.530517+08:00"
+        },
+        {
+          "case": "F30",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "RuntimeError: Check failed: tensor.device().device_type == kDLCPU (2 vs. 1) : can only hash CPU tensor"
+          ],
+          "gpu": "13",
+          "exitcode": 0,
+          "seconds": 12.291,
+          "code_sha256": "992b47fcd0dd3059dc44a61723c62322076090212d679a3c899d9344ad4d1ebd",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:56:18.268848+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "12"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              4
+            ],
+            "dtype": "torch.float32",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{}"
+      ],
+      "imported_types": [
+        "T.Tuple(R.Tensor((4,), dtype=\"float32\"))"
+      ],
+      "errors": [
+        {
+          "kind": "compile_error",
+          "type": "RuntimeError",
+          "message": "Check failed: tensor.device().device_type == kDLCPU (2 vs. 1) : can only hash CPU tensor"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [
+        {
+          "name": "control_r1",
+          "receipt": {
+            "case": "F30",
+            "mode": "control",
+            "repeat": 1,
+            "expected": [],
+            "gpu": "15",
+            "exitcode": 0,
+            "seconds": 13.494,
+            "code_sha256": "12f4092b80c942527d67c23b12608147d0f9a395f32a7c21ecf268053975653c",
+            "missing": [],
+            "kinds": [
+              "environment",
+              "eager_ok",
+              "export_ok",
+              "import_ok",
+              "compile_ok",
+              "runtime_ok",
+              "snippet_complete",
+              "worker_complete"
+            ],
+            "completed_at": "2026-12-15T01:01:23.377183+08:00"
+          },
+          "errors": [],
+          "runtime_ok": true,
+          "eager_ok": true,
+          "export_ok": true
+        }
+      ],
+      "output_excerpt": [
+        "RuntimeError: Check failed: tensor.device().device_type == kDLCPU (2 vs. 1) : can only hash CPU tensor"
+      ]
+    },
+    {
+      "id": "F45",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/F45_slice_scatter_dtype.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/drafts/F45_slice_scatter_dtype.md",
+      "original_sha256": "0fd105a08482f78fc9b760c335df0af0ec9a3cc53190bf4ee0d131bfb30dd647",
+      "previous_group": "root_cause",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "F45",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "TypeError: SliceScatter op requires the input data to have the same type as src. However, the given types are data: T.float32, src: T.float16"
+          ],
+          "gpu": "15",
+          "exitcode": 0,
+          "seconds": 12.542,
+          "code_sha256": "bafcfd0029187b8d69da019c2247865723b4c915a6b6944ccea12c5897890978",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:56:30.385708+08:00"
+        },
+        {
+          "case": "F45",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "TypeError: SliceScatter op requires the input data to have the same type as src. However, the given types are data: T.float32, src: T.float16"
+          ],
+          "gpu": "14",
+          "exitcode": 0,
+          "seconds": 12.942,
+          "code_sha256": "bafcfd0029187b8d69da019c2247865723b4c915a6b6944ccea12c5897890978",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:56:31.473487+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "13"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              6
+            ],
+            "dtype": "torch.float32",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{}"
+      ],
+      "imported_types": [],
+      "errors": [
+        {
+          "kind": "import_error",
+          "type": "TypeError",
+          "message": "SliceScatter op requires the input data to have the same type as src. However, the given types are data: T.float32, src: T.float16"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [
+        {
+          "name": "control_r1",
+          "receipt": {
+            "case": "F45",
+            "mode": "control",
+            "repeat": 1,
+            "expected": [],
+            "gpu": "14",
+            "exitcode": 0,
+            "seconds": 13.192,
+            "code_sha256": "bc2b6ec29bf88ec94742d78c5f85306d91dfb8d52ecf4dd64f00a8fa6c1398ba",
+            "missing": [],
+            "kinds": [
+              "environment",
+              "eager_ok",
+              "export_ok",
+              "import_ok",
+              "compile_ok",
+              "runtime_ok",
+              "snippet_complete",
+              "worker_complete"
+            ],
+            "completed_at": "2026-12-15T01:01:22.594720+08:00"
+          },
+          "errors": [],
+          "runtime_ok": true,
+          "eager_ok": true,
+          "export_ok": true
+        }
+      ],
+      "output_excerpt": [
+        "TypeError: SliceScatter op requires the input data to have the same type as src. However, the given types are data: T.float32, src: T.float16"
+      ]
+    },
+    {
+      "id": "T09",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/T09_zero_batch_reindex.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/drafts/T09_zero_batch_reindex.md",
+      "original_sha256": "c48f67218f01e3cb291332faa44ff3c80a8cb485f6f3a50904b236648e809fcc",
+      "previous_group": "withheld",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "T09",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "ScheduleError: ScheduleError: An error occurred in the schedule primitive 'reindex'.",
+            "Error message: The scope s_tir.SBlock#0 is not a stage pipeline."
+          ],
+          "gpu": "12",
+          "exitcode": 0,
+          "seconds": 12.843,
+          "code_sha256": "b20bc1184247ed6ad10e8619541e44e11bfaa70608cce05cdb339e58e9fa9a65",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:56:30.285559+08:00"
+        },
+        {
+          "case": "T09",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "ScheduleError: ScheduleError: An error occurred in the schedule primitive 'reindex'.",
+            "Error message: The scope s_tir.SBlock#0 is not a stage pipeline."
+          ],
+          "gpu": "15",
+          "exitcode": 0,
+          "seconds": 13.093,
+          "code_sha256": "b20bc1184247ed6ad10e8619541e44e11bfaa70608cce05cdb339e58e9fa9a65",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:56:43.480178+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "14"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              0,
+              5,
+              10
+            ],
+            "dtype": "torch.float32",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{}"
+      ],
+      "imported_types": [
+        "T.Tuple(R.Tensor((0, 5, 10), dtype=\"float32\"))"
+      ],
+      "errors": [
+        {
+          "kind": "compile_error",
+          "type": "ScheduleError",
+          "message": "ScheduleError: An error occurred in the schedule primitive 'reindex'.\n\nThe IR with diagnostic is:\nAccess path: <root>.functions[Module.main].body.seq[0].block\nNote: The underlined object is the nearest visible parent of this path.\n\nfrom __future__ import annotations\n\nfrom tvm.s_tir import script as Ts\nfrom tvm_tirx.script import tirx as T\n\n@T.ir_module\nclass Module:\n    @Ts.function(private=True)\n    def main(a: T.Tensor((T.int64(0), T.int64(5), T.int64(5)), T.float32), b: T.Tensor((T.int64(0), T.int64(5), T.int64(10)), T.float32), x: T.Tensor((T.int64(0), T.int64(5), T.int64(10)), T.float32), T_add_intermediate: T.Tensor((T.int64(0), T.int64(5), T.int64(10)), T.float32)):\n        T.func_attr({\"script.namespace\": \"s_tir\", \"tirx.noalias\": True})\n        # s_tir.SBlock#0\n        with Ts.sblock(\"root\"):\n        ^^^^^^^^^^^^^^^^^^^^^^^\n            Ts.reads()\n            ^^^^^^^^^^\n            Ts.writes()\n            ^^^^^^^^^^^\n            matmul_intermediate = Ts.sblock_alloc_tensor((T.int64(0), T.int64(5), T.int64(10)), T.float32)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            for i0 in range(T.int64(0), T.int64(0)):\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                for i1 in range(T.int64(0), T.int64(5)):\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                    for i2 in range(T.int64(0), T.int64(10)):\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                        for k in range(T.int64(0), T.int64(5)):\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                            with Ts.sblock(\"matmul\"):\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^\n                                v_i0 = Ts.axis.spatial(T.int64(0), i0, dtype=\"int64\")\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                v_i1 = Ts.axis.spatial(T.int64(5), i1, dtype=\"int64\")\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                v_i2 = Ts.axis.spatial(T.int64(10), i2, dtype=\"int64\")\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                v_k = Ts.axis.reduce(T.int64(5), k, dtype=\"int64\")\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                Ts.reads(a[v_i0, v_i1, v_k:v_k + T.int64(1)], b[v_i0, v_k, v_i2:v_i2 + T.int64(1)])\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                Ts.writes(matmul_intermediate[v_i0, v_i1, v_i2:v_i2 + T.int64(1)])\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                with Ts.init():\n                                ^^^^^^^^^^^^^^^\n                                    matmul_intermediate[v_i0, v_i1, v_i2] = T.float32(0.0)\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                matmul_intermediate[v_i0, v_i1, v_i2] = matmul_intermediate[v_i0, v_i1, v_i2] + a[v_i0, v_i1, v_k] * b[v_i0, v_k, v_i2]\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            for ax0 in range(T.int64(0), T.int64(0)):\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                for ax1 in range(T.int64(0), T.int64(5)):\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                    for ax2 in range(T.int64(0), T.int64(10)):\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                        with Ts.sblock(\"T_add\"):\n                        ^^^^^^^^^^^^^^^^^^^^^^^^\n                            v_ax0 = Ts.axis.spatial(T.int64(0), ax0, dtype=\"int64\")\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                            v_ax1 = Ts.axis.spatial(T.int64(5), ax1, dtype=\"int64\")\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                            v_ax2 = Ts.axis.spatial(T.int64(10), ax2, dtype=\"int64\")\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                            Ts.reads(x[v_ax0, v_ax1, v_ax2:v_ax2 + T.int64(1)], matmul_intermediate[v_ax0, v_ax1, v_ax2:v_ax2 + T.int64(1)])\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                            Ts.writes(T_add_intermediate[v_ax0, v_ax1, v_ax2:v_ax2 + T.int64(1)])\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                            T_add_intermediate[v_ax0, v_ax1, v_ax2] = x[v_ax0, v_ax1, v_ax2] + matmul_intermediate[v_ax0, v_ax1, v_ax2]\n    "
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [
+        {
+          "name": "control_r1",
+          "receipt": {
+            "case": "T09",
+            "mode": "control",
+            "repeat": 1,
+            "expected": [],
+            "gpu": "13",
+            "exitcode": 0,
+            "seconds": 13.396,
+            "code_sha256": "c751c29b8cd705cd45d9efe25f2c951c92ceddbc573ab071e2208fd1ab0bfb7c",
+            "missing": [],
+            "kinds": [
+              "environment",
+              "eager_ok",
+              "export_ok",
+              "import_ok",
+              "compile_ok",
+              "runtime_ok",
+              "snippet_complete",
+              "worker_complete"
+            ],
+            "completed_at": "2026-12-15T01:01:20.116752+08:00"
+          },
+          "errors": [],
+          "runtime_ok": true,
+          "eager_ok": true,
+          "export_ok": true
+        }
+      ],
+      "output_excerpt": [
+        "ScheduleError: ScheduleError: An error occurred in the schedule primitive 'reindex'.",
+        "Error message: The scope s_tir.SBlock#0 is not a stage pipeline."
+      ]
+    },
+    {
+      "id": "T11",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/T11_gemv_loop_unpack.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/drafts/T11_gemv_loop_unpack.md",
+      "original_sha256": "8f09c5b94338e2ebf4a49fd00b20487ff1fc87d15cf6693f5a20352c9ec032e5",
+      "previous_group": "root_cause",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "T11",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "ValueError: too many values to unpack (expected 4)"
+          ],
+          "gpu": "13",
+          "exitcode": 0,
+          "seconds": 13.55,
+          "code_sha256": "dd160677f7d5f4bb602f9ad9289132b138895d4ee9ff885b9928eebc9c0cce40",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:56:44.520585+08:00"
+        },
+        {
+          "case": "T11",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "ValueError: too many values to unpack (expected 4)"
+          ],
+          "gpu": "12",
+          "exitcode": 0,
+          "seconds": 13.294,
+          "code_sha256": "dd160677f7d5f4bb602f9ad9289132b138895d4ee9ff885b9928eebc9c0cce40",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:56:43.580527+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "15"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              5,
+              10
+            ],
+            "dtype": "torch.float16",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{}"
+      ],
+      "imported_types": [
+        "T.Tuple(R.Tensor((5, 10), dtype=\"float16\"))"
+      ],
+      "errors": [
+        {
+          "kind": "compile_error",
+          "type": "ValueError",
+          "message": "too many values to unpack (expected 4)"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [
+        {
+          "name": "control_r1",
+          "receipt": {
+            "case": "T11",
+            "mode": "control",
+            "repeat": 1,
+            "expected": [],
+            "gpu": "12",
+            "exitcode": 0,
+            "seconds": 13.895,
+            "code_sha256": "9291e2d7ef933bebcf45308adff04c13f75b690e5d46a40608021f1efdea7656",
+            "missing": [],
+            "kinds": [
+              "environment",
+              "eager_ok",
+              "export_ok",
+              "import_ok",
+              "compile_ok",
+              "runtime_ok",
+              "snippet_complete",
+              "worker_complete"
+            ],
+            "completed_at": "2026-12-15T01:01:22.991044+08:00"
+          },
+          "errors": [],
+          "runtime_ok": true,
+          "eager_ok": true,
+          "export_ok": true
+        }
+      ],
+      "output_excerpt": [
+        "ValueError: too many values to unpack (expected 4)"
+      ]
+    },
+    {
+      "id": "T12",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/T12_zero_row_matmul.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/drafts/T12_zero_row_matmul.md",
+      "original_sha256": "cf1e1e429ed00745085f88c8df77f86778159ae11b7c9e3300e20d11b43eac4a",
+      "previous_group": "root_cause",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "T12",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "RuntimeError: Check failed: (!info.dom.IsNothing()) is false:"
+          ],
+          "gpu": "14",
+          "exitcode": 0,
+          "seconds": 12.241,
+          "code_sha256": "d3b85ced5fb9f8d738499e0e9acee08ea6cc880259964c2d5dc62c210c581e8f",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:56:57.564349+08:00"
+        },
+        {
+          "case": "T12",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "RuntimeError: Check failed: (!info.dom.IsNothing()) is false:"
+          ],
+          "gpu": "13",
+          "exitcode": 0,
+          "seconds": 11.74,
+          "code_sha256": "d3b85ced5fb9f8d738499e0e9acee08ea6cc880259964c2d5dc62c210c581e8f",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:56:56.261523+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "12"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              0,
+              10
+            ],
+            "dtype": "torch.float32",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{}"
+      ],
+      "imported_types": [
+        "T.Tuple(R.Tensor((0, 10), dtype=\"float32\"))"
+      ],
+      "errors": [
+        {
+          "kind": "compile_error",
+          "type": "RuntimeError",
+          "message": "Check failed: (!info.dom.IsNothing()) is false: "
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [
+        {
+          "name": "control_r1",
+          "receipt": {
+            "case": "T12",
+            "mode": "control",
+            "repeat": 1,
+            "expected": [],
+            "gpu": "15",
+            "exitcode": 0,
+            "seconds": 13.855,
+            "code_sha256": "d0c7eb80b6fb440a1591d7ecf009a45604e2dc32e18a1f3c5afd4cf9e256015a",
+            "missing": [],
+            "kinds": [
+              "environment",
+              "eager_ok",
+              "export_ok",
+              "import_ok",
+              "compile_ok",
+              "runtime_ok",
+              "snippet_complete",
+              "worker_complete"
+            ],
+            "completed_at": "2026-12-15T01:01:37.234205+08:00"
+          },
+          "errors": [],
+          "runtime_ok": true,
+          "eager_ok": true,
+          "export_ok": true
+        }
+      ],
+      "output_excerpt": [
+        "RuntimeError: Check failed: (!info.dom.IsNothing()) is false: "
+      ]
+    },
+    {
+      "id": "T13",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/T13_const_named_dim.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/drafts/T13_const_named_dim.md",
+      "original_sha256": "130b3b017cb34486b0548d40a1654f04a2235a72d155f9eaa9880be626e7692d",
+      "previous_group": "root_cause",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "T13",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "RuntimeError: NVRTC compilation failed:",
+            "tvm_kernels.cu(80): error: expected a \")\"",
+            "  extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ x_ptr, int64_t 5);"
+          ],
+          "gpu": "15",
+          "exitcode": 0,
+          "seconds": 13.344,
+          "code_sha256": "91d71c616e980b98f9b0242cdb95e03581bc6f80fa20edcedfdd8b05410b7ede",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:57:10.021447+08:00"
+        },
+        {
+          "case": "T13",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "RuntimeError: NVRTC compilation failed:",
+            "tvm_kernels.cu(80): error: expected a \")\"",
+            "  extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ x_ptr, int64_t 5);"
+          ],
+          "gpu": "14",
+          "exitcode": 0,
+          "seconds": 12.341,
+          "code_sha256": "91d71c616e980b98f9b0242cdb95e03581bc6f80fa20edcedfdd8b05410b7ede",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:57:09.907393+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "13"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              5,
+              1
+            ],
+            "dtype": "torch.float32",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{}"
+      ],
+      "imported_types": [
+        "T.Tuple(R.Tensor((5, 1), dtype=\"float32\"))"
+      ],
+      "errors": [
+        {
+          "kind": "compile_error",
+          "type": "RuntimeError",
+          "message": "NVRTC compilation failed:\ntvm_kernels.cu(80): error: expected a \")\"\n  extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ x_ptr, int64_t 5);\n                                                                                                                                          ^\n\ntvm_kernels.cu(81): error: expected a \")\"\n  extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ x_ptr, int64_t 5) {\n                                                                                                                                          ^\n\n2 errors detected in the compilation of \"tvm_kernels.cu\".\n\u0000"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [
+        {
+          "name": "control_static_r1",
+          "receipt": {
+            "case": "T13",
+            "mode": "control_static",
+            "repeat": 1,
+            "expected": [],
+            "gpu": "14",
+            "exitcode": 0,
+            "seconds": 12.39,
+            "code_sha256": "266e1a37a12685c7016c5b027da3c4719394a75f870bcf1b5d923613efe9e45b",
+            "missing": [],
+            "kinds": [
+              "environment",
+              "eager_ok",
+              "export_ok",
+              "import_ok",
+              "compile_ok",
+              "runtime_ok",
+              "snippet_complete",
+              "worker_complete"
+            ],
+            "completed_at": "2026-12-15T01:00:40.977166+08:00"
+          },
+          "errors": [],
+          "runtime_ok": true,
+          "eager_ok": true,
+          "export_ok": true
+        }
+      ],
+      "output_excerpt": [
+        "RuntimeError: NVRTC compilation failed:",
+        "tvm_kernels.cu(80): error: expected a \")\"",
+        "tvm_kernels.cu(81): error: expected a \")\""
+      ]
+    },
+    {
+      "id": "T25",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/T25_dup_symbolic_params.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/drafts/T25_dup_symbolic_params.md",
+      "original_sha256": "73c29157e8e5783954b92fd6540e76ddc8e964728a994bbde63870043e7b8016",
+      "previous_group": "root_cause",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "T25",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "RuntimeError: ValueError: TIR is ill-formed, due to multiple nested definitions of variable s97. It was first defined at <root>.params[1], and was re-defined at <root>"
+          ],
+          "gpu": "12",
+          "exitcode": 0,
+          "seconds": 12.592,
+          "code_sha256": "e14702194060405e82a6508efb8ffd5b6ea4814f6d3a5d1d139f42068ad99ddd",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:57:08.718603+08:00"
+        },
+        {
+          "case": "T25",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "RuntimeError: ValueError: TIR is ill-formed, due to multiple nested definitions of variable s97. It was first defined at <root>.params[1], and was re-defined at <root>"
+          ],
+          "gpu": "15",
+          "exitcode": 0,
+          "seconds": 12.543,
+          "code_sha256": "e14702194060405e82a6508efb8ffd5b6ea4814f6d3a5d1d139f42068ad99ddd",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:57:22.565472+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "14"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              20
+            ],
+            "dtype": "torch.int64",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{s52: VR[2, int_oo], s20: VR[2, int_oo], s97: VR[2, int_oo]}"
+      ],
+      "imported_types": [
+        "T.Tuple(R.Tensor((s52 * s20,), dtype=\"int64\"))"
+      ],
+      "errors": [
+        {
+          "kind": "compile_error",
+          "type": "RuntimeError",
+          "message": "ValueError: TIR is ill-formed, due to multiple nested definitions of variable s97. It was first defined at <root>.params[1], and was re-defined at <root>"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [
+        {
+          "name": "control_static_r1",
+          "receipt": {
+            "case": "T25",
+            "mode": "control_static",
+            "repeat": 1,
+            "expected": [],
+            "gpu": "13",
+            "exitcode": 0,
+            "seconds": 12.892,
+            "code_sha256": "a12b3aeff7a69bd1651564a94244ba344043c814b605181d33a56968107b2f37",
+            "missing": [],
+            "kinds": [
+              "environment",
+              "eager_ok",
+              "export_ok",
+              "import_ok",
+              "compile_ok",
+              "runtime_ok",
+              "snippet_complete",
+              "worker_complete"
+            ],
+            "completed_at": "2026-12-15T01:00:38.922171+08:00"
+          },
+          "errors": [],
+          "runtime_ok": true,
+          "eager_ok": true,
+          "export_ok": true
+        }
+      ],
+      "output_excerpt": [
+        "RuntimeError: ValueError: TIR is ill-formed, due to multiple nested definitions of variable s97. It was first defined at <root>.params[1], and was re-defined at <root>"
+      ]
+    },
+    {
+      "id": "T31a",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/T31a_bool_pad_value.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/drafts/T31a_bool_pad_value.md",
+      "original_sha256": "719b187bc82c1e942f05fe8f324f0e7acc61c6eb521be76ee21a2d395aa3a12a",
+      "previous_group": "root_cause",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "T31a",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "ValueError: Check failed: (value == 0 || value == 1) is false: 2 exceeds range of bool"
+          ],
+          "gpu": "13",
+          "exitcode": 0,
+          "seconds": 12.997,
+          "code_sha256": "e758df5d29f47b599bd16379de6e45b52c0388a4d152e7e51cd93bf8b2e09c17",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:57:21.954222+08:00"
+        },
+        {
+          "case": "T31a",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "ValueError: Check failed: (value == 0 || value == 1) is false: 2 exceeds range of bool"
+          ],
+          "gpu": "12",
+          "exitcode": 0,
+          "seconds": 12.944,
+          "code_sha256": "e758df5d29f47b599bd16379de6e45b52c0388a4d152e7e51cd93bf8b2e09c17",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:57:21.663668+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "15"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              5
+            ],
+            "dtype": "torch.bool",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{}"
+      ],
+      "imported_types": [
+        "T.Tuple(R.Tensor((5,), dtype=\"bool\"))"
+      ],
+      "errors": [
+        {
+          "kind": "compile_error",
+          "type": "ValueError",
+          "message": "Check failed: (value == 0 || value == 1) is false: 2 exceeds range of bool"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [
+        {
+          "name": "control_r1",
+          "receipt": {
+            "case": "T31a",
+            "mode": "control",
+            "repeat": 1,
+            "expected": [],
+            "gpu": "14",
+            "exitcode": 0,
+            "seconds": 15.146,
+            "code_sha256": "9ed4f0ea885db707645572ab6bac5cf95f6c01bfdbc510cbf1883d77d777ebe0",
+            "missing": [],
+            "kinds": [
+              "environment",
+              "eager_ok",
+              "export_ok",
+              "import_ok",
+              "compile_ok",
+              "runtime_ok",
+              "snippet_complete",
+              "worker_complete"
+            ],
+            "completed_at": "2026-12-15T01:01:37.742147+08:00"
+          },
+          "errors": [],
+          "runtime_ok": true,
+          "eager_ok": true,
+          "export_ok": true
+        }
+      ],
+      "output_excerpt": [
+        "ValueError: Check failed: (value == 0 || value == 1) is false: 2 exceeds range of bool"
+      ]
+    },
+    {
+      "id": "T31b",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/T31b_sign_bool.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/drafts/T31b_sign_bool.md",
+      "original_sha256": "244857d3516a40d77b4fc1de86cae033a8a7fc30bb141e12f94f40efdf9d7cdd",
+      "previous_group": "root_cause",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "T31b",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "bool: ValueError: Check failed: (value == 0 || value == 1) is false: -1 exceeds range of bool",
+            "uint8: RuntimeError: Check failed: (value >= 0) is false: cannot make uint from negative value -1"
+          ],
+          "gpu": "14",
+          "exitcode": 0,
+          "seconds": 14.598,
+          "code_sha256": "e46c97551e50866471d32401608766e5a13e2eb76b59ccb16f3887687b0eb0ce",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:57:37.300842+08:00"
+        },
+        {
+          "case": "T31b",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "bool: ValueError: Check failed: (value == 0 || value == 1) is false: -1 exceeds range of bool",
+            "uint8: RuntimeError: Check failed: (value >= 0) is false: cannot make uint from negative value -1"
+          ],
+          "gpu": "13",
+          "exitcode": 0,
+          "seconds": 12.692,
+          "code_sha256": "e46c97551e50866471d32401608766e5a13e2eb76b59ccb16f3887687b0eb0ce",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:57:34.647025+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "12"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              3
+            ],
+            "dtype": "torch.bool",
+            "device": "cuda:0"
+          }
+        ],
+        [
+          {
+            "shape": [
+              3
+            ],
+            "dtype": "torch.uint8",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{}",
+        "{}"
+      ],
+      "imported_types": [
+        "T.Tuple(R.Tensor((3,), dtype=\"bool\"))",
+        "T.Tuple(R.Tensor((3,), dtype=\"uint8\"))"
+      ],
+      "errors": [
+        {
+          "kind": "compile_error",
+          "type": "ValueError",
+          "message": "Check failed: (value == 0 || value == 1) is false: -1 exceeds range of bool"
+        },
+        {
+          "kind": "compile_error",
+          "type": "RuntimeError",
+          "message": "Check failed: (value >= 0) is false: cannot make uint from negative value -1"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [
+        {
+          "name": "control_r1",
+          "receipt": {
+            "case": "T31b",
+            "mode": "control",
+            "repeat": 1,
+            "expected": [],
+            "gpu": "13",
+            "exitcode": 0,
+            "seconds": 14.45,
+            "code_sha256": "6b25925581ee4b310cdf53c34a4514023230d2065a1b52d2f298918e7d1cb297",
+            "missing": [],
+            "kinds": [
+              "environment",
+              "eager_ok",
+              "export_ok",
+              "import_ok",
+              "compile_ok",
+              "runtime_ok",
+              "eager_ok",
+              "export_ok",
+              "import_ok",
+              "compile_ok",
+              "runtime_ok",
+              "snippet_complete",
+              "worker_complete"
+            ],
+            "completed_at": "2026-12-15T01:01:34.568053+08:00"
+          },
+          "errors": [],
+          "runtime_ok": true,
+          "eager_ok": true,
+          "export_ok": true
+        }
+      ],
+      "output_excerpt": [
+        "bool: ValueError: Check failed: (value == 0 || value == 1) is false: -1 exceeds range of bool",
+        "uint8: RuntimeError: Check failed: (value >= 0) is false: cannot make uint from negative value -1"
+      ]
+    },
+    {
+      "id": "T33",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/T33_dynamic_ceil_pool.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/drafts/T33_dynamic_ceil_pool.md",
+      "original_sha256": "7b2c4eeccfa41ce19f3274d0be4db9c0213d87603afc4e05ca057b8ccd2b4f21",
+      "previous_group": "phenomenon",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "T33",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "ValueError: Check failed: (!IsRelaxOwnedCall(call)) is false: VM shape expressions cannot compile a Relax-owned Call: T.if_then_else(s53 % T.int64(3) == T.int64(0), s53 // T.int64(3), s53 // T.int64(3) + T.int64(1))"
+          ],
+          "gpu": "15",
+          "exitcode": 0,
+          "seconds": 12.74,
+          "code_sha256": "0bd3a1435f240ae9fa5769616ce7aef49997ed916da5c2790d28486c3536c230",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:57:51.763405+08:00"
+        },
+        {
+          "case": "T33",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "ValueError: Check failed: (!IsRelaxOwnedCall(call)) is false: VM shape expressions cannot compile a Relax-owned Call: T.if_then_else(s53 % T.int64(3) == T.int64(0), s53 // T.int64(3), s53 // T.int64(3) + T.int64(1))"
+          ],
+          "gpu": "14",
+          "exitcode": 0,
+          "seconds": 13.193,
+          "code_sha256": "0bd3a1435f240ae9fa5769616ce7aef49997ed916da5c2790d28486c3536c230",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:57:50.494851+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "13"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              2,
+              3,
+              3,
+              4
+            ],
+            "dtype": "torch.float32",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{s77: VR[2, int_oo], s27: VR[2, int_oo], s53: VR[3, int_oo], s0: VR[2, int_oo]}"
+      ],
+      "imported_types": [
+        "T.Tuple(R.Tensor((s77, s27, T.if_then_else(s53 % T.int64(3) == T.int64(0), s53 // T.int64(3), s53 // T.int64(3) + T.int64(1)), T.if_then_else(s0 % T.int64(3) == T.int64(0), s0 // T.int64(3), s0 // T.int64(3) + T.int64(1))), dtype=\"float32\"))"
+      ],
+      "errors": [
+        {
+          "kind": "compile_error",
+          "type": "ValueError",
+          "message": "Check failed: (!IsRelaxOwnedCall(call)) is false: VM shape expressions cannot compile a Relax-owned Call: T.if_then_else(s53 % T.int64(3) == T.int64(0), s53 // T.int64(3), s53 // T.int64(3) + T.int64(1))"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [
+        {
+          "name": "control_r1",
+          "receipt": {
+            "case": "T33",
+            "mode": "control",
+            "repeat": 1,
+            "expected": [],
+            "gpu": "12",
+            "exitcode": 0,
+            "seconds": 15.151,
+            "code_sha256": "d0943e90895e8109445c27ba9e8f00d5701a5cb49ce32ed8015595256f9c0c15",
+            "missing": [],
+            "kinds": [
+              "environment",
+              "eager_ok",
+              "export_ok",
+              "import_ok",
+              "compile_ok",
+              "runtime_ok",
+              "snippet_complete",
+              "worker_complete"
+            ],
+            "completed_at": "2026-12-15T01:01:38.143182+08:00"
+          },
+          "errors": [],
+          "runtime_ok": true,
+          "eager_ok": true,
+          "export_ok": true
+        }
+      ],
+      "output_excerpt": [
+        "ValueError: Check failed: (!IsRelaxOwnedCall(call)) is false: VM shape expressions cannot compile a Relax-owned Call: T.if_then_else(s53 % T.int64(3) == T.int64(0), s53 // T.int64(3), s53 // T.int64(3) + T.int64(1))"
+      ]
+    },
+    {
+      "id": "T34",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/T34_fuse_tir_if.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/drafts/T34_fuse_tir_if.md",
+      "original_sha256": "b80610bb231df97c61d95921316e628eda5316c9a5631a96fbbc54909eb9ce88",
+      "previous_group": "phenomenon",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "T34",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "RuntimeError: Check failed: (call->op.same_as(call_tir_op_) || call->op.same_as(call_tir_inplace_op_)) is false: Only call_tir and call_tir_inplace are supported in primitive function, but got: T.if_then_else(s77 - (s77 + T.int64(1)) // T.int64(2) < T.int64(0), s77 * T.int64(2) - (s77 + T.int64(1)) // T.int64(2), s77 - (s77 + T.int64(1)) // T.int64(2))"
+          ],
+          "gpu": "12",
+          "exitcode": 0,
+          "seconds": 14.095,
+          "code_sha256": "9946fa42c45c9099de139445119d70fadd40c3a097fc2291d0f6568bcb5f0eb6",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:57:54.992533+08:00"
+        },
+        {
+          "case": "T34",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "RuntimeError: Check failed: (call->op.same_as(call_tir_op_) || call->op.same_as(call_tir_inplace_op_)) is false: Only call_tir and call_tir_inplace are supported in primitive function, but got: T.if_then_else(s77 - (s77 + T.int64(1)) // T.int64(2) < T.int64(0), s77 * T.int64(2) - (s77 + T.int64(1)) // T.int64(2), s77 - (s77 + T.int64(1)) // T.int64(2))"
+          ],
+          "gpu": "15",
+          "exitcode": 0,
+          "seconds": 13.593,
+          "code_sha256": "9946fa42c45c9099de139445119d70fadd40c3a097fc2291d0f6568bcb5f0eb6",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:58:05.357054+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "14"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              5,
+              12
+            ],
+            "dtype": "torch.float32",
+            "device": "cuda:0"
+          },
+          {
+            "shape": [
+              5,
+              12
+            ],
+            "dtype": "torch.float32",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{s77: VR[2, int_oo]}"
+      ],
+      "imported_types": [
+        "T.Tuple(R.Tensor((T.min((s77 + T.int64(1)) // T.int64(2), s77), 12), dtype=\"float32\"), R.Tensor((T.max(s77 - T.max(T.if_then_else(s77 - (s77 + T.int64(1)) // T.int64(2) < T.int64(0), s77 * T.int64(2) - (s77 + T.int64(1)) // T.int64(2), s77 - (s77 + T.int64(1)) // T.int64(2)), T.int64(0)), T.int64(0)), 12), dtype=\"float32\"))"
+      ],
+      "errors": [
+        {
+          "kind": "compile_error",
+          "type": "RuntimeError",
+          "message": "Check failed: (call->op.same_as(call_tir_op_) || call->op.same_as(call_tir_inplace_op_)) is false: Only call_tir and call_tir_inplace are supported in primitive function, but got: T.if_then_else(s77 - (s77 + T.int64(1)) // T.int64(2) < T.int64(0), s77 * T.int64(2) - (s77 + T.int64(1)) // T.int64(2), s77 - (s77 + T.int64(1)) // T.int64(2))"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [
+        {
+          "name": "control_static_r1",
+          "receipt": {
+            "case": "T34",
+            "mode": "control_static",
+            "repeat": 1,
+            "expected": [],
+            "gpu": "12",
+            "exitcode": 0,
+            "seconds": 12.04,
+            "code_sha256": "b41c2f5607fbf993c684fcd796ca57e651a85e3e57fbcef7c0b9702ece84cf85",
+            "missing": [],
+            "kinds": [
+              "environment",
+              "eager_ok",
+              "export_ok",
+              "import_ok",
+              "compile_ok",
+              "runtime_ok",
+              "snippet_complete",
+              "worker_complete"
+            ],
+            "completed_at": "2026-12-15T01:00:40.526208+08:00"
+          },
+          "errors": [],
+          "runtime_ok": true,
+          "eager_ok": true,
+          "export_ok": true
+        }
+      ],
+      "output_excerpt": [
+        "RuntimeError: Check failed: (call->op.same_as(call_tir_op_) || call->op.same_as(call_tir_inplace_op_)) is false: Only call_tir and call_tir_inplace are supported in primitive function, but got: T.if_then_else(s77 - (s77 + T.int64(1)) // T.int64(2) < T.int64(0), s77 * T.int64(2) - (s77 + T.int64(1)) // T.int64(2), s77 - (s77 + T.int64(1)) // T.int64(2))"
+      ]
+    },
+    {
+      "id": "T35",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/T35_clamp_tensor_bounds.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/drafts/T35_clamp_tensor_bounds.md",
+      "original_sha256": "400cb18a5fa10fe47de4ed618185ef1183ce33502167de9b1be3747d7fcaaf3c",
+      "previous_group": "root_cause",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "T35",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "ValueError: broadcast_to expects the input tensor shape is broadcastable to the target shape. The target shape at dim 2 is T.int64(1) while the input tensor shape at dim 2 is T.int64(6), which are not equal."
+          ],
+          "gpu": "13",
+          "exitcode": 0,
+          "seconds": 12.543,
+          "code_sha256": "ac17051c27cb6a7de1832a7153c2592846ab765fc9f6f65ea133651c016e5b13",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:58:00.583554+08:00"
+        },
+        {
+          "case": "T35",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "ValueError: broadcast_to expects the input tensor shape is broadcastable to the target shape. The target shape at dim 2 is T.int64(1) while the input tensor shape at dim 2 is T.int64(6), which are not equal."
+          ],
+          "gpu": "12",
+          "exitcode": 0,
+          "seconds": 11.94,
+          "code_sha256": "ac17051c27cb6a7de1832a7153c2592846ab765fc9f6f65ea133651c016e5b13",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:58:06.934442+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "15"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              5,
+              24,
+              6
+            ],
+            "dtype": "torch.float32",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{}"
+      ],
+      "imported_types": [],
+      "errors": [
+        {
+          "kind": "import_error",
+          "type": "ValueError",
+          "message": "broadcast_to expects the input tensor shape is broadcastable to the target shape. The target shape at dim 2 is T.int64(1) while the input tensor shape at dim 2 is T.int64(6), which are not equal."
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [
+        {
+          "name": "control_r1",
+          "receipt": {
+            "case": "T35",
+            "mode": "control",
+            "repeat": 1,
+            "expected": [],
+            "gpu": "15",
+            "exitcode": 0,
+            "seconds": 12.745,
+            "code_sha256": "e1bf03f3377a14c8c658a8758cdf7d73f62b7b428f86bd1279a0aedbfac3bf3a",
+            "missing": [],
+            "kinds": [
+              "environment",
+              "eager_ok",
+              "export_ok",
+              "import_ok",
+              "compile_ok",
+              "runtime_ok",
+              "snippet_complete",
+              "worker_complete"
+            ],
+            "completed_at": "2026-12-15T01:01:49.981221+08:00"
+          },
+          "errors": [],
+          "runtime_ok": true,
+          "eager_ok": true,
+          "export_ok": true
+        }
+      ],
+      "output_excerpt": [
+        "ValueError: broadcast_to expects the input tensor shape is broadcastable to the target shape. The target shape at dim 2 is T.int64(1) while the input tensor shape at dim 2 is T.int64(6), which are not equal."
+      ]
+    },
+    {
+      "id": "T40",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/T40_scan_0d.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/drafts/T40_scan_0d.md",
+      "original_sha256": "4eb46863994c6367cc9e0460373d8221cc068fe5815e112061fc1a4b9fe433eb",
+      "previous_group": "root_cause",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "T40",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "IndexError: list index out of range"
+          ],
+          "gpu": "14",
+          "exitcode": 0,
+          "seconds": 13.194,
+          "code_sha256": "b76ee511cac21a7cf61509963de1e3af293124f6f1d51680b918c6e0e265525d",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:58:17.625101+08:00"
+        },
+        {
+          "case": "T40",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "IndexError: list index out of range"
+          ],
+          "gpu": "13",
+          "exitcode": 0,
+          "seconds": 12.69,
+          "code_sha256": "b76ee511cac21a7cf61509963de1e3af293124f6f1d51680b918c6e0e265525d",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:58:13.274735+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "12"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [],
+            "dtype": "torch.float32",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{}"
+      ],
+      "imported_types": [
+        "T.Tuple(R.Tensor((), dtype=\"float32\"))"
+      ],
+      "errors": [
+        {
+          "kind": "compile_error",
+          "type": "IndexError",
+          "message": "list index out of range"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [
+        {
+          "name": "control_r1",
+          "receipt": {
+            "case": "T40",
+            "mode": "control",
+            "repeat": 1,
+            "expected": [],
+            "gpu": "14",
+            "exitcode": 0,
+            "seconds": 13.845,
+            "code_sha256": "7426c8f5f107902826de4edc23e0aaa21edfba1103991c87931a21996719b429",
+            "missing": [],
+            "kinds": [
+              "environment",
+              "eager_ok",
+              "export_ok",
+              "import_ok",
+              "compile_ok",
+              "runtime_ok",
+              "snippet_complete",
+              "worker_complete"
+            ],
+            "completed_at": "2026-12-15T01:01:51.588292+08:00"
+          },
+          "errors": [],
+          "runtime_ok": true,
+          "eager_ok": true,
+          "export_ok": true
+        }
+      ],
+      "output_excerpt": [
+        "IndexError: list index out of range"
+      ]
+    },
+    {
+      "id": "T41",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/T41_group_norm_dynamic.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/drafts/T41_group_norm_dynamic.md",
+      "original_sha256": "d5276bf5b99dc231dcd2c2a2369d5c6a5a4a6661d382baab18314c2344c041c2",
+      "previous_group": "phenomenon",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "T41",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "Error message: The queried subtree root ir.For#0 in SRef tree does not have compact dataflow, because its child block s_tir.SBlock#1 on SRef tree is neither a local complete block nor a local reduction block."
+          ],
+          "gpu": "15",
+          "exitcode": 0,
+          "seconds": 13.004,
+          "code_sha256": "81b861ad9bf0bf6e150bc8ad49c872a2897e5c8ddb4fc91d8d60e7a00f0d6bbc",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:58:31.850494+08:00"
+        },
+        {
+          "case": "T41",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "Error message: The queried subtree root ir.For#0 in SRef tree does not have compact dataflow, because its child block s_tir.SBlock#1 on SRef tree is neither a local complete block nor a local reduction block."
+          ],
+          "gpu": "14",
+          "exitcode": 0,
+          "seconds": 13.343,
+          "code_sha256": "81b861ad9bf0bf6e150bc8ad49c872a2897e5c8ddb4fc91d8d60e7a00f0d6bbc",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:58:30.968696+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "13"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              16,
+              11
+            ],
+            "dtype": "torch.float16",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{s77: VR[2, int_oo], s15: VR[2, int_oo]}"
+      ],
+      "imported_types": [
+        "T.Tuple(R.Tensor((s77, s15), dtype=\"float16\"))"
+      ],
+      "errors": [
+        {
+          "kind": "compile_error",
+          "type": "ScheduleError",
+          "message": "ScheduleError: An error occurred in the schedule primitive 'bind'.\n\nThe IR with diagnostic is:\nAccess path: <root>.functions[Module.main].body.seq[0].block.body.seq[0].body.seq[0].body.seq[0]\nAccess path: <root>.functions[Module.main].body.seq[0].block.body.seq[0].body.seq[0].body.seq[0].body.seq[0].body.seq[0].block\nNote: The underlined object is the nearest visible parent of this path.\n\nfrom __future__ import annotations\n\nfrom tvm.s_tir import script as Ts\nfrom tvm_tirx.script import tirx as T\n\ns77 = T.dynamic(\"s77\", dtype=\"int64\")\ns15 = T.dynamic(\"s15\", dtype=\"int64\")\n@T.ir_module\nclass Module:\n    @Ts.function(private=True)\n    def main(x: T.Tensor((s77, s15), T.float16), w: T.Tensor((s15,), T.float16), b: T.Tensor((s15,), T.float16), T_reshape: T.Tensor((s77, s15), T.float16)):\n        T.func_attr({\"op_pattern\": 8, \"script.namespace\": \"s_tir\", \"tirx.noalias\": True})\n        with Ts.sblock(\"root\"):\n            Ts.reads()\n            Ts.writes()\n            x_red_temp_v0_shared = Ts.sblock_alloc_tensor((s77, T.int64(1)), T.float32, scope=\"shared\")\n            x_red_temp_v1_shared = Ts.sblock_alloc_tensor((s77, T.int64(1)), T.float32, scope=\"shared\")\n            for ax0_fused in T.parallel(T.int64(0), s77, annotations={\"thread_binding\": \"blockIdx.x\"}):\n                for ax0 in range(T.int64(0), ((s15 + T.int64(255)) // T.int64(256) * T.int64(256) + ax0_fused * s15 - T.int64(1)) // s15 + T.int64(1) - ax0_fused):\n                    # ir.For#0\n                    for ax1_fused_1 in range(T.int64(0), T.int64(256)):\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                        for ax1_fused_0 in range(T.int64(0), (s15 + T.int64(255)) // T.int64(256)):\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                            # s_tir.SBlock#1\n                            with Ts.sblock(\"x_red_temp\"):\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                v0 = Ts.axis.spatial(s77, ax0_fused + ax0, dtype=\"int64\")\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                v1 = Ts.axis.reduce(s15, ax1_fused_0 * T.int64(256) + ax1_fused_1, dtype=\"int64\")\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                Ts.where(ax0_fused + ax0 < s77 and ax1_fused_0 * T.int64(256) + ax1_fused_1 < s15)\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                Ts.reads(x[(v0 * s15 + v1) // s15, (v0 * s15 + v1) % s15:(v0 * s15 + v1) % s15 + T.int64(1)])\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                Ts.writes(x_red_temp_v0_shared[v0, T.int64(0):T.int64(1)], x_red_temp_v1_shared[v0, T.int64(0):T.int64(1)])\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                with Ts.init():\n                                ^^^^^^^^^^^^^^^\n                                    x_red_temp_v0_shared[v0, T.int64(0)] = T.float32(0.0)\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                    x_red_temp_v1_shared[v0, T.int64(0)] = T.float32(0.0)\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                v_x_red_temp_v0: T.let[T.float32] = x_red_temp_v0_shared[v0, T.int64(0)] + T.Cast(\"float32\", x[(v0 * s15 + v1) // s15, (v0 * s15 + v1) % s15])\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                v_x_red_temp_v1: T.let[T.float32] = x_red_temp_v1_shared[v0, T.int64(0)] + T.Cast(\"float32\", x[(v0 * s15 + v1) // s15, (v0 * s15 + v1) % s15]) * T.Cast(\"float32\", x[(v0 * s15 + v1) // s15, (v0 * s15 + v1) % s15])\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                x_red_temp_v0_shared[v0, T.int64(0)] = v_x_red_temp_v0\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                x_red_temp_v1_shared[v0, T.int64(0)] = v_x_red_temp_v1\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                for ax1_1 in T.parallel(T.int64(0), T.int64(256), annotations={\"thread_binding\": \"threadIdx.x\"}):\n                    for ax1_0 in T.serial(T.int64(0), (s15 + T.int64(255)) // T.int64(256), annot"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [
+        {
+          "name": "control_static_r1",
+          "receipt": {
+            "case": "T41",
+            "mode": "control_static",
+            "repeat": 1,
+            "expected": [],
+            "gpu": "15",
+            "exitcode": 0,
+            "seconds": 14.151,
+            "code_sha256": "087ad55712015682bd0e529ad33fe8e836291d955f1f9359dfebdda71fdd9973",
+            "missing": [],
+            "kinds": [
+              "environment",
+              "eager_ok",
+              "export_ok",
+              "import_ok",
+              "compile_ok",
+              "runtime_ok",
+              "snippet_complete",
+              "worker_complete"
+            ],
+            "completed_at": "2026-12-15T01:00:55.235320+08:00"
+          },
+          "errors": [],
+          "runtime_ok": true,
+          "eager_ok": true,
+          "export_ok": true
+        }
+      ],
+      "output_excerpt": [
+        "Error message: The queried subtree root ir.For#0 in SRef tree does not have compact dataflow, because its child block s_tir.SBlock#1 on SRef tree is neither a local complete block nor a local reduction block."
+      ]
+    },
+    {
+      "id": "T42",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/T42_embedding_reduce_affine.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/drafts/T42_embedding_reduce_affine.md",
+      "original_sha256": "baf368d95e9dbc60389fdb61f2e75217de10efe502e2af0affd1dc67c09dd126",
+      "previous_group": "phenomenon",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "T42",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "ScheduleError: ScheduleError: An error occurred in the schedule primitive 'reorder'.",
+            "Error message: The block s_tir.SBlock#0 is required to have an partial affine binding under ax0_ax1_ax2_fused_0"
+          ],
+          "gpu": "12",
+          "exitcode": 0,
+          "seconds": 15.05,
+          "code_sha256": "14fdc44b223ba91d2c6bad28c97270e4d73734ea719fa00b076f62b2357325a1",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:58:34.979983+08:00"
+        },
+        {
+          "case": "T42",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "ScheduleError: ScheduleError: An error occurred in the schedule primitive 'reorder'.",
+            "Error message: The block s_tir.SBlock#0 is required to have an partial affine binding under ax0_ax1_ax2_fused_0"
+          ],
+          "gpu": "15",
+          "exitcode": 0,
+          "seconds": 13.05,
+          "code_sha256": "14fdc44b223ba91d2c6bad28c97270e4d73734ea719fa00b076f62b2357325a1",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:58:45.983671+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "14"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              5,
+              18,
+              4
+            ],
+            "dtype": "torch.float64",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{s23: VR[2, int_oo], s27: VR[2, int_oo], s39: VR[2, int_oo]}"
+      ],
+      "imported_types": [
+        "T.Tuple(R.Tensor((s23, s39, 4), dtype=\"float64\"))"
+      ],
+      "errors": [
+        {
+          "kind": "compile_error",
+          "type": "ScheduleError",
+          "message": "ScheduleError: An error occurred in the schedule primitive 'reorder'.\n\nThe IR with diagnostic is:\nAccess path: <root>.functions[Module.main].body.seq[0].block.body.seq[0].body.seq[1].body.seq[0].body.seq[0].block\nNote: The underlined object is the nearest visible parent of this path.\n\nfrom __future__ import annotations\n\nfrom tvm.s_tir import script as Ts\nfrom tvm_tirx.script import tirx as T\n\ns23 = T.dynamic(\"s23\", dtype=\"int64\")\ns27 = T.dynamic(\"s27\", dtype=\"int64\")\ns39 = T.dynamic(\"s39\", dtype=\"int64\")\n@T.ir_module\nclass Module:\n    @Ts.function(private=True)\n    def main(lv4: T.Tensor((s23, s27, s39, T.int64(4)), T.float64), lv4_red: T.Tensor((s23, s39, T.int64(4)), T.float64)):\n        T.func_attr({\"op_pattern\": 3, \"script.namespace\": \"s_tir\", \"tirx.noalias\": True})\n        with Ts.sblock(\"root\"):\n            Ts.reads()\n            Ts.writes()\n            lv4_red_rf_local = Ts.sblock_alloc_tensor((T.int64(16), s23, s39, T.int64(4)), T.float64, scope=\"local\")\n            for ax0_ax1_ax2_fused_0 in T.parallel(T.int64(0), s23 * s39, annotations={\"thread_binding\": \"blockIdx.x\"}):\n                for ax0_ax1_ax2_fused_1 in T.parallel(T.int64(0), T.int64(4), annotations={\"thread_binding\": \"threadIdx.x\"}):\n                    for ax3_fused_1 in T.parallel(T.int64(0), T.int64(16), annotations={\"thread_binding\": \"threadIdx.y\"}):\n                        with Ts.sblock(\"lv4_red_rf_init\"):\n                            vax3_fused_1 = Ts.axis.spatial(T.int64(16), ax3_fused_1, dtype=\"int64\")\n                            v0 = Ts.axis.spatial(s23, (ax0_ax1_ax2_fused_0 * T.int64(4) + ax0_ax1_ax2_fused_1) // (s39 * T.int64(4)), dtype=\"int64\")\n                            v1 = Ts.axis.spatial(s39, (ax0_ax1_ax2_fused_0 * T.int64(4) + ax0_ax1_ax2_fused_1) % (s39 * T.int64(4)) // T.int64(4), dtype=\"int64\")\n                            v2 = Ts.axis.spatial(T.int64(4), (ax0_ax1_ax2_fused_0 * T.int64(4) + ax0_ax1_ax2_fused_1) % T.int64(4), dtype=\"int64\")\n                            Ts.reads()\n                            Ts.writes(lv4_red_rf_local[vax3_fused_1, v0, v1, v2:v2 + T.int64(1)])\n                            lv4_red_rf_local[vax3_fused_1, v0, v1, v2] = T.float64(0.0)\n                        for ax3_fused_0 in range(T.int64(0), (s27 + T.int64(15)) // T.int64(16)):\n                            for u in range(1):\n                                with Ts.sblock(\"lv4_red_rf_update\"):\n                                    vax3_fused_1_1 = Ts.axis.spatial(T.int64(16), ax3_fused_1, dtype=\"int64\")\n                                    v0_1 = Ts.axis.spatial(s23, (ax0_ax1_ax2_fused_0 * T.int64(4) + ax0_ax1_ax2_fused_1) // (s39 * T.int64(4)), dtype=\"int64\")\n                                    v1_1 = Ts.axis.spatial(s39, (ax0_ax1_ax2_fused_0 * T.int64(4) + ax0_ax1_ax2_fused_1) % (s39 * T.int64(4)) // T.int64(4), dtype=\"int64\")\n                                    v2_1 = Ts.axis.spatial(T.int64(4), (ax0_ax1_ax2_fused_0 * T.int64(4) + ax0_ax1_ax2_fused_1) % T.int64(4), dtype=\"int64\")\n                                    vax3_fused_0 = Ts.axis.reduce((s27 + T.int64(15)) // T.int64(16), ax3_fused_0, dtype=\"int64\")\n                                    Ts.where(ax3_fused_0 * T.int64(16) + ax3_fused_1 < s27)\n                                    Ts.reads(lv4_red_rf_local[vax3_fused_1_1, v0_1, v1_1, v2_1:v2_1 + T.int64(1)], lv4[v0_1, vax3_fused_0 * T.int64(16) + vax3_fused_1_1, v1_1, v2_1:v2_1 + T.int64(1)])\n                                    Ts.writes(lv4_red_rf_local[vax3_fused_1_1, v0_1, v1_1, v2_1:v2_1 + T.int64(1)])\n                                    lv4_red_rf_local[vax3_fused_1_1, v0_1, v1_1, v2_1] = lv4_red_rf_local[vax3_fused_1_1, v0_1, v1_1, v2_1] + lv4[v0_1, vax3_fused_0 * T.int64(16) + vax3_fused_1_1, v1_1, v2_1]\n                for ax0 in range(T.int64(0), T.int64(16)):\n                    for ax1_ax2_ax3_fused in range(T.int64(0), (T.max(ax0_ax1_ax2_fused_0 // s39, (ax0_ax1_ax2_fused_0 * T.int64(4) + T.int64(3)) // (s39 * T.int64(4))) + T.int64(1) - T.min(ax0_ax1_ax2_fused_0 // s39, (ax0_ax1_ax2_fused_0 * T.int64(4) + T.int64(3)) // (s39 * T.int64(4)))) * (T.max(T.int64(1) - s39 * T.int64(4), s39 * T.int64(4) - T.int64(1)) // T.int64(4) + T.int64(1) - T.min(T.int64(1) - s39 * T.int64(4), s39 * T.int64(4) - T.int64(1)) // T.int64(4)) * T.int64(4)):\n                        # s_tir.SBlock#0\n                        with Ts.sblock(\"lv4_red\"):\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n                            vax3_fused_1_2 = Ts.axis.reduce(T.int64(16), ax0, dtype=\"int64\")\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                            v0_2 = Ts.axis.spatial(s23, T.min(ax0_ax1_ax2_fused_0 // s39, (ax0_ax1_ax2_fused_0 * T.int64(4) + T.int64(3)) // (s39 * T.int64(4))) + ax1_ax2_ax3_fused // (T.max(T.int64(1) - s39 * T.int64(4), s39 * T.int64(4) - T.int64(1)) // T.int64(4) * T.int64(4) + T.int64(4) - T.min(T.int64(1) - s39 * T.int64(4), s39 * T.int64(4) - T.int64(1)) // T.int64(4)"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [
+        {
+          "name": "control_static_r1",
+          "receipt": {
+            "case": "T42",
+            "mode": "control_static",
+            "repeat": 1,
+            "expected": [],
+            "gpu": "14",
+            "exitcode": 0,
+            "seconds": 14.398,
+            "code_sha256": "58e1d92978188269d2ca23e67c0f2cc7c4d1d1e7fe8184185578dd55d0fd73d0",
+            "missing": [],
+            "kinds": [
+              "environment",
+              "eager_ok",
+              "export_ok",
+              "import_ok",
+              "compile_ok",
+              "runtime_ok",
+              "snippet_complete",
+              "worker_complete"
+            ],
+            "completed_at": "2026-12-15T01:00:55.398168+08:00"
+          },
+          "errors": [],
+          "runtime_ok": true,
+          "eager_ok": true,
+          "export_ok": true
+        }
+      ],
+      "output_excerpt": [
+        "ScheduleError: ScheduleError: An error occurred in the schedule primitive 'reorder'.",
+        "Error message: The block s_tir.SBlock#0 is required to have an partial affine binding under ax0_ax1_ax2_fused_0"
+      ]
+    },
+    {
+      "id": "C01",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261206/archived_duplicates/C01_cat_dtype_promotion.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/review_20261206/archived_duplicates/C01_cat_dtype_promotion.md",
+      "original_sha256": "84186f5b2e9323daeda7f4d8145d36edb101e3df29e5494f63beabd9bd031ded",
+      "previous_group": "duplicate",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "C01",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "TypeError: Concat expects all input tensors to have the same dtype. However, the input contains tensors with dtype T.float32 and T.float16"
+          ],
+          "gpu": "13",
+          "exitcode": 0,
+          "seconds": 12.342,
+          "code_sha256": "2024240b49d31b667e929fae0558da46011db6e4b460d46c46c1650ec974c97a",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:58:39.932033+08:00"
+        },
+        {
+          "case": "C01",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "TypeError: Concat expects all input tensors to have the same dtype. However, the input contains tensors with dtype T.float32 and T.float16"
+          ],
+          "gpu": "12",
+          "exitcode": 0,
+          "seconds": 11.888,
+          "code_sha256": "2024240b49d31b667e929fae0558da46011db6e4b460d46c46c1650ec974c97a",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:58:46.868724+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "15"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              4,
+              3
+            ],
+            "dtype": "torch.float32",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{}"
+      ],
+      "imported_types": [],
+      "errors": [
+        {
+          "kind": "import_error",
+          "type": "TypeError",
+          "message": "Concat expects all input tensors to have the same dtype. However, the input contains tensors with dtype T.float32 and T.float16"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [],
+      "output_excerpt": [
+        "TypeError: Concat expects all input tensors to have the same dtype. However, the input contains tensors with dtype T.float32 and T.float16"
+      ]
+    },
+    {
+      "id": "F04",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261206/archived_duplicates/F04_matmul_out_dtype.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/review_20261206/archived_duplicates/F04_matmul_out_dtype.md",
+      "original_sha256": "4f210d632b55dc47f3f799b4fbdda6f9758c096aa0fd362d706f0e30f5294d76",
+      "previous_group": "duplicate",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "F04",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "imported return type: T.Tuple(R.Tensor((2, 21), dtype=\"float32\"))",
+            "TypeError: ir.Op(loc=UnknownLoc(), ty=T.Missing(), index=916, name=\"relax.nn.layer_norm\", doc=\"\", args_info=(ir.ArgumentInfo(name=\"data\", doc=\"Input to which layer_norm will be applied.\"), ir.ArgumentInfo(name=\"gamma\", doc=\"The gamma scale factor.\"), ir.ArgumentInfo(name=\"beta\", doc=\"The beta offset factor.\")), attrs_type_key=\"relax.attrs.LayerNormAttrs\", ty_args_info=(), var_args_info=None, var_ty_args_info=None) requires all the input tensors to have the same dtype. However, the gamma has dtype T.float64 which is other than the input data's dtype T.float32"
+          ],
+          "gpu": "14",
+          "exitcode": 0,
+          "seconds": 11.69,
+          "code_sha256": "5ef2f1b09a497f72752ecf56f2e0a248b29cae2161d94b125d55280ae1f1ed28",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:58:57.607887+08:00"
+        },
+        {
+          "case": "F04",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "imported return type: T.Tuple(R.Tensor((2, 21), dtype=\"float32\"))",
+            "TypeError: ir.Op(loc=UnknownLoc(), ty=T.Missing(), index=916, name=\"relax.nn.layer_norm\", doc=\"\", args_info=(ir.ArgumentInfo(name=\"data\", doc=\"Input to which layer_norm will be applied.\"), ir.ArgumentInfo(name=\"gamma\", doc=\"The gamma scale factor.\"), ir.ArgumentInfo(name=\"beta\", doc=\"The beta offset factor.\")), attrs_type_key=\"relax.attrs.LayerNormAttrs\", ty_args_info=(), var_args_info=None, var_ty_args_info=None) requires all the input tensors to have the same dtype. However, the gamma has dtype T.float64 which is other than the input data's dtype T.float32"
+          ],
+          "gpu": "13",
+          "exitcode": 0,
+          "seconds": 11.842,
+          "code_sha256": "5ef2f1b09a497f72752ecf56f2e0a248b29cae2161d94b125d55280ae1f1ed28",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:58:51.775577+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "12"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              2,
+              21
+            ],
+            "dtype": "torch.float64",
+            "device": "cuda:0"
+          }
+        ],
+        [
+          {
+            "shape": [
+              2,
+              21
+            ],
+            "dtype": "torch.float64",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{}",
+        "{}"
+      ],
+      "imported_types": [
+        "T.Tuple(R.Tensor((2, 21), dtype=\"float32\"))"
+      ],
+      "errors": [
+        {
+          "kind": "import_error",
+          "type": "TypeError",
+          "message": "ir.Op(loc=UnknownLoc(), ty=T.Missing(), index=916, name=\"relax.nn.layer_norm\", doc=\"\", args_info=(ir.ArgumentInfo(name=\"data\", doc=\"Input to which layer_norm will be applied.\"), ir.ArgumentInfo(name=\"gamma\", doc=\"The gamma scale factor.\"), ir.ArgumentInfo(name=\"beta\", doc=\"The beta offset factor.\")), attrs_type_key=\"relax.attrs.LayerNormAttrs\", ty_args_info=(), var_args_info=None, var_ty_args_info=None) requires all the input tensors to have the same dtype. However, the gamma has dtype T.float64 which is other than the input data's dtype T.float32"
+        },
+        {
+          "kind": "runtime_error",
+          "type": "AssertionError",
+          "message": "The values for attribute 'dtype' do not match: torch.float32 != torch.float64."
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [],
+      "output_excerpt": [
+        "imported return type: T.Tuple(R.Tensor((2, 21), dtype=\"float32\"))",
+        "TypeError: ir.Op(loc=UnknownLoc(), ty=T.Missing(), index=916, name=\"relax.nn.layer_norm\", doc=\"\", args_info=(ir.ArgumentInfo(name=\"data\", doc=\"Input to which layer_norm will be applied.\"), ir.ArgumentInfo(name=\"gamma\", doc=\"The gamma scale factor.\"), ir.ArgumentInfo(name=\"beta\", doc=\"The beta offset factor.\")), attrs_type_key=\"relax.attrs.LayerNormAttrs\", ty_args_info=(), var_args_info=None, var_ty_args_info=None) requires all the input tensors to have the same dtype. However, the gamma has dtype T.float64 which is other than the input data's dtype T.float32"
+      ]
+    },
+    {
+      "id": "F18",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261206/archived_duplicates/F18_index_squeeze_unknown_ndim.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/review_20261206/archived_duplicates/F18_index_squeeze_unknown_ndim.md",
+      "original_sha256": "846b73ee4da33cb47146fbc749fa68915b1fa4656a6e28402d747049b761c054",
+      "previous_group": "duplicate",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "F18",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "RuntimeError: Check failed: ndim != kUnknownNDim (-1 vs. -1) : The ndim is required to be known for this function."
+          ],
+          "gpu": "15",
+          "exitcode": 0,
+          "seconds": 12.945,
+          "code_sha256": "6eb77e96a9db62f880ab800b8aefb6453c6060f9a2df85d0a8788724d5b67536",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:59:10.874489+08:00"
+        },
+        {
+          "case": "F18",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "RuntimeError: Check failed: ndim != kUnknownNDim (-1 vs. -1) : The ndim is required to be known for this function."
+          ],
+          "gpu": "14",
+          "exitcode": 0,
+          "seconds": 13.143,
+          "code_sha256": "6eb77e96a9db62f880ab800b8aefb6453c6060f9a2df85d0a8788724d5b67536",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:59:10.751853+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "13"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              1,
+              1,
+              3,
+              8,
+              5,
+              8
+            ],
+            "dtype": "torch.float32",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{s77: VR[2, int_oo], s27: VR[2, int_oo], s53: VR[2, int_oo], s0: VR[2, int_oo], s58: VR[2, int_oo], s22: VR[2, int_oo]}"
+      ],
+      "imported_types": [],
+      "errors": [
+        {
+          "kind": "import_error",
+          "type": "RuntimeError",
+          "message": "Check failed: ndim != kUnknownNDim (-1 vs. -1) : The ndim is required to be known for this function."
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [],
+      "output_excerpt": [
+        "RuntimeError: Check failed: ndim != kUnknownNDim (-1 vs. -1) : The ndim is required to be known for this function."
+      ]
+    },
+    {
+      "id": "T02",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261206/archived_duplicates/T02_cat_empty_kernel.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/review_20261206/archived_duplicates/T02_cat_empty_kernel.md",
+      "original_sha256": "6c11b6ffee59f000fbe9f495ced0b92b75fdf842a991f0c77ecbd6b2f131701f",
+      "previous_group": "duplicate",
+      "latest_observation": "runtime_matches_eager",
+      "exact_replays": [
+        {
+          "case": "T02",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "RuntimeError: Memory verification failed with the following errors:",
+            "    Variable `T_concat_intermediate` refers to GPU memory, but is accessed outside a GPU kernel scope."
+          ],
+          "gpu": "12",
+          "exitcode": 0,
+          "seconds": 11.239,
+          "code_sha256": "7512db535d29618ab0fe6ed31cc1f4e9d44c654c2afad22305f0eb45d121e116",
+          "missing": [
+            "RuntimeError: Memory verification failed with the following errors:",
+            "    Variable `T_concat_intermediate` refers to GPU memory, but is accessed outside a GPU kernel scope."
+          ],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:59:10.651237+08:00"
+        },
+        {
+          "case": "T02",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "RuntimeError: Memory verification failed with the following errors:",
+            "    Variable `T_concat_intermediate` refers to GPU memory, but is accessed outside a GPU kernel scope."
+          ],
+          "gpu": "15",
+          "exitcode": 0,
+          "seconds": 12.943,
+          "code_sha256": "7512db535d29618ab0fe6ed31cc1f4e9d44c654c2afad22305f0eb45d121e116",
+          "missing": [
+            "RuntimeError: Memory verification failed with the following errors:",
+            "    Variable `T_concat_intermediate` refers to GPU memory, but is accessed outside a GPU kernel scope."
+          ],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:59:23.818893+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "14"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{}"
+      ],
+      "imported_types": [
+        "T.Tuple(R.Tensor((1,), dtype=\"float32\"))"
+      ],
+      "errors": [],
+      "runtime_matches": [
+        {
+          "kind": "runtime_ok",
+          "outputs": [
+            {
+              "expected_shape": [
+                1
+              ],
+              "actual_shape": [
+                1
+              ],
+              "expected_dtype": "torch.float32",
+              "actual_dtype": "float32"
+            }
+          ],
+          "rtol": 0.002,
+          "atol": 0.002
+        }
+      ],
+      "controls": [],
+      "output_excerpt": []
+    },
+    {
+      "id": "T38",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261206/archived_duplicates/T38_empty_gather.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/review_20261206/archived_duplicates/T38_empty_gather.md",
+      "original_sha256": "a9f2ced4283ea97f7cf65cd3801e50fd39ace21de86f9e8ae238e3be89dbc8d6",
+      "previous_group": "duplicate",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "T38",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "RuntimeError: Check failed: indices_dim_i >= 1 (0 vs. 1) :"
+          ],
+          "gpu": "13",
+          "exitcode": 0,
+          "seconds": 12.744,
+          "code_sha256": "bd7ada9a4304e3348c3762fe346684e43a250fefdb45531cfeb75cf2237e2124",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:59:17.014247+08:00"
+        },
+        {
+          "case": "T38",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "RuntimeError: Check failed: indices_dim_i >= 1 (0 vs. 1) :"
+          ],
+          "gpu": "12",
+          "exitcode": 0,
+          "seconds": 12.542,
+          "code_sha256": "bd7ada9a4304e3348c3762fe346684e43a250fefdb45531cfeb75cf2237e2124",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:59:23.194740+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "15"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              0,
+              2
+            ],
+            "dtype": "torch.int8",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{}"
+      ],
+      "imported_types": [
+        "T.Tuple(R.Tensor((0, 2), dtype=\"int8\"))"
+      ],
+      "errors": [
+        {
+          "kind": "compile_error",
+          "type": "RuntimeError",
+          "message": "Check failed: indices_dim_i >= 1 (0 vs. 1) : "
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [],
+      "output_excerpt": [
+        "RuntimeError: Check failed: indices_dim_i >= 1 (0 vs. 1) : "
+      ]
+    },
+    {
+      "id": "F02",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261206/capability_requests/F02_repeat_symbolic.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/review_20261206/capability_requests/F02_repeat_symbolic.md",
+      "original_sha256": "80f27c0925504225e7be7d431acacabcf6a2ed330b99c093c553eab50680b48f",
+      "previous_group": "capability_request",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "F02",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "TypeError: Cannot convert from type `Array[index 0: prim.FloorDiv]` to `Array<int>`"
+          ],
+          "gpu": "14",
+          "exitcode": 0,
+          "seconds": 12.092,
+          "code_sha256": "4fb86991cbf7e47a00e3a306eb9097ac714b1a22058b8976a4c53d4351d26abd",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:59:37.292288+08:00"
+        },
+        {
+          "case": "F02",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "TypeError: Cannot convert from type `Array[index 0: prim.FloorDiv]` to `Array<int>`"
+          ],
+          "gpu": "13",
+          "exitcode": 0,
+          "seconds": 11.891,
+          "code_sha256": "4fb86991cbf7e47a00e3a306eb9097ac714b1a22058b8976a4c53d4351d26abd",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:59:28.907312+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "12"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              7
+            ],
+            "dtype": "torch.float32",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{s77: VR[2, int_oo]}"
+      ],
+      "imported_types": [],
+      "errors": [
+        {
+          "kind": "import_error",
+          "type": "TypeError",
+          "message": "Cannot convert from type `Array[index 0: prim.FloorDiv]` to `Array<int>`"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [],
+      "output_excerpt": [
+        "TypeError: Cannot convert from type `Array[index 0: prim.FloorDiv]` to `Array<int>`"
+      ]
+    },
+    {
+      "id": "T12c",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261206/capability_requests/T12c_sym_groups.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/review_20261206/capability_requests/T12c_sym_groups.md",
+      "original_sha256": "3fd53097426baff1a2933c277c0f41bbac0f8c9ef887ca15c71a5151adef41bf",
+      "previous_group": "capability_request",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "T12c",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "ValueError: Cannot use and / or / not operator to Expr, hint: use tvm_tirx.ir.prim.all / tvm_tirx.ir.prim.any, if it is None checking, use node is not None"
+          ],
+          "gpu": "15",
+          "exitcode": 0,
+          "seconds": 12.192,
+          "code_sha256": "ffc9ffee67624b68260a8e6e2a563a5bf483e3ada1e03d936b9fa82bdf7bf689",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:59:48.056065+08:00"
+        },
+        {
+          "case": "T12c",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "ValueError: Cannot use and / or / not operator to Expr, hint: use tvm_tirx.ir.prim.all / tvm_tirx.ir.prim.any, if it is None checking, use node is not None"
+          ],
+          "gpu": "14",
+          "exitcode": 0,
+          "seconds": 11.791,
+          "code_sha256": "ffc9ffee67624b68260a8e6e2a563a5bf483e3ada1e03d936b9fa82bdf7bf689",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:59:49.084067+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "13"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              2,
+              8,
+              24,
+              24
+            ],
+            "dtype": "torch.float32",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{s77: VR[2, int_oo], s27: VR[2, 8], s53: VR[2, int_oo], s0: VR[2, int_oo]}"
+      ],
+      "imported_types": [],
+      "errors": [
+        {
+          "kind": "import_error",
+          "type": "ValueError",
+          "message": "Cannot use and / or / not operator to Expr, hint: use tvm_tirx.ir.prim.all / tvm_tirx.ir.prim.any, if it is None checking, use node is not None"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [
+        {
+          "name": "variable_channels_r1",
+          "receipt": {
+            "case": "T12c",
+            "mode": "variable_channels",
+            "repeat": 1,
+            "expected": [],
+            "gpu": "13",
+            "exitcode": 0,
+            "seconds": 12.045,
+            "code_sha256": "943c802566f055a436b0d5eddca4b4464287d9a08254a929fc0aa3f571715369",
+            "missing": [],
+            "kinds": [
+              "environment",
+              "eager_ok",
+              "export_ok",
+              "import_error",
+              "snippet_complete",
+              "worker_complete"
+            ],
+            "completed_at": "2026-12-15T01:01:46.751987+08:00"
+          },
+          "errors": [
+            {
+              "kind": "import_error",
+              "type": "ValueError",
+              "message": "Cannot use and / or / not operator to Expr, hint: use tvm_tirx.ir.prim.all / tvm_tirx.ir.prim.any, if it is None checking, use node is not None"
+            }
+          ],
+          "runtime_ok": false,
+          "eager_ok": true,
+          "export_ok": true
+        }
+      ],
+      "output_excerpt": [
+        "ValueError: Cannot use and / or / not operator to Expr, hint: use tvm_tirx.ir.prim.all / tvm_tirx.ir.prim.any, if it is None checking, use node is not None"
+      ]
+    },
+    {
+      "id": "T14",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261206/known_variants/T14_fp16_hyperbolic.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/review_20261206/known_variants/T14_fp16_hyperbolic.md",
+      "original_sha256": "ec717371ad9c3b3eaa603ff55549da8d7c62a6b3329c6663c1da5425b70251d1",
+      "previous_group": "known_variant",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "T14",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "RuntimeError: NVRTC compilation failed:",
+            "tvm_kernels.cu(151): error: identifier \"hsinh\" is undefined",
+            "      compute_ptr[((int)threadIdx.x)] = hsinh(x_ptr[((int)threadIdx.x)]);"
+          ],
+          "gpu": "12",
+          "exitcode": 0,
+          "seconds": 12.142,
+          "code_sha256": "3291cd9475f5725096c29559a12ce96fe9e844fcb3e8a0e82a9db85cd407f62f",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:59:47.371042+08:00"
+        },
+        {
+          "case": "T14",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "RuntimeError: NVRTC compilation failed:",
+            "tvm_kernels.cu(151): error: identifier \"hsinh\" is undefined",
+            "      compute_ptr[((int)threadIdx.x)] = hsinh(x_ptr[((int)threadIdx.x)]);"
+          ],
+          "gpu": "15",
+          "exitcode": 0,
+          "seconds": 12.842,
+          "code_sha256": "3291cd9475f5725096c29559a12ce96fe9e844fcb3e8a0e82a9db85cd407f62f",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T01:00:00.899360+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "14"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              2,
+              2
+            ],
+            "dtype": "torch.float16",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{}"
+      ],
+      "imported_types": [
+        "T.Tuple(R.Tensor((2, 2), dtype=\"float16\"))"
+      ],
+      "errors": [
+        {
+          "kind": "compile_error",
+          "type": "RuntimeError",
+          "message": "NVRTC compilation failed:\ntvm_kernels.cu(151): error: identifier \"hsinh\" is undefined\n      compute_ptr[((int)threadIdx.x)] = hsinh(x_ptr[((int)threadIdx.x)]);\n                                        ^\n\ntvm_kernels.cu(76): warning #177-D: function \"__pack_half2\" was declared but never referenced\n  __pack_half2(const half x, const half y) {\n  ^\n\nRemark: The warnings can be suppressed with \"-diag-suppress <warning-number>\"\n\ntvm_kernels.cu(102): warning #177-D: function \"hpow\" was declared but never referenced\n  CUDA_UNSUPPORTED_HALF_MATH_BINARY(hpow, powf)\n  ^\n\ntvm_kernels.cu(106): warning #177-D: function \"htan\" was declared but never referenced\n  CUDA_UNSUPPORTED_HALF_MATH_UNARY(htan, tanf)\n  ^\n\ntvm_kernels.cu(107): warning #177-D: function \"hatan\" was declared but never referenced\n  CUDA_UNSUPPORTED_HALF_MATH_UNARY(hatan, atanf)\n  ^\n\ntvm_kernels.cu(108): warning #177-D: function \"herf\" was declared but never referenced\n  CUDA_UNSUPPORTED_HALF_MATH_UNARY(herf, erf)\n  ^\n\n1 error detected in the compilation of \"tvm_kernels.cu\".\n\u0000"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [],
+      "output_excerpt": [
+        "RuntimeError: NVRTC compilation failed:",
+        "tvm_kernels.cu(151): error: identifier \"hsinh\" is undefined"
+      ]
+    },
+    {
+      "id": "T18",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261206/known_variants/T18_divzero_const.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/review_20261206/known_variants/T18_divzero_const.md",
+      "original_sha256": "0e89f227f7c85d1be8c51cc28b57ff739802355117a3d894a437510034b6c4cc",
+      "previous_group": "known_variant",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "T18",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "RuntimeError: Check failed: fb->value != 0 (0 vs. 0) : Divide by zero"
+          ],
+          "gpu": "13",
+          "exitcode": 0,
+          "seconds": 17.453,
+          "code_sha256": "430e63220c08dbf4adb71b2f814c1f2934db16969480593c95e685ffee458a5b",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T00:59:58.554353+08:00"
+        },
+        {
+          "case": "T18",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "RuntimeError: Check failed: fb->value != 0 (0 vs. 0) : Divide by zero"
+          ],
+          "gpu": "12",
+          "exitcode": 0,
+          "seconds": 15.849,
+          "code_sha256": "430e63220c08dbf4adb71b2f814c1f2934db16969480593c95e685ffee458a5b",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T01:00:03.221850+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "15"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [],
+            "dtype": "torch.float32",
+            "device": "cuda:0"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{}"
+      ],
+      "imported_types": [
+        "T.Tuple(R.Tensor((), dtype=\"float32\"))"
+      ],
+      "errors": [
+        {
+          "kind": "compile_error",
+          "type": "RuntimeError",
+          "message": "Check failed: fb->value != 0 (0 vs. 0) : Divide by zero"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [],
+      "output_excerpt": [
+        "RuntimeError: Check failed: fb->value != 0 (0 vs. 0) : Divide by zero"
+      ]
+    },
+    {
+      "id": "T24",
+      "source": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261206/known_variants/T24_shape_slot_order.md",
+      "snapshot": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261215/originals/review_20261206/known_variants/T24_shape_slot_order.md",
+      "original_sha256": "d69357a462d229aecee4c2ac3ffdafa0280f50399d0e5dc93b45b2e3c25cbcaf",
+      "previous_group": "known_variant",
+      "latest_observation": "failure",
+      "exact_replays": [
+        {
+          "case": "T24",
+          "mode": "exact",
+          "repeat": 1,
+          "expected": [
+            "RuntimeError: Check failed: (slot->value_computed) is false: PrimExpr _local_scalar_dense_dim in function Module.main has not been computed"
+          ],
+          "gpu": "14",
+          "exitcode": 0,
+          "seconds": 13.295,
+          "code_sha256": "b714b9f256d9bb7ba26eda52b2ca7b3729414be7f660f8368943404a8e27af0e",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T01:00:16.239162+08:00"
+        },
+        {
+          "case": "T24",
+          "mode": "exact",
+          "repeat": 2,
+          "expected": [
+            "RuntimeError: Check failed: (slot->value_computed) is false: PrimExpr _local_scalar_dense_dim in function Module.main has not been computed"
+          ],
+          "gpu": "13",
+          "exitcode": 0,
+          "seconds": 14.547,
+          "code_sha256": "b714b9f256d9bb7ba26eda52b2ca7b3729414be7f660f8368943404a8e27af0e",
+          "missing": [],
+          "kinds": [
+            "environment",
+            "snippet_complete",
+            "worker_complete"
+          ],
+          "completed_at": "2026-12-15T01:00:13.119382+08:00"
+        }
+      ],
+      "environment": {
+        "kind": "environment",
+        "torch_version": "2.16.0.dev20261125+cu132",
+        "torch_file": "/data1/tzh/conda-envs/main_eval_cu132_1125/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_commit": "823c872fd535d181d5431fb54c38110b32459776",
+        "torch_cuda": "13.2",
+        "tvm_version": "0.28.dev0",
+        "tvm_file": "/data1/tzh/tvm_issue_latest_20261215/source/python/tvm/__init__.py",
+        "tirx_file": "/data1/tzh/tvm_issue_latest_20261215/source/3rdparty/tvm-tirx/python/tvm_tirx/__init__.py",
+        "ffi_file": "/data1/tzh/tvm_issue_latest_20261215/python_deps/tvm_ffi/__init__.py",
+        "libraries": [
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_compiler.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_ffi_testing.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_cuda.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_runtime_extra.so",
+          "/data1/tzh/tvm_issue_latest_20261215/build/lib/libtvm_tirx_compiler.so"
+        ],
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "gpu": "Tesla T4",
+        "gpu_index": "12"
+      },
+      "eager_outputs": [
+        [
+          {
+            "shape": [
+              11
+            ],
+            "dtype": "torch.int64",
+            "device": "cpu"
+          }
+        ]
+      ],
+      "export_constraints": [
+        "{u0: VR[-int_oo, int_oo]}"
+      ],
+      "imported_types": [
+        "T.Tuple(R.Tensor((11,), dtype=\"int64\"))"
+      ],
+      "errors": [
+        {
+          "kind": "compile_error",
+          "type": "RuntimeError",
+          "message": "Check failed: (slot->value_computed) is false: PrimExpr _local_scalar_dense_dim in function Module.main has not been computed"
+        }
+      ],
+      "runtime_matches": [],
+      "controls": [],
+      "output_excerpt": [
+        "RuntimeError: Check failed: (slot->value_computed) is false: PrimExpr _local_scalar_dense_dim in function Module.main has not been computed"
+      ]
+    }
+  ],
+  "case_count": 36,
+  "exact_replay_count": 72,
+  "control_count": 27
+}

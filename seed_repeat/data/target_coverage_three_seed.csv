@@ -1,0 +1,10 @@
+component,method,final_seeds,line_mean_pct,line_sd_pp,branch_mean_pct,branch_sd_pp
+TorchInductor CUDA backend scheduling,TorchFuzz,3,46.0639,0.1342,32.5457,0.1356
+TorchInductor CUDA backend scheduling,Ours,3,51.3292,0.5623,37.4262,0.5862
+TorchInductor CUDA backend scheduling,OATest,3,46.6426,0.3028,32.7286,0.0244
+TorchInductor CUDA backend scheduling,w/o structure,3,46.8546,0.2382,33.3193,0.0974
+TorchInductor CUDA backend scheduling,w/o conditions,3,50.7792,0.7417,36.7792,0.7898
+TorchInductor CUDA backend scheduling,w/o feedback,3,51.673,0.2237,37.7637,0.2233
+TVM CUDA default Relax transforms,TorchFuzz,3,60.407,0.0158,24.8684,0.0057
+TVM CUDA default Relax transforms,Ours,3,61.8305,0.176,26.1256,0.1845
+TVM CUDA default Relax transforms,OATest,0,,,,

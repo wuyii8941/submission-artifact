@@ -1,0 +1,14 @@
+{
+ "case_id": "518",
+ "source_sha256": "026c2872dc0a6d5ec0d09a8416a397c3e65811f1f3093e5988dd4682bb544ecf",
+ "root_id": "F30_const_device_hash",
+ "baseline": "/data1/tzh/new_experiments/seed_repeat_20261206/analysis/f30_seed_controls_20261211/tvm_C_s173173_518_unchanged.json",
+ "host_constants_only": "/data1/tzh/new_experiments/seed_repeat_20261206/analysis/f30_seed_controls_20261211/tvm_C_s173173_518_host_constant.json",
+ "method": "/data1/tzh/new_experiments/seed_repeat_20261206/analysis/f30_seed_controls_20261211/paired.py",
+ "minimum": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261206/declared/F30/diagnosis_intervention",
+ "archived_rounds": [
+  "round1.jsonl",
+  "round2.jsonl"
+ ],
+ "changed": "Only the imported CUDA tensor constants were copied to CPU; program inputs and target remained on CUDA."
+}

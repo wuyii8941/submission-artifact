@@ -1,0 +1,5 @@
+arm,method,final_seeds,src_line_mean,src_line_sd,src_branch_mean,src_branch_sd,include_line_mean,include_line_sd,include_branch_mean,include_branch_sd,target_line_mean,target_line_sd,target_branch_mean,target_branch_sd,relax_line_mean,relax_line_sd,relax_branch_mean,relax_branch_sd
+A,TorchFuzz,3,27.4433,0.0551,10.03,0.0361,12.5367,0.0058,3.16,0.0,60.407,0.0158,24.8683,0.0057,27.3883,0.0053,10.76,0.002
+B,LLM+TorchFuzz,3,28.7667,0.5096,10.8767,0.3535,15.31,0.6609,4.1167,0.2574,61.0457,0.2371,25.5562,0.1495,27.8967,0.0796,11.1929,0.0526
+C,Ours,3,29.68,0.08,11.5167,0.0603,15.9967,0.1069,4.4033,0.0321,61.8305,0.176,26.1256,0.1845,28.35,0.0562,11.4962,0.0617
+D,Ours+LLM,3,29.61,0.2042,11.5433,0.1021,16.02,0.1539,4.4167,0.0493,61.5932,0.1974,26.1289,0.1065,28.1387,0.1425,11.4244,0.0729

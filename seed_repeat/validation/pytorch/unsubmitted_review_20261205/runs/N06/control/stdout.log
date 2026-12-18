@@ -1,0 +1,2 @@
+a 9 eager -1 compiled(dynamic) -1 | floor(a/-16) = -1 , fmod(that, 6) = -1.0
+a 20 eager -2 compiled(dynamic) -2 | floor(a/-16) = -2 , fmod(that, 6) = -2.0

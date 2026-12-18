@@ -1,0 +1,66 @@
+Traceback (most recent call last):
+  File "/data1/tzh/new_experiments/main_eval_v1/analysis/rootcause/draft_audit_20261204/unsubmitted_review_20261205/runs/M60/positive/example.py", line 11, in <module>
+    print("compiled", [t.shape for t in torch.compile(f, fullgraph=True)(x, other)])
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1381, in compile_wrapper
+    raise e.remove_dynamo_frames() from None
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 1389, in _compile_fx_inner
+    raise InductorError(e, currentframe()).with_traceback(
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 1366, in _compile_fx_inner
+    mb_compiled_graph = fx_codegen_and_compile(
+                        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 2228, in fx_codegen_and_compile
+    return scheme.codegen_and_compile(gm, example_inputs, inputs_to_check, graph_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 1971, in codegen_and_compile
+    compiled_module = graph.compile_to_module()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/graph.py", line 3173, in compile_to_module
+    return self._compile_to_module()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/graph.py", line 3179, in _compile_to_module
+    self.codegen_with_cpp_wrapper() if self.cpp_wrapper else self.codegen()
+                                                             ^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/graph.py", line 3111, in codegen
+    self._update_scheduler()
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/graph.py", line 3105, in _update_scheduler
+    self.scheduler = Scheduler(self.operations)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/scheduler.py", line 6266, in __init__
+    self._init(nodes)
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/scheduler.py", line 6392, in _init
+    self.nodes = self.fuse_nodes(self.nodes)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/scheduler.py", line 7452, in fuse_nodes
+    nodes = self.fuse_nodes_once(nodes, is_reorder_round=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/scheduler.py", line 8820, in fuse_nodes_once
+    possible_fusions = self.get_possible_fusions(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/scheduler.py", line 9470, in get_possible_fusions
+    check_all_pairs(node_grouping)
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/scheduler.py", line 9450, in check_all_pairs
+    if self.can_fuse(node1, node2, is_reorder_round, check_cycle=False):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/scheduler.py", line 10931, in can_fuse
+    can_fuse = self._can_fuse_impl(
+               ^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/scheduler.py", line 10978, in _can_fuse_impl
+    return self._can_fuse(
+           ^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/scheduler.py", line 11245, in _can_fuse
+    append = node1._plan_fusion_with(node2)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/scheduler.py", line 4983, in _plan_fusion_with
+    append = self._plan_append(other)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/scheduler.py", line 5020, in _plan_append
+    plan = NestedReduction.plan_from_topology(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/scheduler.py", line 2426, in plan_from_topology
+    _, (grouped_numel, grouped_rnumel) = grouped_node.group
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch._inductor.exc.InductorError: ValueError: not enough values to unpack (expected 2, got 1)
+
+Set TORCHDYNAMO_VERBOSE=1 for the full Dynamo stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+

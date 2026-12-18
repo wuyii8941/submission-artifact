@@ -1,0 +1,144 @@
+/data1/tzh/new_experiments/main_eval_v1/analysis/rootcause/draft_audit_20261204/unsubmitted_review_20261205/runs/M47/positive/example.py:2: UserWarning: var(): degrees of freedom is <= 0. Correction should be strictly less than the reduction factor (input numel divided by output numel). (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/ReduceOps.cpp:1940.)
+  def f(x): return torch.var(x, dim=1, correction=2)
+/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/autograd/graph.py:1113: UserWarning: Error detected in VarBackward0. Traceback of forward call that caused the error:
+  File "/data1/tzh/new_experiments/main_eval_v1/analysis/rootcause/draft_audit_20261204/unsubmitted_review_20261205/runs/M47/positive/example.py", line 2, in f
+    def f(x): return torch.var(x, dim=1, correction=2)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_anomaly_mode.cpp:108.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+Traceback (most recent call last):
+  File "/data1/tzh/new_experiments/main_eval_v1/analysis/rootcause/draft_audit_20261204/unsubmitted_review_20261205/runs/M47/positive/example.py", line 6, in <module>
+    print("compiled", torch.compile(f, dynamic=True, fullgraph=True)(x).tolist())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1381, in compile_wrapper
+    raise e.remove_dynamo_frames() from None
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_dynamo/output_graph.py", line 3628, in _call_user_compiler
+    raise BackendCompilerFailed(
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_dynamo/output_graph.py", line 3596, in _call_user_compiler
+    compiled_fn = compiler_fn(gm, example_inputs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_dynamo/repro/after_dynamo.py", line 163, in __call__
+    compiled_gm = compiler_fn(gm, example_inputs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/__init__.py", line 2978, in __call__
+    return compile_fx(
+           ^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 3303, in compile_fx
+    return _maybe_wrap_and_compile_fx_main(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 3387, in _maybe_wrap_and_compile_fx_main
+    return _compile_fx_main(
+           ^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 3596, in _compile_fx_main
+    return dynamo_common.aot_autograd(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_dynamo/backends/common.py", line 156, in __call__
+    cg = aot_module_simplified(
+         ^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_functorch/aot_autograd.py", line 1252, in aot_module_simplified
+    aot_graph_capture = aot_stage1_graph_capture(aot_state, functional_call)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 259, in aot_stage1_graph_capture
+    ) = aot_dispatch_autograd_graph(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/graph_capture.py", line 540, in aot_dispatch_autograd_graph
+    fx_g, saved_updated_joint_inputs = _create_graph_and_save_traced_inputs(
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/graph_capture.py", line 283, in _create_graph_and_save_traced_inputs
+    _create_graph(fn_to_trace, flat_args, flat_args_descs, aot_config=aot_config),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/graph_capture.py", line 134, in _create_graph
+    fx_g = make_fx(
+           ^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/fx/experimental/proxy_tensor.py", line 3581, in wrapped
+    return make_fx_tracer.trace(f, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/fx/experimental/proxy_tensor.py", line 3457, in trace
+    return self._trace_inner(f, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/fx/experimental/proxy_tensor.py", line 3407, in _trace_inner
+    t = dispatch_trace(
+        ^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1653, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/fx/experimental/proxy_tensor.py", line 1981, in dispatch_trace
+    graph = tracer.trace(root, concrete_args)  # type: ignore[arg-type]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1653, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/fx/_symbolic_trace.py", line 976, in trace
+    (self.create_arg(fn(*args)),),
+                     ^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/fx/_symbolic_trace.py", line 799, in flatten_fn
+    tree_out = root_fn(*tree_args)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/fx/experimental/proxy_tensor.py", line 2070, in wrapped
+    out = f(*tensors)  # type:ignore[call-arg]
+          ^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/graph_capture.py", line 115, in inner_f
+    out, out_descs = call_and_expect_output_descs(f, args)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/utils.py", line 870, in call_and_expect_output_descs
+    outs_pair = fn(*args)
+                ^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/graph_capture_wrappers.py", line 1237, in inner_fn
+    outs, outs_descs = call_and_expect_output_descs(fn, args)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/utils.py", line 870, in call_and_expect_output_descs
+    outs_pair = fn(*args)
+                ^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/graph_capture_wrappers.py", line 1178, in joint_helper
+    return _functionalized_f_helper(primals, tangents)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/graph_capture_wrappers.py", line 906, in _functionalized_f_helper
+    f_outs, f_outs_descs = call_and_expect_output_descs(fn, f_args)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/utils.py", line 870, in call_and_expect_output_descs
+    outs_pair = fn(*args)
+                ^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/graph_capture_wrappers.py", line 498, in joint_helper
+    return inner_fn_with_anomaly(primals, tangents)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/graph_capture_wrappers.py", line 490, in inner_fn_with_anomaly
+    return inner_fn(primals, tangents)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/graph_capture_wrappers.py", line 454, in inner_fn
+    backward_out = torch.autograd.grad(
+                   ^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/autograd/__init__.py", line 587, in grad
+    result_tuple = handle_torch_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/overrides.py", line 1876, in handle_torch_function
+    result = mode.__torch_function__(public_api, types, args, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/fx/experimental/proxy_tensor.py", line 2132, in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/autograd/__init__.py", line 645, in grad
+    result = _engine_run_backward(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/autograd/graph.py", line 1113, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/fx/experimental/sym_node.py", line 522, in truediv
+    return self.float_truediv(other)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/fx/experimental/sym_node.py", line 413, in float_truediv
+    return self._float_truediv(other)  # type: ignore[attr-defined]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/fx/experimental/sym_node.py", line 1470, in wrapper
+    result = fn(self, other)
+             ^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/fx/experimental/sym_node.py", line 1521, in binary_magic_impl
+    out_hint = op(self.hint, other.hint)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+torch._dynamo.exc.BackendCompilerFailed: backend='inductor' raised:
+ZeroDivisionError: float division by zero
+
+Set TORCHDYNAMO_VERBOSE=1 for the full Dynamo stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+

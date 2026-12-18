@@ -18,6 +18,9 @@ main_eval_v1/       PyTorch campaign: six arms x 100k programs, root-cause
                     analysis and component ablation (see main_eval_v1/README.md)
 tvm_port/           TVM 10k campaign: torch.export -> Relax frontend -> CUDA
                     compile, coverage and root-cause analysis (see tvm_port/README.md)
+seed_repeat/        Seeds 173173 and 941941 results for PyTorch and TVM (next to
+                    seed 2026), coverage/K2 tables and validation experiments
+                    (see seed_repeat/README.md)
 data/
   confirmed_bugs/   Minimized reproducers for the 86 confirmed bugs reported
                     in the paper, grouped by stack (pytorch, tensorflow,

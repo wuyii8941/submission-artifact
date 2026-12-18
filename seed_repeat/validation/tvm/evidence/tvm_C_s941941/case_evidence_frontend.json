@@ -1,0 +1,574 @@
+{
+ "reference": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261210",
+ "mechanisms": {
+  "F13": "F13_gather_axis",
+  "F15": "F15_int_cast",
+  "F16": "F16_strides",
+  "F45": "F45_slice_scatter_dtype",
+  "T35": "T35_clamp_tensor_bounds"
+ },
+ "cases": {
+  "46": {
+   "case": "F15",
+   "root_id": "F15_int_cast",
+   "frames": [
+    [
+     "exported_program_translator.py",
+     "208",
+     "_batch_norm_legit_no_training",
+     "return self._batch_norm(node, training=False, return_tuple=False)"
+    ],
+    [
+     "exported_program_translator.py",
+     "138",
+     "_batch_norm",
+     "channel = int(self.shape_of(x)[1])"
+    ]
+   ],
+   "error": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+   "seed": 941945,
+   "mode": "dynamic",
+   "value_kind": "native",
+   "base_sha256": "e222e1277ee6d17d5d3f0e35d4537ac31e19784140fb6c4712db73a06af51e06",
+   "source_sha256": "e222e1277ee6d17d5d3f0e35d4537ac31e19784140fb6c4712db73a06af51e06",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "97": {
+   "case": "F15",
+   "root_id": "F15_int_cast",
+   "frames": [
+    [
+     "exported_program_translator.py",
+     "208",
+     "_batch_norm_legit_no_training",
+     "return self._batch_norm(node, training=False, return_tuple=False)"
+    ],
+    [
+     "exported_program_translator.py",
+     "138",
+     "_batch_norm",
+     "channel = int(self.shape_of(x)[1])"
+    ]
+   ],
+   "error": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+   "seed": 941945,
+   "mode": "dynamic",
+   "value_kind": "native",
+   "base_sha256": "3c4c7f87b07226ef25686138a50ce5bf2848bf3a4bf5e3d69d774275a307b36d",
+   "source_sha256": "3c4c7f87b07226ef25686138a50ce5bf2848bf3a4bf5e3d69d774275a307b36d",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "244": {
+   "case": "F15",
+   "root_id": "F15_int_cast",
+   "frames": [
+    [
+     "exported_program_translator.py",
+     "208",
+     "_batch_norm_legit_no_training",
+     "return self._batch_norm(node, training=False, return_tuple=False)"
+    ],
+    [
+     "exported_program_translator.py",
+     "138",
+     "_batch_norm",
+     "channel = int(self.shape_of(x)[1])"
+    ]
+   ],
+   "error": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+   "seed": 941945,
+   "mode": "dynamic",
+   "value_kind": "integer",
+   "base_sha256": "427c26711bd0cc24e596248a054d94c0f0d6455125182fc7fdc63165f9bb7f2b",
+   "source_sha256": "b0dbe39bca39c3f4fc368ee8775c3ac02795e40d8ee074ed58610eaa59414431",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "351": {
+   "case": "F15",
+   "root_id": "F15_int_cast",
+   "frames": [
+    [
+     "exported_program_translator.py",
+     "208",
+     "_batch_norm_legit_no_training",
+     "return self._batch_norm(node, training=False, return_tuple=False)"
+    ],
+    [
+     "exported_program_translator.py",
+     "138",
+     "_batch_norm",
+     "channel = int(self.shape_of(x)[1])"
+    ]
+   ],
+   "error": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+   "seed": 941945,
+   "mode": "dynamic",
+   "value_kind": "special",
+   "base_sha256": "cce65dbf0d0989ff48c5546606469f75964872fed9cde7b46694db64f4acec77",
+   "source_sha256": "fc93f940c29d1ef16fd0aa85db3d504782708da6bfa1d209f7be72d31132d2d1",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "449": {
+   "case": "F15",
+   "root_id": "F15_int_cast",
+   "frames": [
+    [
+     "exported_program_translator.py",
+     "208",
+     "_batch_norm_legit_no_training",
+     "return self._batch_norm(node, training=False, return_tuple=False)"
+    ],
+    [
+     "exported_program_translator.py",
+     "138",
+     "_batch_norm",
+     "channel = int(self.shape_of(x)[1])"
+    ]
+   ],
+   "error": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+   "seed": 941945,
+   "mode": "dynamic",
+   "value_kind": "native",
+   "base_sha256": "ad83bda9156065a99d3941a012e5f5ec56869bada83a962fc20ebaba93e81c32",
+   "source_sha256": "ad83bda9156065a99d3941a012e5f5ec56869bada83a962fc20ebaba93e81c32",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "749": {
+   "case": "T35",
+   "root_id": "T35_clamp_tensor_bounds",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "400",
+     "_clamp",
+     "a_max = self.block_builder.emit(relax.op.broadcast_to(a_max, self.shape_of(x)))"
+    ]
+   ],
+   "error": "ValueError: broadcast_to expects the input tensor shape is broadcastable to the target shape. The target shape at dim 2 is T.int64(1) while the input tensor shape at dim 1 is T.int64(4), which are not equal.",
+   "seed": 942306,
+   "mode": "static",
+   "value_kind": "native",
+   "base_sha256": "55698240bc65c0370687444251b44c99c3af463b1eaa05f699d42bc6b7714024",
+   "source_sha256": "55698240bc65c0370687444251b44c99c3af463b1eaa05f699d42bc6b7714024",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "994": {
+   "case": "F15",
+   "root_id": "F15_int_cast",
+   "frames": [
+    [
+     "exported_program_translator.py",
+     "208",
+     "_batch_norm_legit_no_training",
+     "return self._batch_norm(node, training=False, return_tuple=False)"
+    ],
+    [
+     "exported_program_translator.py",
+     "138",
+     "_batch_norm",
+     "channel = int(self.shape_of(x)[1])"
+    ]
+   ],
+   "error": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+   "seed": 941945,
+   "mode": "dynamic",
+   "value_kind": "integer",
+   "base_sha256": "efffe16c0b58e6da1ad30421e2a8b5103315540412fb044943891651e5a20819",
+   "source_sha256": "5d009f4cf444653affa480f9d03063605ddbc5078076f25c95e5dbc4c4729873",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "1012": {
+   "case": "F15",
+   "root_id": "F15_int_cast",
+   "frames": [
+    [
+     "exported_program_translator.py",
+     "208",
+     "_batch_norm_legit_no_training",
+     "return self._batch_norm(node, training=False, return_tuple=False)"
+    ],
+    [
+     "exported_program_translator.py",
+     "138",
+     "_batch_norm",
+     "channel = int(self.shape_of(x)[1])"
+    ]
+   ],
+   "error": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+   "seed": 942360,
+   "mode": "dynamic",
+   "value_kind": "native",
+   "base_sha256": "a35b2330ae7df32f7d0d1c802fcc349292d5fdb6430a5b5fde00ff033be156ad",
+   "source_sha256": "a35b2330ae7df32f7d0d1c802fcc349292d5fdb6430a5b5fde00ff033be156ad",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "1075": {
+   "case": "F15",
+   "root_id": "F15_int_cast",
+   "frames": [
+    [
+     "exported_program_translator.py",
+     "208",
+     "_batch_norm_legit_no_training",
+     "return self._batch_norm(node, training=False, return_tuple=False)"
+    ],
+    [
+     "exported_program_translator.py",
+     "138",
+     "_batch_norm",
+     "channel = int(self.shape_of(x)[1])"
+    ]
+   ],
+   "error": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+   "seed": 942382,
+   "mode": "dynamic",
+   "value_kind": "near_integer",
+   "base_sha256": "7516cd6f420eb83cdccfe36af4496617a5e733459457919da04511d9a5aa514e",
+   "source_sha256": "c31dbdc2f8f12a9c9b0d48f4ccac02f3f1dfc5322083096969964520a4e70c2a",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "1395": {
+   "case": "F15",
+   "root_id": "F15_int_cast",
+   "frames": [
+    [
+     "exported_program_translator.py",
+     "208",
+     "_batch_norm_legit_no_training",
+     "return self._batch_norm(node, training=False, return_tuple=False)"
+    ],
+    [
+     "exported_program_translator.py",
+     "138",
+     "_batch_norm",
+     "channel = int(self.shape_of(x)[1])"
+    ]
+   ],
+   "error": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+   "seed": 941945,
+   "mode": "dynamic",
+   "value_kind": "native",
+   "base_sha256": "e79c7fc2d74dfd9d26974e950a22f53bc48d4f2ce5e58c7906d98193e83e1d42",
+   "source_sha256": "e79c7fc2d74dfd9d26974e950a22f53bc48d4f2ce5e58c7906d98193e83e1d42",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "1949": {
+   "case": "F15",
+   "root_id": "F15_int_cast",
+   "frames": [
+    [
+     "exported_program_translator.py",
+     "208",
+     "_batch_norm_legit_no_training",
+     "return self._batch_norm(node, training=False, return_tuple=False)"
+    ],
+    [
+     "exported_program_translator.py",
+     "138",
+     "_batch_norm",
+     "channel = int(self.shape_of(x)[1])"
+    ]
+   ],
+   "error": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+   "seed": 941945,
+   "mode": "dynamic",
+   "value_kind": "near_integer",
+   "base_sha256": "e222e1277ee6d17d5d3f0e35d4537ac31e19784140fb6c4712db73a06af51e06",
+   "source_sha256": "1a4d67107136be2e4c54f6ec966c6fab033d47b3e6f3ed5d42ad392c965e86c0",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "2879": {
+   "case": "F15",
+   "root_id": "F15_int_cast",
+   "frames": [
+    [
+     "exported_program_translator.py",
+     "208",
+     "_batch_norm_legit_no_training",
+     "return self._batch_norm(node, training=False, return_tuple=False)"
+    ],
+    [
+     "exported_program_translator.py",
+     "138",
+     "_batch_norm",
+     "channel = int(self.shape_of(x)[1])"
+    ]
+   ],
+   "error": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+   "seed": 941945,
+   "mode": "dynamic",
+   "value_kind": "native",
+   "base_sha256": "3aef29db987c7fb599e7abb2b237bd9a978f67d71391619c1af2121514e4ce9a",
+   "source_sha256": "3aef29db987c7fb599e7abb2b237bd9a978f67d71391619c1af2121514e4ce9a",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "3330": {
+   "case": "F16",
+   "root_id": "F16_strides",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "1765",
+     "_max_pool3d_with_indices",
+     "output = self._max_pool3d_impl(x, kernel_size, stride, padding, dilation, ceil_mode)"
+    ],
+    [
+     "base_fx_graph_translator.py",
+     "1696",
+     "_max_pool3d_impl",
+     "relax.op.nn.max_pool3d("
+    ]
+   ],
+   "error": "RuntimeError: strides must contain 3 values",
+   "seed": 943579,
+   "mode": "dynamic",
+   "value_kind": "native",
+   "base_sha256": "c2797166d2db27b601bd1fcc6ea9c7cc73cb92d70481cd888ee8f9f32fdf0ff6",
+   "source_sha256": "c2797166d2db27b601bd1fcc6ea9c7cc73cb92d70481cd888ee8f9f32fdf0ff6",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "3604": {
+   "case": "F15",
+   "root_id": "F15_int_cast",
+   "frames": [
+    [
+     "exported_program_translator.py",
+     "208",
+     "_batch_norm_legit_no_training",
+     "return self._batch_norm(node, training=False, return_tuple=False)"
+    ],
+    [
+     "exported_program_translator.py",
+     "138",
+     "_batch_norm",
+     "channel = int(self.shape_of(x)[1])"
+    ]
+   ],
+   "error": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+   "seed": 943725,
+   "mode": "dynamic",
+   "value_kind": "native",
+   "base_sha256": "ad1f95a237094090f6aace028fbe4b0d595823cc416999aa42632b93b9da2af4",
+   "source_sha256": "ad1f95a237094090f6aace028fbe4b0d595823cc416999aa42632b93b9da2af4",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "3890": {
+   "case": "F15",
+   "root_id": "F15_int_cast",
+   "frames": [
+    [
+     "exported_program_translator.py",
+     "208",
+     "_batch_norm_legit_no_training",
+     "return self._batch_norm(node, training=False, return_tuple=False)"
+    ],
+    [
+     "exported_program_translator.py",
+     "138",
+     "_batch_norm",
+     "channel = int(self.shape_of(x)[1])"
+    ]
+   ],
+   "error": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+   "seed": 943868,
+   "mode": "dynamic",
+   "value_kind": "integer",
+   "base_sha256": "ee6066dbab1645fbe5e66f964a401805e471098696c83e4be05d31afb2dd161f",
+   "source_sha256": "83d2fef8e527bc228749911193cf8df6c73ec62f060285790d98ce694251c321",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "5650": {
+   "case": "F13",
+   "root_id": "F13_gather_axis",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "2598",
+     "_sort",
+     "values = self.block_builder.emit(relax.op.gather_elements(x, indices, axis=dim))"
+    ]
+   ],
+   "error": "ValueError: GatherElements requires axis to be within the input dimension range [0, -1]. However, the given axis is 0",
+   "seed": 944741,
+   "mode": "dynamic",
+   "value_kind": "special",
+   "base_sha256": "1217d2f359bd834636a126a290d74e34c3e5a85a55c0492b0d20e5cb514d78a1",
+   "source_sha256": "c2adbdf63c3e827443691eb9eb3e65d38fa02869faa283bc11f1736dd083a701",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "5752": {
+   "case": "F15",
+   "root_id": "F15_int_cast",
+   "frames": [
+    [
+     "exported_program_translator.py",
+     "208",
+     "_batch_norm_legit_no_training",
+     "return self._batch_norm(node, training=False, return_tuple=False)"
+    ],
+    [
+     "exported_program_translator.py",
+     "138",
+     "_batch_norm",
+     "channel = int(self.shape_of(x)[1])"
+    ]
+   ],
+   "error": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+   "seed": 941945,
+   "mode": "dynamic",
+   "value_kind": "native",
+   "base_sha256": "c29833780d491be42a3a6c0c8c42d22f01a5de9f85633b74dce5a6700630ac01",
+   "source_sha256": "c29833780d491be42a3a6c0c8c42d22f01a5de9f85633b74dce5a6700630ac01",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "6337": {
+   "case": "F16",
+   "root_id": "F16_strides",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "1765",
+     "_max_pool3d_with_indices",
+     "output = self._max_pool3d_impl(x, kernel_size, stride, padding, dilation, ceil_mode)"
+    ],
+    [
+     "base_fx_graph_translator.py",
+     "1696",
+     "_max_pool3d_impl",
+     "relax.op.nn.max_pool3d("
+    ]
+   ],
+   "error": "RuntimeError: strides must contain 3 values",
+   "seed": 945081,
+   "mode": "static",
+   "value_kind": "special",
+   "base_sha256": "94b80022b130a15b4f3d655646d39338b2a614fcd8b4b057496c7309fd3c8729",
+   "source_sha256": "fa46a59ec1ba642c9e87d3cd3ba3ff250b5de1389b4c96c295d132cee2fd85da",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "6441": {
+   "case": "F15",
+   "root_id": "F15_int_cast",
+   "frames": [
+    [
+     "exported_program_translator.py",
+     "208",
+     "_batch_norm_legit_no_training",
+     "return self._batch_norm(node, training=False, return_tuple=False)"
+    ],
+    [
+     "exported_program_translator.py",
+     "138",
+     "_batch_norm",
+     "channel = int(self.shape_of(x)[1])"
+    ]
+   ],
+   "error": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+   "seed": 941945,
+   "mode": "dynamic",
+   "value_kind": "native",
+   "base_sha256": "fabb60db265fcf3d09f7c6d9f4bf5da136a9d6f79ebcedad9155a7e965ff33cb",
+   "source_sha256": "fabb60db265fcf3d09f7c6d9f4bf5da136a9d6f79ebcedad9155a7e965ff33cb",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "7933": {
+   "case": "T35",
+   "root_id": "T35_clamp_tensor_bounds",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "400",
+     "_clamp",
+     "a_max = self.block_builder.emit(relax.op.broadcast_to(a_max, self.shape_of(x)))"
+    ]
+   ],
+   "error": "ValueError: broadcast_to expects the input tensor shape is broadcastable to the target shape. The target shape at dim 1 is T.int64(1) while the input tensor shape at dim 0 is T.int64(5), which are not equal.",
+   "seed": 945877,
+   "mode": "static",
+   "value_kind": "near_integer",
+   "base_sha256": "b1c096cc35cbd20b0056d79b51556d05468af75e7305a90d6231a209d1f8dbc1",
+   "source_sha256": "27447c6710b07ac1bf7e11197c922a44fa419e8e754f13b3c57fcb0598fc5f04",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  }
+ }
+}

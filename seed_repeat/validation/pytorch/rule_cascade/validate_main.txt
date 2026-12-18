@@ -1,0 +1,6 @@
+===== B agree 420 / 481 unmatched 29
+ mismatch [(('rej:cancel', 'rej:prec', '', ''), 9), (('rej:lowp', 'rej:nan', '', ''), 6), (('rej:prec', 'rej:lowp', '', ''), 3), (('rej:prec', 'rej:nan', '', ''), 3), (('rej:lowp', 'rej:cancel', '', ''), 3), (('rej:intovf', 'rej:intub', '', ''), 2), (('rej:lowp', 'rej:tie', '', ''), 2), (('rej:intovf', 'rej:lowp', '', ''), 1), (('rej:prec', 'rej:cancel', '', ''), 1), (('rej:lowp', 'rej:prec', '', ''), 1), (('rej:cancel', 'rej:tie', '', ''), 1)]
+ unmatched gold [('rej:prec', 8), ('rej:cancel', 7), ('rej:lowp', 6), ('rej:nan', 3), ('M33', 1), ('M24', 1), ('rej:not22', 1), ('M51', 1), ('M22', 1)]
+===== D agree 386 / 483 unmatched 84
+ mismatch [(('rej:prec', 'rej:intovf', '', ''), 3), (('rej:lowp', 'rej:tie', '', ''), 2), (('M', 'rej:nan', 'M39', ''), 1), (('rej:prec', 'rej:nan', '', ''), 1), (('rej:eagerfail', 'rej:intovf', '', ''), 1), (('rej:invalid', 'rej:nan', '', ''), 1), (('rej:nan', 'rej:tie', '', ''), 1), (('rej:lowp', 'rej:intovf', '', ''), 1), (('rej:eagerfail', 'rej:prec', '', ''), 1), (('rej:nan', 'rej:lowp', '', ''), 1)]
+ unmatched gold [('rej:prec', 27), ('rej:nan', 12), ('M24', 7), ('rej:intovf', 7), ('rej:invalid', 5), ('rej:tie', 5), ('M03', 4), ('M04', 4), ('M06', 3), ('M64', 2), ('M51', 1), ('M45', 1), ('M54', 1), ('M33', 1), ('M49', 1)]

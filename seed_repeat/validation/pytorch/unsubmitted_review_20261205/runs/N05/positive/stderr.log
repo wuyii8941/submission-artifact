@@ -1,0 +1,46 @@
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0] Error in codegen for ComputedBuffer(name='buf0', layout=FixedLayout('cuda:0', torch.bool, size=[4, 5], stride=[5, 1]), data=Pointwise(
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]   'cuda',
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]   torch.bool,
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]   def inner_fn(index):
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]       i0, i1 = index
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]       tmp0 = ops.constant(True, torch.bool)
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]       tmp1 = ops.constant(True, torch.bool)
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]       tmp2 = ops.constant(3, torch.int16)
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]       tmp3 = ops.signbit(tmp2)
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]       tmp4 = ops.where(tmp0, tmp1, tmp3)
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]       return tmp4
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]   ,
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]   ranges=[4, 5],
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]   origin_node=where,
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]   origins=OrderedSet([where, full_default_1, full_default_2, si...,
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]   stack_traces = {,
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]     File "/data1/tzh/new_experiments/main_eval_v1/analysis/rootcause/draft_audit_20261204/unsubmitted_review_20261205/runs/N05/positive/example.py", line 4, in f,
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]       return torch.where(torch.ones_like(x, dtype=torch.bool), True, torch.signbit(s)),
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^,
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]   ,
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]   },
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]   stack_traces = {,
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]     File "/data1/tzh/new_experiments/main_eval_v1/analysis/rootcause/draft_audit_20261204/unsubmitted_review_20261205/runs/N05/positive/example.py", line 4, in f,
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]       return torch.where(torch.ones_like(x, dtype=torch.bool), True, torch.signbit(s)),
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^,
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]   ,
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]   },
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]   stack_traces = {,
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]     File "/data1/tzh/new_experiments/main_eval_v1/analysis/rootcause/draft_audit_20261204/unsubmitted_review_20261205/runs/N05/positive/example.py", line 4, in f,
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]       return torch.where(torch.ones_like(x, dtype=torch.bool), True, torch.signbit(s)),
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]                                                                      ^^^^^^^^^^^^^^^^,
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]   ,
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]   },
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]   stack_traces = {,
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]     File "/data1/tzh/new_experiments/main_eval_v1/analysis/rootcause/draft_audit_20261204/unsubmitted_review_20261205/runs/N05/positive/example.py", line 3, in f,
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]       s = torch.full((4, 3, 5), 3, dtype=torch.int16, device='cuda')[:, 0],
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^,
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]   ,
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]   },
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]   stack_traces = {,
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]     File "/data1/tzh/new_experiments/main_eval_v1/analysis/rootcause/draft_audit_20261204/unsubmitted_review_20261205/runs/N05/positive/example.py", line 3, in f,
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]       s = torch.full((4, 3, 5), 3, dtype=torch.int16, device='cuda')[:, 0],
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^,
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]   ,
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0]   }
+C1205 21:23:39.791000 2733088 torch/_inductor/scheduler.py:4426] [0/0] ), _split_size=None, _original_inner_fn=None, _original_ranges=None, _original_reduction_ranges=None, _grid_split_factor=None)

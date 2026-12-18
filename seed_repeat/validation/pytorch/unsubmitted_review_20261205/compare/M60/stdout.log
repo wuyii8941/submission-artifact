@@ -1,0 +1,5 @@
+mix_order True
+eager [torch.Size([2]), torch.Size([8, 4, 16])]
+declined layout ForeachKernelSchedulerNode ((Expr(combo_kernel),),)
+declined layout ForeachKernelSchedulerNode ((Expr(combo_kernel),),)
+compiled [torch.Size([2]), torch.Size([8, 4, 16])]

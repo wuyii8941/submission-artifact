@@ -1,0 +1,10 @@
+eager max_abs 2.6645352591003757e-13 n 67
+default assert_close: PASS
+static max_abs 2.6645352591003757e-13 n 67
+default assert_close: PASS
+dynamic max_abs 0.00016452755182072565 n 67
+Tensor-likes are not close!
+
+Mismatched elements: 62 / 67 (92.5%)
+Greatest absolute difference: 0.00016452755182072565 at index (0, 0, 62) (up to 1e-07 allowed)
+Greatest relative difference: 0.0018384626296362877 at index (0, 0, 66) (up to 1e-07 allowed)

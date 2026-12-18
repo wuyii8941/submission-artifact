@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/data1/tzh/new_experiments/main_eval_v1/analysis/rootcause/draft_audit_20261204/controls/M67_backend_eager/example.py", line 10, in <module>
+    print("compiled:", torch.compile(fn, backend='eager', fullgraph=True)(x, mask).shape)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1364, in compile_wrapper
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/new_experiments/main_eval_v1/analysis/rootcause/draft_audit_20261204/controls/M67_backend_eager/example.py", line 3, in fn
+    def fn(x, mask):
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1653, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "<eval_with_key>.1", line 12, in forward
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_ops.py", line 999, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Runtime assertion failed for expression u0 <= 10 on node 'le'

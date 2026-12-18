@@ -1,0 +1,22 @@
+{
+  "drafts_updated": 36,
+  "validation_runs": 135,
+  "exact_replays": 72,
+  "stage_checks": 36,
+  "native_controls_matching_eager": 26,
+  "additional_dynamic_groups_check": "eager/export pass; TVM import still fails",
+  "active_drafts": 26,
+  "active_target_failures": 26,
+  "archived_passed": [
+    "T02"
+  ],
+  "reproducer_hashes_match": true,
+  "local_links_valid": true,
+  "source_states": {
+    "new_tvm": "clean",
+    "original_tvm": "clean",
+    "original_tirx": "clean",
+    "original_ffi": "clean"
+  },
+  "latest_commit": "3102b6a2c33725669c0b13e76ea5cc926a10d287"
+}

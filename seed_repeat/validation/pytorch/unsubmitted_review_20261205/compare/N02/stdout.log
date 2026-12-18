@@ -1,0 +1,4 @@
+eager torch.Size([27])
+before folding dangling [] cycle False
+after folding dangling [] cycle False
+compiled FAILED: ['KeyError: pow_1']

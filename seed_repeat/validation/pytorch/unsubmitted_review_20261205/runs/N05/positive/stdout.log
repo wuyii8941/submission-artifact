@@ -1,0 +1,2 @@
+eager True
+compiled FAILED: ['TypeError: expecting bool or Boolean, not `-oo`.']

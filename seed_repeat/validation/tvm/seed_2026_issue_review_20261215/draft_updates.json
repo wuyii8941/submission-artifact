@@ -1,0 +1,326 @@
+[
+  {
+    "id": "F03",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/F03_squeeze_none_shape.md",
+    "old_sha256": "806d617462a04b5e9bba3888b221ac970c306c6b403a34c2b1250aabde460202",
+    "new_sha256": "fd3f4c6e3be0e5ed09847d3f8e760b9d6d3ef69880b02d6039524167102e814a",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "F05",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/F05_clamp_symbolic_max.md",
+    "old_sha256": "39ddb94e7e4a0f98ba86e1953d09cfd91b6c6649df276de77d31647f6d39c282",
+    "new_sha256": "50f1faf7d556d844df5393ccfb62d66d0a97c3a3a01a2525d6e11198950d2330",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "F10",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/F10_squeeze_symbolic.md",
+    "old_sha256": "83e0c2307b1c97a5faae36abb869ed62a5cd0f634436814491d461a47611a6b6",
+    "new_sha256": "4c39583746b76e58f2b254566d241e0d7caf836fda78421fdab6a07239e985bc",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "F13",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/F13_sort_0d.md",
+    "old_sha256": "1bf2b3e73a837bfe9fc376e8919e85fab3386001f9e2124973199e1838346e7b",
+    "new_sha256": "affc840ffd54fd1423c67c8ba7d2e74c835a10c6ce820b62fa361d2d5bb97dfb",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "F14",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/F14_group_norm_no_affine.md",
+    "old_sha256": "294dd18a0aaf0fc6c4020a192538cb77322b0b969eebeda56c7ee541a6c4a35f",
+    "new_sha256": "66ff33394d235d589c656001e941f396551e7704ef9534fd8d79740565ab0f95",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "F15",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/F15_batch_norm_dynamic.md",
+    "old_sha256": "d8d89fa932d6745a36fb7d6cd28b7101afcb1a55ed2c82b162235a2b2b0a9780",
+    "new_sha256": "8d967f195eee937fb212a5b3a25efc2453c4669cd26c6c00473604b028d18bae",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "F16",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/F16_max_pool3d_default_stride.md",
+    "old_sha256": "244e48db309dd239c5e395600fc675d1696acc899b01fc9051f278e104b0f1c2",
+    "new_sha256": "18ba417402f85903507f71abeee2d267d2058d6da5ba5470be7d5246d721c066",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "F17",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/F17_topk_0d.md",
+    "old_sha256": "9b878478e3a7ab1357b59399444184572570b82a268619f4318d56016599c316",
+    "new_sha256": "0aca3ebbf1093865d0e8d0bbf77085e15022b85f61cd36e8d04cde6ff0f32200",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "F20",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/F20_scalar_tensor_runtime.md",
+    "old_sha256": "7dbd248b168be961651f5fa789f9a15f7596dccfb575ca062683db450b873ca3",
+    "new_sha256": "8c06d313958ded40d7411b95277e5b7a25f49f2606c0789bc655538576c2cedb",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "F24",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/F24_upsample_symbolic.md",
+    "old_sha256": "a5a6f090ecfbf79a1bf3766125d08f4bc6baa435701684254e957d9388c35ee8",
+    "new_sha256": "6b79f0293e2140c156d51d62c9e43c275935a9433c20ff39d630f1a6f6b231be",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "F25",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/F25_chunk_dynamic_axis.md",
+    "old_sha256": "57918b43f9856b2e0ec302766ca3f77ddfc5340eeab873b868ba3d49b852ded2",
+    "new_sha256": "21f446bd74d282679c2a9c8f53a04f12c20623975592aae336aef377fc91265d",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "F30",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/F30_cuda_const_hash.md",
+    "old_sha256": "728d26576a057a34fc2e4f5847b3dcd8131d9eaee5f6dbefe514511f7f223b23",
+    "new_sha256": "a19cf1477c32d3b9d22afb59a7923bc4a5748634b375f02349e207bf9a0a3e07",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "F45",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/F45_slice_scatter_dtype.md",
+    "old_sha256": "0fd105a08482f78fc9b760c335df0af0ec9a3cc53190bf4ee0d131bfb30dd647",
+    "new_sha256": "d29e1cfa39b47451194cae3a9d1098185fd88d4eedfbaf3e03b606968619dae4",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "T09",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/T09_zero_batch_reindex.md",
+    "old_sha256": "c48f67218f01e3cb291332faa44ff3c80a8cb485f6f3a50904b236648e809fcc",
+    "new_sha256": "11b1b979f4851d8ecf1b37e52ebf7a8411ade2350168b760d4d3b204b0fd42a8",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "T11",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/T11_gemv_loop_unpack.md",
+    "old_sha256": "8f09c5b94338e2ebf4a49fd00b20487ff1fc87d15cf6693f5a20352c9ec032e5",
+    "new_sha256": "987f6d88a2d9ad72b8bc548fe3503710355003f34296edd2a911d3c29c53521d",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "T12",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/T12_zero_row_matmul.md",
+    "old_sha256": "cf1e1e429ed00745085f88c8df77f86778159ae11b7c9e3300e20d11b43eac4a",
+    "new_sha256": "d68ed1e2eafe05372d2aec43a4cc39eb84816f79ece1cd3443ca9605390689d5",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "T13",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/T13_const_named_dim.md",
+    "old_sha256": "130b3b017cb34486b0548d40a1654f04a2235a72d155f9eaa9880be626e7692d",
+    "new_sha256": "03fa9c6abda252ebbe9cfd46cc80a135e6bd63d3a63c1bfee9529c2c9e089293",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "T25",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/T25_dup_symbolic_params.md",
+    "old_sha256": "73c29157e8e5783954b92fd6540e76ddc8e964728a994bbde63870043e7b8016",
+    "new_sha256": "bd6f132db3de167be296979973fb64106e06a66f501e27649e7d26f8a273e9d1",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "T31a",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/T31a_bool_pad_value.md",
+    "old_sha256": "719b187bc82c1e942f05fe8f324f0e7acc61c6eb521be76ee21a2d395aa3a12a",
+    "new_sha256": "66ff3e2d97f618ac08246739366473cc4dd75478edc30d942e19c50982cd05c4",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "T31b",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/T31b_sign_bool.md",
+    "old_sha256": "244857d3516a40d77b4fc1de86cae033a8a7fc30bb141e12f94f40efdf9d7cdd",
+    "new_sha256": "b4553dfc61666dd231faf57278b4a5159f7c96f64b024ab4e2bd532926295022",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "T33",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/T33_dynamic_ceil_pool.md",
+    "old_sha256": "7b2c4eeccfa41ce19f3274d0be4db9c0213d87603afc4e05ca057b8ccd2b4f21",
+    "new_sha256": "781a6591e57fa6295e2dfae70b10526238cb5241e9444551d07eab8bc93349e0",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "T34",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/T34_fuse_tir_if.md",
+    "old_sha256": "b80610bb231df97c61d95921316e628eda5316c9a5631a96fbbc54909eb9ce88",
+    "new_sha256": "c93c8abbd04cc52eacdcf0dfbdc96f12836a820ade0c6583640c29fb4cb334fc",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "T35",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/T35_clamp_tensor_bounds.md",
+    "old_sha256": "400cb18a5fa10fe47de4ed618185ef1183ce33502167de9b1be3747d7fcaaf3c",
+    "new_sha256": "c0f751c07d9aec1afee4b831025729fb61c1e6eb87e2b5e2bf632f15b5252eb7",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "T40",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/T40_scan_0d.md",
+    "old_sha256": "4eb46863994c6367cc9e0460373d8221cc068fe5815e112061fc1a4b9fe433eb",
+    "new_sha256": "5f026b82d83dd4cdafd196d60ed8a6d0a5d36826600f02586b8a960e16bd3d98",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "T41",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/T41_group_norm_dynamic.md",
+    "old_sha256": "d5276bf5b99dc231dcd2c2a2369d5c6a5a4a6661d382baab18314c2344c041c2",
+    "new_sha256": "fcfac9bfe954acbaa3641682fac1ed9e47871b523602387de8ba3a6f448af152",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "T42",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/drafts/T42_embedding_reduce_affine.md",
+    "old_sha256": "baf368d95e9dbc60389fdb61f2e75217de10efe502e2af0affd1dc67c09dd126",
+    "new_sha256": "7d3b003bed6fb43366f45737cb93d5c00dcfd467dbd2c14dc99478320829ad3a",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "C01",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261206/archived_duplicates/C01_cat_dtype_promotion.md",
+    "old_sha256": "84186f5b2e9323daeda7f4d8145d36edb101e3df29e5494f63beabd9bd031ded",
+    "new_sha256": "e561b0b4918f23b0dba0ba1d8bebc9ab26180d755ab63879488721d6dbb102e0",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "F04",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261206/archived_duplicates/F04_matmul_out_dtype.md",
+    "old_sha256": "4f210d632b55dc47f3f799b4fbdda6f9758c096aa0fd362d706f0e30f5294d76",
+    "new_sha256": "d0ed5efdd085587aac42dae6e0b135a365e6e15c7ffc740197dffca3a7fa9123",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "F18",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261206/archived_duplicates/F18_index_squeeze_unknown_ndim.md",
+    "old_sha256": "846b73ee4da33cb47146fbc749fa68915b1fa4656a6e28402d747049b761c054",
+    "new_sha256": "558fa8c67cf07bbb2e878bdeb4e67a17e6805c471024894c75c6458f2e6f06eb",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "T02",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261206/archived_duplicates/T02_cat_empty_kernel.md",
+    "old_sha256": "6c11b6ffee59f000fbe9f495ced0b92b75fdf842a991f0c77ecbd6b2f131701f",
+    "new_sha256": "a0365f6e25c826cd7eddf645e1ba40d73402e0f36332adc49bcc2aa4fa3790f4",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "T38",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261206/archived_duplicates/T38_empty_gather.md",
+    "old_sha256": "a9f2ced4283ea97f7cf65cd3801e50fd39ace21de86f9e8ae238e3be89dbc8d6",
+    "new_sha256": "8bf148214cbb52a6da2aa1c40896884ff11d17e00a36108b0ce75b55f38fca42",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "F02",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261206/capability_requests/F02_repeat_symbolic.md",
+    "old_sha256": "80f27c0925504225e7be7d431acacabcf6a2ed330b99c093c553eab50680b48f",
+    "new_sha256": "ef5010582e2240299c486db7d443639f8192bdb1e92b68e203b2b4d29512d00e",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "T12c",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261206/capability_requests/T12c_sym_groups.md",
+    "old_sha256": "3fd53097426baff1a2933c277c0f41bbac0f8c9ef887ca15c71a5151adef41bf",
+    "new_sha256": "badad30dc6ff0827c1f1023a4922611abdd5ce7714587bf821a10e0d79f64657",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "T14",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261206/known_variants/T14_fp16_hyperbolic.md",
+    "old_sha256": "ec717371ad9c3b3eaa603ff55549da8d7c62a6b3329c6663c1da5425b70251d1",
+    "new_sha256": "7f6156ff6a1a19dd16d41af595480c1bf44839ffcaf436d5241d7e4276604f7d",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "T18",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261206/known_variants/T18_divzero_const.md",
+    "old_sha256": "0e89f227f7c85d1be8c51cc28b57ff739802355117a3d894a437510034b6c4cc",
+    "new_sha256": "b6d1f118f93f98261dcd0a871098f30eb6016569334ac822cb52ee776dfdecca",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  },
+  {
+    "id": "T24",
+    "path": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261206/known_variants/T24_shape_slot_order.md",
+    "old_sha256": "d69357a462d229aecee4c2ac3ffdafa0280f50399d0e5dc93b45b2e3c25cbcaf",
+    "new_sha256": "e9de59c6bc6f677c26de49b8bc7d509e8ed57ca9d98c48937f0a74b53029ad66",
+    "reproducer_unchanged": true,
+    "review_preamble_removed": true,
+    "template_format": "TVM bug report"
+  }
+]

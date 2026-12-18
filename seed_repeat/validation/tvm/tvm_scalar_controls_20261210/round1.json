@@ -1,0 +1,20 @@
+{
+  "square_int8": {
+    "eager_dtype": "torch.int8",
+    "eager_value": 9,
+    "imported": "from __future__ import annotations\n\n# from tvm.relax import script as R\n# from tvm_tirx.script import tirx as T\n\n@T.ir_module\nclass Module:\n    @R.function\n    def main(x: R.Tensor((2, 24, 1024), dtype=\"int8\")) -> T.Tuple(R.Tensor((2, 24, 1024), dtype=\"int8\")):\n        with R.dataflow():\n            lv: R.Tensor((2, 24, 1024), dtype=\"int8\") = R.multiply(x, x, ty=R.Tensor((2, 24, 1024), dtype=\"int8\"))\n            gv: T.Tuple(R.Tensor((2, 24, 1024), dtype=\"int8\")) = (lv,)\n            R.output(gv)\n        return gv",
+    "status": "legalized"
+  },
+  "square_float32": {
+    "eager_dtype": "torch.float32",
+    "eager_value": 9,
+    "imported": "from __future__ import annotations\n\n# from tvm.relax import script as R\n# from tvm_tirx.script import tirx as T\n\n@T.ir_module\nclass Module:\n    @R.function\n    def main(x: R.Tensor((2, 24, 1024), dtype=\"float32\")) -> T.Tuple(R.Tensor((2, 24, 1024), dtype=\"float32\")):\n        with R.dataflow():\n            lv: R.Tensor((2, 24, 1024), dtype=\"float32\") = R.power(x, R.const(2.0, \"float32\"), ty=R.Tensor((2, 24, 1024), dtype=\"float32\"))\n            gv: T.Tuple(R.Tensor((2, 24, 1024), dtype=\"float32\")) = (lv,)\n            R.output(gv)\n        return gv",
+    "status": "legalized"
+  },
+  "multiply_int8": {
+    "eager_dtype": "torch.int8",
+    "eager_value": 9,
+    "imported": "from __future__ import annotations\n\n# from tvm.relax import script as R\n# from tvm_tirx.script import tirx as T\n\n@T.ir_module\nclass Module:\n    @R.function\n    def main(x: R.Tensor((2, 24, 1024), dtype=\"int8\")) -> T.Tuple(R.Tensor((2, 24, 1024), dtype=\"int8\")):\n        with R.dataflow():\n            lv: R.Tensor((2, 24, 1024), dtype=\"int8\") = R.multiply(x, x, ty=R.Tensor((2, 24, 1024), dtype=\"int8\"))\n            gv: T.Tuple(R.Tensor((2, 24, 1024), dtype=\"int8\")) = (lv,)\n            R.output(gv)\n        return gv",
+    "status": "legalized"
+  }
+}

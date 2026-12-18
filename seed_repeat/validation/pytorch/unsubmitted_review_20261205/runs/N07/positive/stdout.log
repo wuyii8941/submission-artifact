@@ -1,0 +1,2 @@
+tensor endpoints: eager [3, 9, 27, 81] compiled [2, 9, 27, 81]
+python endpoints: eager [3, 9, 27, 81] compiled [2, 9, 27, 81] exact [3, 9, 27, 81]

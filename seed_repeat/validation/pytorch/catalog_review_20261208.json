@@ -1,0 +1,690 @@
+{
+  "seed": 2026,
+  "scope": "Apply documented case decisions to the original catalog. Retained IDs inherit prior assessments. No fresh mechanism-by-mechanism certification.",
+  "excluded_from_independent_count": {
+    "M52": "Dynamic backward reproduces. No control separates the TypedExpr conversion failure from issue 208298.",
+    "M57": "The trigger supplies a Python scalar where torch.add documents a Tensor input. The documented form passes.",
+    "M61": "Issue 208279 is an indirect-dependency variant of the existing constant-folding guard from PR 173444.",
+    "M62": "Dynamic complex convolution backward reproduces CantSplit. No control separates it from the existing range-splitting reports.",
+    "M63": "Archived observations exist. The independent check verified eager padding only and did not establish the compiled result."
+  },
+  "reclassified_as_previously_reported": {
+    "M48": "https://github.com/pytorch/pytorch/issues/207239",
+    "M53": "https://github.com/pytorch/pytorch/pull/203795",
+    "M68": "https://github.com/pytorch/pytorch/pull/206723",
+    "N06": "https://github.com/pytorch/pytorch/issues/119883",
+    "N07": "https://github.com/pytorch/pytorch/issues/82230"
+  },
+  "original_class_2_filing_dispositions": {
+    "M45": {
+      "status": "filed",
+      "issue": "https://github.com/pytorch/pytorch/issues/207881"
+    },
+    "M46": {
+      "status": "filed",
+      "issue": "https://github.com/pytorch/pytorch/issues/208275"
+    },
+    "M47": {
+      "status": "filed",
+      "issue": "https://github.com/pytorch/pytorch/issues/208560"
+    },
+    "M48": {
+      "status": "previously_reported",
+      "upstream": "https://github.com/pytorch/pytorch/issues/207239"
+    },
+    "M49": {
+      "status": "filed",
+      "issue": "https://github.com/pytorch/pytorch/issues/207882"
+    },
+    "M50": {
+      "status": "filed",
+      "issue": "https://github.com/pytorch/pytorch/issues/208276"
+    },
+    "M51": {
+      "status": "filed",
+      "issue": "https://github.com/pytorch/pytorch/issues/207883"
+    },
+    "M52": {
+      "status": "excluded",
+      "reason": "Dynamic backward reproduces. No control separates the TypedExpr conversion failure from issue 208298."
+    },
+    "M53": {
+      "status": "filed",
+      "issue": "https://github.com/pytorch/pytorch/issues/208277"
+    },
+    "M54": {
+      "status": "filed",
+      "issue": "https://github.com/pytorch/pytorch/issues/207884"
+    },
+    "M55": {
+      "status": "filed",
+      "issue": "https://github.com/pytorch/pytorch/issues/208278"
+    },
+    "M56": {
+      "status": "filed",
+      "issue": "https://github.com/pytorch/pytorch/issues/207885"
+    },
+    "M57": {
+      "status": "excluded",
+      "reason": "The trigger supplies a Python scalar where torch.add documents a Tensor input. The documented form passes."
+    },
+    "M58": {
+      "status": "filed",
+      "issue": "https://github.com/pytorch/pytorch/issues/207886"
+    },
+    "M59": {
+      "status": "filed",
+      "issue": "https://github.com/pytorch/pytorch/issues/208557"
+    },
+    "M60": {
+      "status": "filed",
+      "issue": "https://github.com/pytorch/pytorch/issues/208558"
+    },
+    "M61": {
+      "status": "filed",
+      "issue": "https://github.com/pytorch/pytorch/issues/208279"
+    },
+    "M62": {
+      "status": "excluded",
+      "reason": "Dynamic complex convolution backward reproduces CantSplit. No control separates it from the existing range-splitting reports."
+    },
+    "M63": {
+      "status": "excluded",
+      "reason": "Archived observations exist. The independent check verified eager padding only and did not establish the compiled result."
+    },
+    "M64": {
+      "status": "filed",
+      "issue": "https://github.com/pytorch/pytorch/issues/207887"
+    },
+    "M65": {
+      "status": "filed",
+      "issue": "https://github.com/pytorch/pytorch/issues/208280"
+    },
+    "M66": {
+      "status": "filed",
+      "issue": "https://github.com/pytorch/pytorch/issues/208281"
+    },
+    "M67": {
+      "status": "filed",
+      "issue": "https://github.com/pytorch/pytorch/issues/207888"
+    },
+    "M68": {
+      "status": "filed",
+      "issue": "https://github.com/pytorch/pytorch/issues/208282"
+    },
+    "N02": {
+      "status": "filed",
+      "issue": "https://github.com/pytorch/pytorch/issues/208559"
+    },
+    "N05": {
+      "status": "filed",
+      "issue": "https://github.com/pytorch/pytorch/issues/208561"
+    },
+    "N06": {
+      "status": "previously_reported",
+      "upstream": "https://github.com/pytorch/pytorch/issues/119883"
+    },
+    "N07": {
+      "status": "previously_reported",
+      "upstream": "https://github.com/pytorch/pytorch/issues/82230"
+    }
+  },
+  "receipt_counts": {
+    "filed": 21,
+    "without_filing": 7,
+    "pending": 0
+  },
+  "main": {
+    "A": {
+      "original": 6,
+      "excluded": [
+        "M57"
+      ],
+      "retained": 5,
+      "prior_count": 4,
+      "no_prior_match_count": 1,
+      "prior_ids": [
+        "M30",
+        "M36",
+        "M38",
+        "M40"
+      ],
+      "no_prior_match_ids": [
+        "M56"
+      ]
+    },
+    "B": {
+      "original": 21,
+      "excluded": [
+        "M57"
+      ],
+      "retained": 20,
+      "prior_count": 16,
+      "no_prior_match_count": 4,
+      "prior_ids": [
+        "M07",
+        "M14",
+        "M15",
+        "M18",
+        "M19",
+        "M22",
+        "M23",
+        "M24",
+        "M25",
+        "M27",
+        "M28",
+        "M30",
+        "M33",
+        "M36",
+        "M40",
+        "M42"
+      ],
+      "no_prior_match_ids": [
+        "M47",
+        "M50",
+        "M51",
+        "M56"
+      ]
+    },
+    "C": {
+      "original": 41,
+      "excluded": [
+        "M52",
+        "M61",
+        "M62"
+      ],
+      "retained": 38,
+      "prior_count": 31,
+      "no_prior_match_count": 7,
+      "prior_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M09",
+        "M10",
+        "M12",
+        "M13",
+        "M14",
+        "M16",
+        "M21",
+        "M24",
+        "M25",
+        "M26",
+        "M27",
+        "M28",
+        "M30",
+        "M32",
+        "M33",
+        "M35",
+        "M36",
+        "M37",
+        "M39",
+        "M40",
+        "M42",
+        "M44",
+        "M53",
+        "M68"
+      ],
+      "no_prior_match_ids": [
+        "M45",
+        "M46",
+        "M47",
+        "M56",
+        "M64",
+        "M66",
+        "M67"
+      ]
+    },
+    "D": {
+      "original": 43,
+      "excluded": [
+        "M52",
+        "M61",
+        "M63"
+      ],
+      "retained": 40,
+      "prior_count": 33,
+      "no_prior_match_count": 7,
+      "prior_ids": [
+        "M01",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M12",
+        "M13",
+        "M14",
+        "M16",
+        "M17",
+        "M21",
+        "M24",
+        "M25",
+        "M26",
+        "M27",
+        "M28",
+        "M30",
+        "M32",
+        "M33",
+        "M35",
+        "M36",
+        "M37",
+        "M39",
+        "M40",
+        "M41",
+        "M42",
+        "M44",
+        "M53",
+        "M68"
+      ],
+      "no_prior_match_ids": [
+        "M45",
+        "M46",
+        "M49",
+        "M51",
+        "M54",
+        "M64",
+        "M65"
+      ]
+    },
+    "OAT": {
+      "original": 5,
+      "excluded": [],
+      "retained": 5,
+      "prior_count": 3,
+      "no_prior_match_count": 2,
+      "prior_ids": [
+        "M29",
+        "M31",
+        "M34"
+      ],
+      "no_prior_match_ids": [
+        "M59",
+        "M60"
+      ]
+    },
+    "WF": {
+      "original": 9,
+      "excluded": [],
+      "retained": 9,
+      "prior_count": 7,
+      "no_prior_match_count": 2,
+      "prior_ids": [
+        "M06",
+        "M11",
+        "M12",
+        "M20",
+        "M27",
+        "M43",
+        "M48"
+      ],
+      "no_prior_match_ids": [
+        "M55",
+        "M58"
+      ]
+    }
+  },
+  "ablation": {
+    "A": {
+      "original": 6,
+      "excluded": [
+        "M57"
+      ],
+      "retained": 5,
+      "prior_count": 4,
+      "no_prior_match_count": 1,
+      "prior_ids": [
+        "M30",
+        "M36",
+        "M38",
+        "M40"
+      ],
+      "no_prior_match_ids": [
+        "M56"
+      ]
+    },
+    "C": {
+      "original": 41,
+      "excluded": [
+        "M52",
+        "M61",
+        "M62"
+      ],
+      "retained": 38,
+      "prior_count": 31,
+      "no_prior_match_count": 7,
+      "prior_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M09",
+        "M10",
+        "M12",
+        "M13",
+        "M14",
+        "M16",
+        "M21",
+        "M24",
+        "M25",
+        "M26",
+        "M27",
+        "M28",
+        "M30",
+        "M32",
+        "M33",
+        "M35",
+        "M36",
+        "M37",
+        "M39",
+        "M40",
+        "M42",
+        "M44",
+        "M53",
+        "M68"
+      ],
+      "no_prior_match_ids": [
+        "M45",
+        "M46",
+        "M47",
+        "M56",
+        "M64",
+        "M66",
+        "M67"
+      ]
+    },
+    "NS": {
+      "original": 6,
+      "excluded": [
+        "M57"
+      ],
+      "retained": 5,
+      "prior_count": 4,
+      "no_prior_match_count": 1,
+      "prior_ids": [
+        "M01",
+        "M30",
+        "M32",
+        "M40"
+      ],
+      "no_prior_match_ids": [
+        "M56"
+      ]
+    },
+    "NC": {
+      "original": 33,
+      "excluded": [
+        "M52",
+        "M61"
+      ],
+      "retained": 31,
+      "prior_count": 24,
+      "no_prior_match_count": 7,
+      "prior_ids": [
+        "M03",
+        "M05",
+        "M07",
+        "M09",
+        "M12",
+        "M13",
+        "M14",
+        "M21",
+        "M24",
+        "M25",
+        "M26",
+        "M27",
+        "M28",
+        "M30",
+        "M33",
+        "M35",
+        "M36",
+        "M37",
+        "M40",
+        "M41",
+        "M42",
+        "M44",
+        "M68",
+        "N01"
+      ],
+      "no_prior_match_ids": [
+        "M45",
+        "M47",
+        "M49",
+        "M64",
+        "M66",
+        "M67",
+        "N02"
+      ]
+    },
+    "NF": {
+      "original": 41,
+      "excluded": [
+        "M52",
+        "M61"
+      ],
+      "retained": 39,
+      "prior_count": 32,
+      "no_prior_match_count": 7,
+      "prior_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M09",
+        "M10",
+        "M12",
+        "M14",
+        "M17",
+        "M19",
+        "M21",
+        "M24",
+        "M25",
+        "M26",
+        "M27",
+        "M28",
+        "M30",
+        "M32",
+        "M33",
+        "M36",
+        "M37",
+        "M40",
+        "M44",
+        "M68",
+        "N01",
+        "N03",
+        "N04",
+        "N06",
+        "N07"
+      ],
+      "no_prior_match_ids": [
+        "M45",
+        "M46",
+        "M47",
+        "M54",
+        "M64",
+        "M67",
+        "N05"
+      ]
+    }
+  },
+  "main_union": {
+    "original": 68,
+    "excluded": [
+      "M52",
+      "M57",
+      "M61",
+      "M62",
+      "M63"
+    ],
+    "retained": 63,
+    "prior_count": 47,
+    "no_prior_match_count": 16,
+    "prior_ids": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "M10",
+      "M11",
+      "M12",
+      "M13",
+      "M14",
+      "M15",
+      "M16",
+      "M17",
+      "M18",
+      "M19",
+      "M20",
+      "M21",
+      "M22",
+      "M23",
+      "M24",
+      "M25",
+      "M26",
+      "M27",
+      "M28",
+      "M29",
+      "M30",
+      "M31",
+      "M32",
+      "M33",
+      "M34",
+      "M35",
+      "M36",
+      "M37",
+      "M38",
+      "M39",
+      "M40",
+      "M41",
+      "M42",
+      "M43",
+      "M44",
+      "M48",
+      "M53",
+      "M68"
+    ],
+    "no_prior_match_ids": [
+      "M45",
+      "M46",
+      "M47",
+      "M49",
+      "M50",
+      "M51",
+      "M54",
+      "M55",
+      "M56",
+      "M58",
+      "M59",
+      "M60",
+      "M64",
+      "M65",
+      "M66",
+      "M67"
+    ]
+  },
+  "main_and_ablation_union": {
+    "original": 75,
+    "excluded": [
+      "M52",
+      "M57",
+      "M61",
+      "M62",
+      "M63"
+    ],
+    "retained": 70,
+    "prior_count": 52,
+    "no_prior_match_count": 18,
+    "prior_ids": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "M10",
+      "M11",
+      "M12",
+      "M13",
+      "M14",
+      "M15",
+      "M16",
+      "M17",
+      "M18",
+      "M19",
+      "M20",
+      "M21",
+      "M22",
+      "M23",
+      "M24",
+      "M25",
+      "M26",
+      "M27",
+      "M28",
+      "M29",
+      "M30",
+      "M31",
+      "M32",
+      "M33",
+      "M34",
+      "M35",
+      "M36",
+      "M37",
+      "M38",
+      "M39",
+      "M40",
+      "M41",
+      "M42",
+      "M43",
+      "M44",
+      "M48",
+      "M53",
+      "M68",
+      "N01",
+      "N03",
+      "N04",
+      "N06",
+      "N07"
+    ],
+    "no_prior_match_ids": [
+      "M45",
+      "M46",
+      "M47",
+      "M49",
+      "M50",
+      "M51",
+      "M54",
+      "M55",
+      "M56",
+      "M58",
+      "M59",
+      "M60",
+      "M64",
+      "M65",
+      "M66",
+      "M67",
+      "N02",
+      "N05"
+    ]
+  }
+}

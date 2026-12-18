@@ -1,0 +1,20 @@
+{
+  "group": "tvm_C_s173173",
+  "case_id": "518",
+  "correction": "unchanged",
+  "observations": [
+    {
+      "device": "cuda:0",
+      "dtype": "torch.float32",
+      "shape": []
+    }
+  ],
+  "source_sha256": "026c2872dc0a6d5ec0d09a8416a397c3e65811f1f3093e5988dd4682bb544ecf",
+  "oracle": {
+    "status": "candidate_crash",
+    "stage": "tvm_compile",
+    "error": "RuntimeError: Check failed: tensor.device().device_type == kDLCPU (2 vs. 1) : can only hash CPU tensor",
+    "traceback": "Traceback (most recent call last):\n  File \"/data1/tzh/new_experiments/seed_repeat_20261206/runs/tvm_C_s173173/code/tfk/worker_tvm.py\", line 222, in run_task\n    ex = tv['tvm'].compile(mod, target='cuda')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/tzh/tvm_latest/python/tvm/driver/build_module.py\", line 73, in compile\n    return tvm.relax.build(\n           ^^^^^^^^^^^^^^^^\n  File \"/data1/tzh/tvm_latest/python/tvm/relax/vm_build.py\", line 270, in build\n    mod = _vmcodegen(builder, mod)\n          ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/tzh/tvm_latest/python/tvm/relax/vm_build.py\", line 73, in _vmcodegen\n    return _ffi_api.VMCodeGen(builder, mod)  # type: ignore\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"python/tvm_ffi/cython/function.pxi\", line 1038, in tvm_ffi.core.Function.__call__\n  File \"<unknown>\", line 0, in tvm::ffi::StructuralHash::Hash(tvm::ffi::Any const&, bool, bool)\n  File \"src/ffi/extra/structural_hash.cc\", line 363, in uint64_t tvm::ffi::StructuralHashHandler::HashTensor(tvm::ffi::Tensor)\nRuntimeError: Check failed: tensor.device().device_type == kDLCPU (2 vs. 1) : can only hash CPU tensor\n",
+    "t_total": 5.511700630187988
+  }
+}

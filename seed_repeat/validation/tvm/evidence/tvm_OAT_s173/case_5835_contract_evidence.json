@@ -1,0 +1,21 @@
+{
+ "case_id": "5835",
+ "input": "/data1/tzh/new_experiments/seed_repeat_20261206/runs/tvm_OAT_s173/progs/5835_test.py",
+ "sha256": "abd035e3e8cc69eb9d3d65bed335efa71aa8d847fb8b3ae1199ab1667639cf30",
+ "input_anchors": [
+  "tir_var_upper_bound",
+  "\"n\": [4]"
+ ],
+ "implementation": "/data1/tzh/tvm_latest/src/relax/transform/static_plan_block_memory.cc",
+ "replay_signatures": [
+  "TypeError: Cannot convert from type `Map[K, some value is ffi.Array]` to `Map<str, ir.IntImm>`",
+  "TypeError: Cannot convert from type `Map[K, some value is ffi.Array]` to `Map<str, ir.IntImm>`"
+ ],
+ "archived_diagnostic": "TypeError: Cannot convert from type `Map[K, some value is ffi.Array]` to `Map<str, ir.IntImm>`",
+ "control_script": "/data1/tzh/new_experiments/seed_repeat_20261206/analysis/oatest_evidence_review_20261210/input_contract_controls.py",
+ "control_logs": [
+  "/data1/tzh/new_experiments/seed_repeat_20261206/analysis/oatest_evidence_review_20261210/input_contract_round1.json",
+  "/data1/tzh/new_experiments/seed_repeat_20261206/analysis/oatest_evidence_review_20261210/input_contract_round2.json"
+ ],
+ "decision": "Upper bound n is an array [4] in the input function attribute, where StaticPlanBlockMemory requires one integer. The same module with bound 4 passes."
+}

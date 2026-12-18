@@ -1,0 +1,21 @@
+{
+ "case_id": "7206",
+ "input": "/data1/tzh/new_experiments/seed_repeat_20261206/runs/tvm_OAT_s173/progs/7206_test.py",
+ "sha256": "3f5e00323439075cd09211b868136eb8dc4689dda274a293fe049dd59c77431f",
+ "input_anchors": [
+  "R.add(x_1, y",
+  "T.Call(\"relax.matmul\", [z, x_1]"
+ ],
+ "implementation": "/data1/tzh/tvm_latest/src/relax/op/tensor/linear_algebra.cc",
+ "replay_signatures": [
+  "ValueError: Matmul requires the reduction length of the operands to be equal. However, the LHS z has shape R.shape([#, #, #, #]), while the ",
+  "ValueError: Matmul requires the reduction length of the operands to be equal. However, the LHS z has shape R.shape([#, #, #, #]), while the "
+ ],
+ "archived_diagnostic": "ValueError: Matmul requires the reduction length of the operands to be equal.  However, the LHS z has shape R.shape([4, 2, 9, 8]), while the RHS x_1 has shape R.shape([4, 1, 9, 8]).  The reduction dimensions of T",
+ "control_script": "/data1/tzh/new_experiments/seed_repeat_20261206/analysis/oatest_evidence_review_20261210/input_contract_controls.py",
+ "control_logs": [
+  "/data1/tzh/new_experiments/seed_repeat_20261206/analysis/oatest_evidence_review_20261210/input_contract_round1.json",
+  "/data1/tzh/new_experiments/seed_repeat_20261206/analysis/oatest_evidence_review_20261210/input_contract_round2.json"
+ ],
+ "decision": "The original module calls matmul on [4,2,9,8] and [4,1,9,8]. The reduction dimensions 8 and 9 disagree. With RHS reduction dimension 8, inference succeeds."
+}

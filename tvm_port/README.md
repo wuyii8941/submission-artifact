@@ -11,6 +11,8 @@ Target: apache/tvm `main` @ `84657c01` (0.28.dev0), CUDA 13.2, T4 (sm75).
 Five groups x 10,000 programs (seed 2026): Ours, TorchFuzz, OATest,
 LLM+TorchFuzz (B), Ours+LLM (D). The PyTorch nightly
 (2.16.0.dev20261125+cu132) supplies the programs and the eager reference only.
+Repeat seeds 173173 and 941941, with the same mechanism rules and coverage
+tables, are in `../seed_repeat/tvm/RESULTS.md`.
 
 The [TVM architecture and reproduction guide](ARCHITECTURE.md) describes the current worker, the versions used by the seed repeats, portable treatment configuration and the fixed CUDA Relax coverage scope.
 

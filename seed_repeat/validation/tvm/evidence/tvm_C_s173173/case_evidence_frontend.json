@@ -1,0 +1,330 @@
+{
+ "reference": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261210",
+ "mechanisms": {
+  "F13": "F13_gather_axis",
+  "F15": "F15_int_cast",
+  "F16": "F16_strides",
+  "F45": "F45_slice_scatter_dtype",
+  "T35": "T35_clamp_tensor_bounds"
+ },
+ "cases": {
+  "920": {
+   "case": "F15",
+   "root_id": "F15_int_cast",
+   "frames": [
+    [
+     "exported_program_translator.py",
+     "208",
+     "_batch_norm_legit_no_training",
+     "return self._batch_norm(node, training=False, return_tuple=False)"
+    ],
+    [
+     "exported_program_translator.py",
+     "138",
+     "_batch_norm",
+     "channel = int(self.shape_of(x)[1])"
+    ]
+   ],
+   "error": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+   "seed": 173612,
+   "mode": "dynamic",
+   "value_kind": "native",
+   "base_sha256": "acda8da9f4e62d2da02ec20007f1d2fa79af2cb54e9fa4b826de16a315a28228",
+   "source_sha256": "acda8da9f4e62d2da02ec20007f1d2fa79af2cb54e9fa4b826de16a315a28228",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "1916": {
+   "case": "F13",
+   "root_id": "F13_gather_axis",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "2598",
+     "_sort",
+     "values = self.block_builder.emit(relax.op.gather_elements(x, indices, axis=dim))"
+    ]
+   ],
+   "error": "ValueError: GatherElements requires axis to be within the input dimension range [0, -1]. However, the given axis is 0",
+   "seed": 174104,
+   "mode": "static",
+   "value_kind": "near_integer",
+   "base_sha256": "e93821dfa1e56235e3b84cd324e0704c8dd9c58124c7e2f9b58baa32fb84d2d7",
+   "source_sha256": "ba9e9424582149b250e720ac5b7b1a51ca7c631d8da19ad413a469a71891693c",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "4904": {
+   "case": "F15",
+   "root_id": "F15_int_cast",
+   "frames": [
+    [
+     "exported_program_translator.py",
+     "208",
+     "_batch_norm_legit_no_training",
+     "return self._batch_norm(node, training=False, return_tuple=False)"
+    ],
+    [
+     "exported_program_translator.py",
+     "138",
+     "_batch_norm",
+     "channel = int(self.shape_of(x)[1])"
+    ]
+   ],
+   "error": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+   "seed": 175664,
+   "mode": "dynamic",
+   "value_kind": "near_integer",
+   "base_sha256": "4202480db966f67bc0bc7c58e035d1b90dd2701540cbb4a89d11c8ab83a751d1",
+   "source_sha256": "825fc1522daadc942ea3ec6a142b12205bbe6d7392356f0e1d736d038b47099a",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "5033": {
+   "case": "F16",
+   "root_id": "F16_strides",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "1765",
+     "_max_pool3d_with_indices",
+     "output = self._max_pool3d_impl(x, kernel_size, stride, padding, dilation, ceil_mode)"
+    ],
+    [
+     "base_fx_graph_translator.py",
+     "1696",
+     "_max_pool3d_impl",
+     "relax.op.nn.max_pool3d("
+    ]
+   ],
+   "error": "RuntimeError: strides must contain 3 values",
+   "seed": 175733,
+   "mode": "dynamic",
+   "value_kind": "native",
+   "base_sha256": "78f3f1a5f79bb1f5bbd757725a0b4b3ef13aca65fbdacd7f0f0cffd55ee12a98",
+   "source_sha256": "78f3f1a5f79bb1f5bbd757725a0b4b3ef13aca65fbdacd7f0f0cffd55ee12a98",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "5670": {
+   "case": "F15",
+   "root_id": "F15_int_cast",
+   "frames": [
+    [
+     "exported_program_translator.py",
+     "208",
+     "_batch_norm_legit_no_training",
+     "return self._batch_norm(node, training=False, return_tuple=False)"
+    ],
+    [
+     "exported_program_translator.py",
+     "138",
+     "_batch_norm",
+     "channel = int(self.shape_of(x)[1])"
+    ]
+   ],
+   "error": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+   "seed": 176053,
+   "mode": "dynamic",
+   "value_kind": "native",
+   "base_sha256": "e3d8b70322c0e643bc54731da78220aa55c25eca33261ded232bb46e3c113952",
+   "source_sha256": "e3d8b70322c0e643bc54731da78220aa55c25eca33261ded232bb46e3c113952",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "5712": {
+   "case": "F15",
+   "root_id": "F15_int_cast",
+   "frames": [
+    [
+     "exported_program_translator.py",
+     "208",
+     "_batch_norm_legit_no_training",
+     "return self._batch_norm(node, training=False, return_tuple=False)"
+    ],
+    [
+     "exported_program_translator.py",
+     "138",
+     "_batch_norm",
+     "channel = int(self.shape_of(x)[1])"
+    ]
+   ],
+   "error": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+   "seed": 176072,
+   "mode": "dynamic",
+   "value_kind": "near_integer",
+   "base_sha256": "ff987012c347ed068489a2af1e6014c5ad5649aa1c9239133f60a652629a4a5d",
+   "source_sha256": "d12c19d5680aa5637775a272b657db079c93bccf8a6a7ec8de9cef59666306cc",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "7279": {
+   "case": "F15",
+   "root_id": "F15_int_cast",
+   "frames": [
+    [
+     "exported_program_translator.py",
+     "208",
+     "_batch_norm_legit_no_training",
+     "return self._batch_norm(node, training=False, return_tuple=False)"
+    ],
+    [
+     "exported_program_translator.py",
+     "138",
+     "_batch_norm",
+     "channel = int(self.shape_of(x)[1])"
+    ]
+   ],
+   "error": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+   "seed": 176841,
+   "mode": "dynamic",
+   "value_kind": "native",
+   "base_sha256": "e0f7b075fccc06e812bcc290ceb443791fa8cdf1f258d28c6df16ed4836394c5",
+   "source_sha256": "e0f7b075fccc06e812bcc290ceb443791fa8cdf1f258d28c6df16ed4836394c5",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "7488": {
+   "case": "T35",
+   "root_id": "T35_clamp_tensor_bounds",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "400",
+     "_clamp",
+     "a_max = self.block_builder.emit(relax.op.broadcast_to(a_max, self.shape_of(x)))"
+    ]
+   ],
+   "error": "ValueError: broadcast_to expects the input tensor shape is broadcastable to the target shape. The target shape at dim 0 is T.int64(1) while the input tensor shape at dim 0 is T.int64(2), which are not equal.",
+   "seed": 176947,
+   "mode": "static",
+   "value_kind": "native",
+   "base_sha256": "0fed504fad1c2c1ce1b68e89d80846fd7c40f563a7aba83d438eebdb2f27c93e",
+   "source_sha256": "0fed504fad1c2c1ce1b68e89d80846fd7c40f563a7aba83d438eebdb2f27c93e",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "8277": {
+   "case": "F13",
+   "root_id": "F13_gather_axis",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "2598",
+     "_sort",
+     "values = self.block_builder.emit(relax.op.gather_elements(x, indices, axis=dim))"
+    ]
+   ],
+   "error": "ValueError: GatherElements requires axis to be within the input dimension range [0, -1]. However, the given axis is -1",
+   "seed": 177339,
+   "mode": "static",
+   "value_kind": "integer",
+   "base_sha256": "dd05917f1a89bdd0759bfaa0d6238f7d1bdc3ec6b90c5c18a8dd94c91273c330",
+   "source_sha256": "eeea466ea047975e08faf63c191ec89f6f6bd5772c1fcf1d5f34778bb43d353e",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "9142": {
+   "case": "F16",
+   "root_id": "F16_strides",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "1765",
+     "_max_pool3d_with_indices",
+     "output = self._max_pool3d_impl(x, kernel_size, stride, padding, dilation, ceil_mode)"
+    ],
+    [
+     "base_fx_graph_translator.py",
+     "1696",
+     "_max_pool3d_impl",
+     "relax.op.nn.max_pool3d("
+    ]
+   ],
+   "error": "RuntimeError: strides must contain 3 values",
+   "seed": 177779,
+   "mode": "static",
+   "value_kind": "native",
+   "base_sha256": "18e595034ef0306e29324c98f890873f7b35915546b2611dd67a033ae590268c",
+   "source_sha256": "18e595034ef0306e29324c98f890873f7b35915546b2611dd67a033ae590268c",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "9589": {
+   "case": "T35",
+   "root_id": "T35_clamp_tensor_bounds",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "385",
+     "_clamp",
+     "a_min = self.block_builder.emit(relax.op.broadcast_to(a_min, self.shape_of(x)))"
+    ]
+   ],
+   "error": "ValueError: broadcast_to expects the input tensor shape is broadcastable to the target shape. The target shape at dim 1 is T.int64(1) while the input tensor shape at dim 0 is T.int64(3), which are not equal.",
+   "seed": 177994,
+   "mode": "static",
+   "value_kind": "native",
+   "base_sha256": "79f816702de70f859dd26046e98ace9d490772d93b368fd42e1f437b89a34d88",
+   "source_sha256": "79f816702de70f859dd26046e98ace9d490772d93b368fd42e1f437b89a34d88",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "9746": {
+   "case": "F45",
+   "root_id": "F45_slice_scatter_dtype",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "2456",
+     "_slice_scatter",
+     "return self.block_builder.emit("
+    ]
+   ],
+   "error": "TypeError: SliceScatter op requires the input data to have the same type as src. However, the given types are data: T.float32, src: T.float16",
+   "seed": 178068,
+   "mode": "static",
+   "value_kind": "native",
+   "base_sha256": "dc7dd138222de466c8ec74ae374011945dbde0b3dd61d2b814900e70f5517a30",
+   "source_sha256": "dc7dd138222de466c8ec74ae374011945dbde0b3dd61d2b814900e70f5517a30",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  }
+ }
+}

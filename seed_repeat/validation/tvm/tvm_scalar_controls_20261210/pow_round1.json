@@ -1,0 +1,38 @@
+{
+  "original_operands": {
+    "input_dtype": "torch.int8",
+    "shape": [
+      2,
+      24,
+      1024
+    ],
+    "eager_dtype": "torch.int8",
+    "eager_value": -111,
+    "imported": "from __future__ import annotations\n\n# from tvm.relax import script as R\n# from tvm_tirx.script import tirx as T\n\n@T.ir_module\nclass Module:\n    @R.function\n    def main(base: R.Tensor((2, 24, 1024), dtype=\"int8\"), exponent: R.Tensor((2, 24, 1024), dtype=\"int8\")) -> T.Tuple(R.Tensor((2, 24, 1024), dtype=\"int8\")):\n        with R.dataflow():\n            lv: R.Tensor((2, 24, 1024), dtype=\"int8\") = R.abs(exponent)\n            lv1: R.Tensor((2, 24, 1024), dtype=\"int8\") = R.power(base, lv, ty=R.Tensor((2, 24, 1024), dtype=\"int8\"))\n            gv: T.Tuple(R.Tensor((2, 24, 1024), dtype=\"int8\")) = (lv1,)\n            R.output(gv)\n        return gv",
+    "outcome": "diagnostic",
+    "message": "Check failed: (x.ty().MatchesCode(DLDataTypeCode::kDLFloat)) is false: power only applies to float",
+    "traceback": "Traceback (most recent call last):\n  File \"/data1/tzh/new_experiments/seed_repeat_20261206/analysis/tvm_scalar_controls_20261210/pow_tensor.py\", line 26, in measure\n    legalized = tv['relax'].transform.LegalizeOps()(mod)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/tzh/tvm_latest/3rdparty/tvm-tirx/python/tvm_tirx/ir/transform/core.py\", line 443, in __call__\n    return _ffi_transform_api.RunPass(self, mod)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"python/tvm_ffi/cython/function.pxi\", line 1038, in tvm_ffi.core.Function.__call__\n  File \"src/ir/transform.cc\", line 538, in operator()\n  File \"include/tvm/ir/transform.h\", line 325, in tvm::transform::Pass::operator()(tvm::IRModule) const\n  File \"src/ir/transform.cc\", line 375, in tvm::transform::Pass::operator()(tvm::IRModule, tvm::transform::PassContext const&) const\n  File \"src/ir/transform.cc\", line 468, in tvm::transform::ModulePassObj::operator()(tvm::IRModule, tvm::transform::PassContext const&) const\n  File \"<unknown>\", line 0, in TVMFFIPyCallback(void*, TVMFFIAny const*, int, TVMFFIAny*)\n  File \"<unknown>\", line 0, in TVMFFIPyCallManager::ForwardPyErrorToFFI()\n  File \"<unknown>\", line 0, in TVMFFICyErrorSetRaisedFromPyError(_object*)\n  File \"/data1/tzh/tvm_latest/python/tvm/relax/transform/legalize_ops/binary.py\", line 48, in binary_call_te\n    return bb.call_te(te_func, arg0, arg1)\n    \n  File \"/data1/tzh/tvm_latest/python/tvm/relax/block_builder.py\", line 366, in call_te\n    tir_func, call_args, output_ty = gen_call_tir_inputs(func, *args, **kwargs)\n    \n  File \"/data1/tzh/tvm_latest/python/tvm/relax/utils.py\", line 346, in gen_call_tir_inputs\n    te_out = func(*te_args, **te_kwargs)\n    \n  File \"/data1/tzh/tvm_latest/python/tvm/topi/broadcast.py\", line 249, in power\n    return _cpp.power(lhs, rhs)\n    \n  File \"python/tvm_ffi/cython/function.pxi\", line 1038, in tvm_ffi.core.Function.__call__\n  File \"src/ir/prim/math.cc\", line 259, in tvm::PrimExpr tvm::prim::pow(tvm::PrimExpr, tvm::PrimExpr, tvm::Location)\nRuntimeError: Check failed: (x.ty().MatchesCode(DLDataTypeCode::kDLFloat)) is false: power only applies to float\n"
+  },
+  "one_integer": {
+    "input_dtype": "torch.int8",
+    "shape": [
+      1
+    ],
+    "eager_dtype": "torch.int8",
+    "eager_value": 9,
+    "imported": "from __future__ import annotations\n\n# from tvm.relax import script as R\n# from tvm_tirx.script import tirx as T\n\n@T.ir_module\nclass Module:\n    @R.function\n    def main(base: R.Tensor((1,), dtype=\"int8\"), exponent: R.Tensor((1,), dtype=\"int8\")) -> T.Tuple(R.Tensor((1,), dtype=\"int8\")):\n        with R.dataflow():\n            lv: R.Tensor((1,), dtype=\"int8\") = R.abs(exponent)\n            lv1: R.Tensor((1,), dtype=\"int8\") = R.power(base, lv, ty=R.Tensor((1,), dtype=\"int8\"))\n            gv: T.Tuple(R.Tensor((1,), dtype=\"int8\")) = (lv1,)\n            R.output(gv)\n        return gv",
+    "outcome": "diagnostic",
+    "message": "Check failed: (x.ty().MatchesCode(DLDataTypeCode::kDLFloat)) is false: power only applies to float",
+    "traceback": "Traceback (most recent call last):\n  File \"/data1/tzh/new_experiments/seed_repeat_20261206/analysis/tvm_scalar_controls_20261210/pow_tensor.py\", line 26, in measure\n    legalized = tv['relax'].transform.LegalizeOps()(mod)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/tzh/tvm_latest/3rdparty/tvm-tirx/python/tvm_tirx/ir/transform/core.py\", line 443, in __call__\n    return _ffi_transform_api.RunPass(self, mod)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"python/tvm_ffi/cython/function.pxi\", line 1038, in tvm_ffi.core.Function.__call__\n  File \"src/ir/transform.cc\", line 538, in operator()\n  File \"include/tvm/ir/transform.h\", line 325, in tvm::transform::Pass::operator()(tvm::IRModule) const\n  File \"src/ir/transform.cc\", line 375, in tvm::transform::Pass::operator()(tvm::IRModule, tvm::transform::PassContext const&) const\n  File \"src/ir/transform.cc\", line 468, in tvm::transform::ModulePassObj::operator()(tvm::IRModule, tvm::transform::PassContext const&) const\n  File \"<unknown>\", line 0, in TVMFFIPyCallback(void*, TVMFFIAny const*, int, TVMFFIAny*)\n  File \"<unknown>\", line 0, in TVMFFIPyCallManager::ForwardPyErrorToFFI()\n  File \"<unknown>\", line 0, in TVMFFICyErrorSetRaisedFromPyError(_object*)\n  File \"/data1/tzh/tvm_latest/python/tvm/relax/transform/legalize_ops/binary.py\", line 48, in binary_call_te\n    return bb.call_te(te_func, arg0, arg1)\n    \n  File \"/data1/tzh/tvm_latest/python/tvm/relax/block_builder.py\", line 366, in call_te\n    tir_func, call_args, output_ty = gen_call_tir_inputs(func, *args, **kwargs)\n    \n  File \"/data1/tzh/tvm_latest/python/tvm/relax/utils.py\", line 346, in gen_call_tir_inputs\n    te_out = func(*te_args, **te_kwargs)\n    \n  File \"/data1/tzh/tvm_latest/python/tvm/topi/broadcast.py\", line 249, in power\n    return _cpp.power(lhs, rhs)\n    \n  File \"python/tvm_ffi/cython/function.pxi\", line 1038, in tvm_ffi.core.Function.__call__\n  File \"src/ir/prim/math.cc\", line 259, in tvm::PrimExpr tvm::prim::pow(tvm::PrimExpr, tvm::PrimExpr, tvm::Location)\nRuntimeError: Check failed: (x.ty().MatchesCode(DLDataTypeCode::kDLFloat)) is false: power only applies to float\n"
+  },
+  "one_float": {
+    "input_dtype": "torch.float32",
+    "shape": [
+      1
+    ],
+    "eager_dtype": "torch.float32",
+    "eager_value": 9.0,
+    "imported": "from __future__ import annotations\n\n# from tvm.relax import script as R\n# from tvm_tirx.script import tirx as T\n\n@T.ir_module\nclass Module:\n    @R.function\n    def main(base: R.Tensor((1,), dtype=\"float32\"), exponent: R.Tensor((1,), dtype=\"float32\")) -> T.Tuple(R.Tensor((1,), dtype=\"float32\")):\n        with R.dataflow():\n            lv: R.Tensor((1,), dtype=\"float32\") = R.abs(exponent)\n            lv1: R.Tensor((1,), dtype=\"float32\") = R.power(base, lv, ty=R.Tensor((1,), dtype=\"float32\"))\n            gv: T.Tuple(R.Tensor((1,), dtype=\"float32\")) = (lv1,)\n            R.output(gv)\n        return gv",
+    "outcome": "legalized"
+  }
+}

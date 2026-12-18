@@ -1,0 +1,1853 @@
+{
+ "complete": false,
+ "arm": "tvm_C",
+ "seed": 173173,
+ "root_id": "T13_nvrtc_const_as_param",
+ "verdict": "confirmed rediscovery",
+ "independent_ids_in_this_partial_review": 1,
+ "rule": "Original and both replays fail during TVM compilation. The CUDA compiler prints a kernel declaration with an integer literal in a formal parameter name position; the literal matches in all three observations. Catalog reference is the previously minimized dynamic-reshape case.",
+ "prior_minimized_case": "/data1/tzh/new_experiments/tvm_port/rootcause/repros/T13_min.py",
+ "screened_classifier_hits": 129,
+ "directly_verified_programs": 122,
+ "confirmed": {
+  "18": {
+   "results/alerts.jsonl": {
+    "literal": "600",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ lv_ptr, int64_t 600);"
+   },
+   "source_sha256": "5cbead1206162fae13ea0ad383b7b903cc5a8ef0f1c63cc663398a490351b3d5",
+   "round1.jsonl": {
+    "literal": "600",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ lv_ptr, int64_t 600);"
+   },
+   "round2.jsonl": {
+    "literal": "600",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ lv_ptr, int64_t 600);"
+   }
+  },
+  "58": {
+   "results/alerts.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) grid_sample_kernel(float* __restrict__ compute_ptr, float* __restrict__ t_0_ptr, float* __restrict__ t_1_ptr, int64_t 2, int64_t cse_v9, int64_t s29, int64_t s31, int64_t s50, int64_t s55, int64_t s86);"
+   },
+   "source_sha256": "dc2f7e48649116903bfed874341758a233d0695898fb3a9fcfb5be606f0a7667",
+   "round1.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) grid_sample_kernel(float* __restrict__ compute_ptr, float* __restrict__ t_0_ptr, float* __restrict__ t_1_ptr, int64_t 2, int64_t cse_v9, int64_t s29, int64_t s31, int64_t s50, int64_t s55, int64_t s86);"
+   },
+   "round2.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) grid_sample_kernel(float* __restrict__ compute_ptr, float* __restrict__ t_0_ptr, float* __restrict__ t_1_ptr, int64_t 2, int64_t cse_v9, int64_t s29, int64_t s31, int64_t s50, int64_t s55, int64_t s86);"
+   }
+  },
+  "75": {
+   "results/alerts.jsonl": {
+    "literal": "11",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(208) matmul5_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv12_ptr, float* __restrict__ matmul_ptr, int64_t 11) {"
+   },
+   "source_sha256": "701d860ad1508cc5d99669cdf625f935107be7ead2aafb8165b894093f434688",
+   "round1.jsonl": {
+    "literal": "11",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(208) matmul5_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv12_ptr, float* __restrict__ matmul_ptr, int64_t 11) {"
+   },
+   "round2.jsonl": {
+    "literal": "11",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(208) matmul5_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv12_ptr, float* __restrict__ matmul_ptr, int64_t 11) {"
+   }
+  },
+  "83": {
+   "results/alerts.jsonl": {
+    "literal": "12",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(208) matmul5_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv12_ptr, float* __restrict__ matmul_ptr, int64_t 12) {"
+   },
+   "source_sha256": "aa5bbe966ec4649b369e5c41459309a0c01c21034872dd825202cc49202deb3a",
+   "round1.jsonl": {
+    "literal": "12",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(208) matmul5_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv12_ptr, float* __restrict__ matmul_ptr, int64_t 12) {"
+   },
+   "round2.jsonl": {
+    "literal": "12",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(208) matmul5_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv12_ptr, float* __restrict__ matmul_ptr, int64_t 12) {"
+   }
+  },
+  "94": {
+   "results/alerts.jsonl": {
+    "literal": "12",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(256) matmul5_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv12_ptr, float* __restrict__ matmul_ptr, int64_t 12) {"
+   },
+   "source_sha256": "cc821bef5b479a00c2b8d09bd5cc92f8ab0003b61254e499b331fefa532a7fd7",
+   "round1.jsonl": {
+    "literal": "12",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(256) matmul5_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv12_ptr, float* __restrict__ matmul_ptr, int64_t 12) {"
+   },
+   "round2.jsonl": {
+    "literal": "12",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(256) matmul5_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv12_ptr, float* __restrict__ matmul_ptr, int64_t 12) {"
+   }
+  },
+  "147": {
+   "results/alerts.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) grid_sample_kernel(float* __restrict__ compute_ptr, float* __restrict__ t_0_ptr, float* __restrict__ t_1_ptr, int64_t 2, int64_t cse_v9, int64_t s29, int64_t s31, int64_t s50, int64_t s55, int64_t s86);"
+   },
+   "source_sha256": "dc2f7e48649116903bfed874341758a233d0695898fb3a9fcfb5be606f0a7667",
+   "round1.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) grid_sample_kernel(float* __restrict__ compute_ptr, float* __restrict__ t_0_ptr, float* __restrict__ t_1_ptr, int64_t 2, int64_t cse_v9, int64_t s29, int64_t s31, int64_t s50, int64_t s55, int64_t s86);"
+   },
+   "round2.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) grid_sample_kernel(float* __restrict__ compute_ptr, float* __restrict__ t_0_ptr, float* __restrict__ t_1_ptr, int64_t 2, int64_t cse_v9, int64_t s29, int64_t s31, int64_t s50, int64_t s55, int64_t s86);"
+   }
+  },
+  "276": {
+   "results/alerts.jsonl": {
+    "literal": "3",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_atan_broadcast_to3_kernel(float* __restrict__ T_broadcast_to_intermediate_ptr, float* __restrict__ t_0_ptr, int64_t 3, int64_t cse_v1, int64_t cse_v2, int64_t s31) {"
+   },
+   "source_sha256": "629ab7c0b01abd7002418d4880c1cc41e25424def0435629b51b78eb0946249f",
+   "round1.jsonl": {
+    "literal": "3",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_atan_broadcast_to3_kernel(float* __restrict__ T_broadcast_to_intermediate_ptr, float* __restrict__ t_0_ptr, int64_t 3, int64_t cse_v1, int64_t cse_v2, int64_t s31) {"
+   },
+   "round2.jsonl": {
+    "literal": "3",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_atan_broadcast_to3_kernel(float* __restrict__ T_broadcast_to_intermediate_ptr, float* __restrict__ t_0_ptr, int64_t 3, int64_t cse_v1, int64_t cse_v2, int64_t s31) {"
+   }
+  },
+  "281": {
+   "results/alerts.jsonl": {
+    "literal": "6",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul5_kernel(float* __restrict__ lv15_ptr, float* __restrict__ lv16_ptr, float* __restrict__ matmul_ptr, int64_t 6, int64_t s26) {"
+   },
+   "source_sha256": "afd236e05cb80ea93320c842dd37edf590ff5ada080d254c4e6ec4a87038fed9",
+   "round1.jsonl": {
+    "literal": "6",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul5_kernel(float* __restrict__ lv15_ptr, float* __restrict__ lv16_ptr, float* __restrict__ matmul_ptr, int64_t 6, int64_t s26) {"
+   },
+   "round2.jsonl": {
+    "literal": "6",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul5_kernel(float* __restrict__ lv15_ptr, float* __restrict__ lv16_ptr, float* __restrict__ matmul_ptr, int64_t 6, int64_t s26) {"
+   }
+  },
+  "331": {
+   "results/alerts.jsonl": {
+    "literal": "7",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(64) matmul3_kernel(float* __restrict__ lv6_ptr, float* __restrict__ lv9_ptr, float* __restrict__ matmul_ptr, int64_t 7) {"
+   },
+   "source_sha256": "4d5b8c2de12856d7b9783236de913d17b596fcc7cbad353d8e85cfebf77dd27f",
+   "round1.jsonl": {
+    "literal": "7",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(64) matmul3_kernel(float* __restrict__ lv6_ptr, float* __restrict__ lv9_ptr, float* __restrict__ matmul_ptr, int64_t 7) {"
+   },
+   "round2.jsonl": {
+    "literal": "7",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(64) matmul3_kernel(float* __restrict__ lv6_ptr, float* __restrict__ lv9_ptr, float* __restrict__ matmul_ptr, int64_t 7) {"
+   }
+  },
+  "364": {
+   "results/alerts.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) grid_sample_kernel(float* __restrict__ compute_ptr, float* __restrict__ t_0_ptr, float* __restrict__ t_1_ptr, int64_t 2, int64_t cse_v9, int64_t s29, int64_t s31, int64_t s50, int64_t s55, int64_t s86);"
+   },
+   "source_sha256": "dc2f7e48649116903bfed874341758a233d0695898fb3a9fcfb5be606f0a7667",
+   "round1.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) grid_sample_kernel(float* __restrict__ compute_ptr, float* __restrict__ t_0_ptr, float* __restrict__ t_1_ptr, int64_t 2, int64_t cse_v9, int64_t s29, int64_t s31, int64_t s50, int64_t s55, int64_t s86);"
+   },
+   "round2.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) grid_sample_kernel(float* __restrict__ compute_ptr, float* __restrict__ t_0_ptr, float* __restrict__ t_1_ptr, int64_t 2, int64_t cse_v9, int64_t s29, int64_t s31, int64_t s50, int64_t s55, int64_t s86);"
+   }
+  },
+  "442": {
+   "results/alerts.jsonl": {
+    "literal": "10",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(64) fused_matmul_cast_kernel(double* __restrict__ compute_intermediate_ptr, double* __restrict__ t_0_ptr, double* __restrict__ t_1_ptr, int64_t 10, int64_t s50) {"
+   },
+   "source_sha256": "ce60376450fcce2068cec7a1422277fe11d1c0b4af7f3d46400ddb3eaa6abbec",
+   "round1.jsonl": {
+    "literal": "10",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(64) fused_matmul_cast_kernel(double* __restrict__ compute_intermediate_ptr, double* __restrict__ t_0_ptr, double* __restrict__ t_1_ptr, int64_t 10, int64_t s50) {"
+   },
+   "round2.jsonl": {
+    "literal": "10",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(64) fused_matmul_cast_kernel(double* __restrict__ compute_intermediate_ptr, double* __restrict__ t_0_ptr, double* __restrict__ t_1_ptr, int64_t 10, int64_t s50) {"
+   }
+  },
+  "453": {
+   "results/alerts.jsonl": {
+    "literal": "4",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(176) matmul3_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv14_ptr, float* __restrict__ matmul_ptr, int64_t 4) {"
+   },
+   "source_sha256": "695fd756c48562d3aedba5d99e125835e34db1e47b9c9816fe82d332fa8933a6",
+   "round1.jsonl": {
+    "literal": "4",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(176) matmul3_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv14_ptr, float* __restrict__ matmul_ptr, int64_t 4) {"
+   },
+   "round2.jsonl": {
+    "literal": "4",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(176) matmul3_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv14_ptr, float* __restrict__ matmul_ptr, int64_t 4) {"
+   }
+  },
+  "599": {
+   "results/alerts.jsonl": {
+    "literal": "23",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) expand_dims_kernel(float* __restrict__ expand_dims_ptr, float* __restrict__ t_0_ptr, int64_t 23);"
+   },
+   "source_sha256": "e0602e5d8a630b5cac5e471c17fc366474e953c7ac0eea275a2f785fd24ad20e",
+   "round1.jsonl": {
+    "literal": "23",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) expand_dims_kernel(float* __restrict__ expand_dims_ptr, float* __restrict__ t_0_ptr, int64_t 23);"
+   },
+   "round2.jsonl": {
+    "literal": "23",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) expand_dims_kernel(float* __restrict__ expand_dims_ptr, float* __restrict__ t_0_ptr, int64_t 23);"
+   }
+  },
+  "639": {
+   "results/alerts.jsonl": {
+    "literal": "7",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_atan_broadcast_to3_kernel(float* __restrict__ T_broadcast_to_intermediate_ptr, float* __restrict__ t_0_ptr, int64_t 7, int64_t cse_v1, int64_t s31) {"
+   },
+   "source_sha256": "d66b752cfddcb8a16f4ea2f8728eb2083401522a8d48150693479b9de5f5d8e2",
+   "round1.jsonl": {
+    "literal": "7",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_atan_broadcast_to3_kernel(float* __restrict__ T_broadcast_to_intermediate_ptr, float* __restrict__ t_0_ptr, int64_t 7, int64_t cse_v1, int64_t s31) {"
+   },
+   "round2.jsonl": {
+    "literal": "7",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_atan_broadcast_to3_kernel(float* __restrict__ T_broadcast_to_intermediate_ptr, float* __restrict__ t_0_ptr, int64_t 7, int64_t cse_v1, int64_t s31) {"
+   }
+  },
+  "823": {
+   "results/alerts.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) split_kernel_1(half* __restrict__ T_split_ptr, half* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v5, int64_t s50) {"
+   },
+   "source_sha256": "5d0ab76fc06c7b2a85b070e572136330a60722d9e2022537ac20dfdb002a01f8",
+   "round1.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) split_kernel_1(half* __restrict__ T_split_ptr, half* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v5, int64_t s50) {"
+   },
+   "round2.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) split_kernel_1(half* __restrict__ T_split_ptr, half* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v5, int64_t s50) {"
+   }
+  },
+  "847": {
+   "results/alerts.jsonl": {
+    "literal": "25",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(short* __restrict__ T_reshape_ptr, short* __restrict__ t_0_ptr, int64_t 25);"
+   },
+   "source_sha256": "386c0e2c137ac4409b0348d834f5aec6ff9b27228ddf7dab7504aa7deeb05cd9",
+   "round1.jsonl": {
+    "literal": "25",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(short* __restrict__ T_reshape_ptr, short* __restrict__ t_0_ptr, int64_t 25);"
+   },
+   "round2.jsonl": {
+    "literal": "25",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(short* __restrict__ T_reshape_ptr, short* __restrict__ t_0_ptr, int64_t 25);"
+   }
+  },
+  "859": {
+   "results/alerts.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_atan_broadcast_to3_kernel(float* __restrict__ T_broadcast_to_intermediate_ptr, float* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v1, int64_t s31) {"
+   },
+   "source_sha256": "94c5f7915fc427f201b809d0d34921cab040aa3b728a3448ecce4d9bacab435c",
+   "round1.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_atan_broadcast_to3_kernel(float* __restrict__ T_broadcast_to_intermediate_ptr, float* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v1, int64_t s31) {"
+   },
+   "round2.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_atan_broadcast_to3_kernel(float* __restrict__ T_broadcast_to_intermediate_ptr, float* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v1, int64_t s31) {"
+   }
+  },
+  "940": {
+   "results/alerts.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_power_broadcast_to1_kernel(half* __restrict__ T_broadcast_to_intermediate_ptr, half* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v1, int64_t s31) {"
+   },
+   "source_sha256": "c251d3f725f6947af2f7ca580dcb462cbaa9a7a0495152044b6b2ffa8d7e5d35",
+   "round1.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_power_broadcast_to1_kernel(half* __restrict__ T_broadcast_to_intermediate_ptr, half* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v1, int64_t s31) {"
+   },
+   "round2.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_power_broadcast_to1_kernel(half* __restrict__ T_broadcast_to_intermediate_ptr, half* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v1, int64_t s31) {"
+   }
+  },
+  "949": {
+   "results/alerts.jsonl": {
+    "literal": "13",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_broadcast_to1_reshape1_kernel(float* __restrict__ T_reshape_intermediate_ptr, float* __restrict__ t_0_ptr, int64_t 13, int64_t 21, int64_t 27);"
+   },
+   "source_sha256": "b7fb214a97d44c824659ca1b74fc8d9b55538d31764bcd887db365a26211c8f1",
+   "round1.jsonl": {
+    "literal": "13",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_broadcast_to1_reshape1_kernel(float* __restrict__ T_reshape_intermediate_ptr, float* __restrict__ t_0_ptr, int64_t 13, int64_t 21, int64_t 27);"
+   },
+   "round2.jsonl": {
+    "literal": "13",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_broadcast_to1_reshape1_kernel(float* __restrict__ T_reshape_intermediate_ptr, float* __restrict__ t_0_ptr, int64_t 13, int64_t 21, int64_t 27);"
+   }
+  },
+  "1023": {
+   "results/alerts.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_subtract_tir_sign_tir_bitwise_not_transpose_transpose_split_kernel_1(int* __restrict__ T_split_intermediate_1_ptr, int* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v5, int64_t s31) {"
+   },
+   "source_sha256": "30e9f386a23e08746dbd657ff0713f8c5d67c7fe499f9226c6269b32ba3a8d2c",
+   "round1.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_subtract_tir_sign_tir_bitwise_not_transpose_transpose_split_kernel_1(int* __restrict__ T_split_intermediate_1_ptr, int* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v5, int64_t s31) {"
+   },
+   "round2.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_subtract_tir_sign_tir_bitwise_not_transpose_transpose_split_kernel_1(int* __restrict__ T_split_intermediate_1_ptr, int* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v5, int64_t s31) {"
+   }
+  },
+  "1091": {
+   "results/alerts.jsonl": {
+    "literal": "9",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul2_kernel(float* __restrict__ lv5_ptr, float* __restrict__ lv6_ptr, float* __restrict__ matmul_ptr, int64_t 9) {"
+   },
+   "source_sha256": "59149dab9a5fe99a35bee3aa977cde51082596dce0cfaedbf3d99ba60fc4a6d5",
+   "round1.jsonl": {
+    "literal": "9",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul2_kernel(float* __restrict__ lv5_ptr, float* __restrict__ lv6_ptr, float* __restrict__ matmul_ptr, int64_t 9) {"
+   },
+   "round2.jsonl": {
+    "literal": "9",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul2_kernel(float* __restrict__ lv5_ptr, float* __restrict__ lv6_ptr, float* __restrict__ matmul_ptr, int64_t 9) {"
+   }
+  },
+  "1156": {
+   "results/alerts.jsonl": {
+    "literal": "4",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(80) matmul3_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv14_ptr, float* __restrict__ matmul_ptr, int64_t 4) {"
+   },
+   "source_sha256": "d7901029cc8ee540a95d0a1f636c6be5b5c35cdbc6dc623cfe85a30196921a01",
+   "round1.jsonl": {
+    "literal": "4",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(80) matmul3_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv14_ptr, float* __restrict__ matmul_ptr, int64_t 4) {"
+   },
+   "round2.jsonl": {
+    "literal": "4",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(80) matmul3_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv14_ptr, float* __restrict__ matmul_ptr, int64_t 4) {"
+   }
+  },
+  "1227": {
+   "results/alerts.jsonl": {
+    "literal": "1747",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul_kernel(float* __restrict__ lv2_ptr, float* __restrict__ matmul_ptr, float* __restrict__ t_0_ptr, int64_t 1747);"
+   },
+   "source_sha256": "873a78df068abe6e14f6d1e1a177a943ca31af3f73dbd0c498a642b7a3948a66",
+   "round1.jsonl": {
+    "literal": "1747",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul_kernel(float* __restrict__ lv2_ptr, float* __restrict__ matmul_ptr, float* __restrict__ t_0_ptr, int64_t 1747);"
+   },
+   "round2.jsonl": {
+    "literal": "1747",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul_kernel(float* __restrict__ lv2_ptr, float* __restrict__ matmul_ptr, float* __restrict__ t_0_ptr, int64_t 1747);"
+   }
+  },
+  "1276": {
+   "results/alerts.jsonl": {
+    "literal": "360",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ lv_ptr, int64_t 360);"
+   },
+   "source_sha256": "0ab8d2f761dbb2728e903a5e9a47cd0a1d197eab68c36a389072023c19b6ca79",
+   "round1.jsonl": {
+    "literal": "360",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ lv_ptr, int64_t 360);"
+   },
+   "round2.jsonl": {
+    "literal": "360",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ lv_ptr, int64_t 360);"
+   }
+  },
+  "1385": {
+   "results/alerts.jsonl": {
+    "literal": "6",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul4_kernel(float* __restrict__ lv31_ptr, float* __restrict__ lv32_ptr, float* __restrict__ matmul_ptr, int64_t 6, int64_t s0) {"
+   },
+   "source_sha256": "4dd7c6759371e62d3cf1dcbfe930d3c230c27e050b74208457539f29a07cf444",
+   "round1.jsonl": {
+    "literal": "6",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul4_kernel(float* __restrict__ lv31_ptr, float* __restrict__ lv32_ptr, float* __restrict__ matmul_ptr, int64_t 6, int64_t s0) {"
+   },
+   "round2.jsonl": {
+    "literal": "6",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul4_kernel(float* __restrict__ lv31_ptr, float* __restrict__ lv32_ptr, float* __restrict__ matmul_ptr, int64_t 6, int64_t s0) {"
+   }
+  },
+  "1407": {
+   "results/alerts.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(128) matmul1_kernel(float* __restrict__ lv4_ptr, float* __restrict__ lv6_ptr, float* __restrict__ matmul_ptr, int64_t 2) {"
+   },
+   "source_sha256": "fe6a5ce7324e57cfabd761d76dfe9c38fa7907c55824631d5b33454457b39ca5",
+   "round1.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(128) matmul1_kernel(float* __restrict__ lv4_ptr, float* __restrict__ lv6_ptr, float* __restrict__ matmul_ptr, int64_t 2) {"
+   },
+   "round2.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(128) matmul1_kernel(float* __restrict__ lv4_ptr, float* __restrict__ lv6_ptr, float* __restrict__ matmul_ptr, int64_t 2) {"
+   }
+  },
+  "1411": {
+   "results/alerts.jsonl": {
+    "literal": "9",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(64) matmul4_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv14_ptr, float* __restrict__ matmul_ptr, int64_t 9) {"
+   },
+   "source_sha256": "cd73500a344ea61b599fa2895f71328c66fb6a94c0ad153d0f84164202516fda",
+   "round1.jsonl": {
+    "literal": "9",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(64) matmul4_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv14_ptr, float* __restrict__ matmul_ptr, int64_t 9) {"
+   },
+   "round2.jsonl": {
+    "literal": "9",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(64) matmul4_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv14_ptr, float* __restrict__ matmul_ptr, int64_t 9) {"
+   }
+  },
+  "1720": {
+   "results/alerts.jsonl": {
+    "literal": "4368",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ lv_ptr, int64_t 4368);"
+   },
+   "source_sha256": "b51c45d8e6dc3045cbf66399b6898f8875964da2d3201b6dee51be11900c554d",
+   "round1.jsonl": {
+    "literal": "4368",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ lv_ptr, int64_t 4368);"
+   },
+   "round2.jsonl": {
+    "literal": "4368",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ lv_ptr, int64_t 4368);"
+   }
+  },
+  "1805": {
+   "results/alerts.jsonl": {
+    "literal": "6",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(64) fused_cast_cast1_multiply_sum_kernel(float* __restrict__ lv2_red_intermediate_ptr, half* __restrict__ t_0_ptr, half* __restrict__ t_1_ptr, int64_t 6, int64_t s50) {"
+   },
+   "source_sha256": "03c5f050ad61c3d2566d3de938221550c15a75cfe714fa6775594ed3fc49c8b7",
+   "round1.jsonl": {
+    "literal": "6",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(64) fused_cast_cast1_multiply_sum_kernel(float* __restrict__ lv2_red_intermediate_ptr, half* __restrict__ t_0_ptr, half* __restrict__ t_1_ptr, int64_t 6, int64_t s50) {"
+   },
+   "round2.jsonl": {
+    "literal": "6",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(64) fused_cast_cast1_multiply_sum_kernel(float* __restrict__ lv2_red_intermediate_ptr, half* __restrict__ t_0_ptr, half* __restrict__ t_1_ptr, int64_t 6, int64_t s50) {"
+   }
+  },
+  "1889": {
+   "results/alerts.jsonl": {
+    "literal": "11",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(208) matmul5_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv12_ptr, float* __restrict__ matmul_ptr, int64_t 11) {"
+   },
+   "source_sha256": "f11c3c0212b719f87e60dcee0be48ade5d4bf597e6ae883fcdb0eb5c47442cc5",
+   "round1.jsonl": {
+    "literal": "11",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(208) matmul5_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv12_ptr, float* __restrict__ matmul_ptr, int64_t 11) {"
+   },
+   "round2.jsonl": {
+    "literal": "11",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(208) matmul5_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv12_ptr, float* __restrict__ matmul_ptr, int64_t 11) {"
+   }
+  },
+  "1994": {
+   "results/alerts.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_power_broadcast_to1_kernel(half* __restrict__ T_broadcast_to_intermediate_ptr, half* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v1, int64_t s31) {"
+   },
+   "source_sha256": "7984187428192dd4ce9021e4927d5467da98dba45f401c852f91255030653e00",
+   "round1.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_power_broadcast_to1_kernel(half* __restrict__ T_broadcast_to_intermediate_ptr, half* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v1, int64_t s31) {"
+   },
+   "round2.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_power_broadcast_to1_kernel(half* __restrict__ T_broadcast_to_intermediate_ptr, half* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v1, int64_t s31) {"
+   }
+  },
+  "2006": {
+   "results/alerts.jsonl": {
+    "literal": "1092",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ lv_ptr, int64_t 1092);"
+   },
+   "source_sha256": "826ab29227f7dc22a7f43d19d9df1b15eb9b6ee948e984648292cdb5ac52a803",
+   "round1.jsonl": {
+    "literal": "1092",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ lv_ptr, int64_t 1092);"
+   },
+   "round2.jsonl": {
+    "literal": "1092",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ lv_ptr, int64_t 1092);"
+   }
+  },
+  "2086": {
+   "results/alerts.jsonl": {
+    "literal": "12",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(short* __restrict__ T_reshape_ptr, short* __restrict__ t_0_ptr, int64_t 12, int64_t cse_v1, int64_t cse_v4, int64_t s50, int64_t s67);"
+   },
+   "source_sha256": "73297ac579a8c01b08a4d0ed8eae51ce3d6ae5d0d5d10689f0e877ca826b1fa8",
+   "round1.jsonl": {
+    "literal": "12",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(short* __restrict__ T_reshape_ptr, short* __restrict__ t_0_ptr, int64_t 12, int64_t cse_v1, int64_t cse_v4, int64_t s50, int64_t s67);"
+   },
+   "round2.jsonl": {
+    "literal": "12",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(short* __restrict__ T_reshape_ptr, short* __restrict__ t_0_ptr, int64_t 12, int64_t cse_v1, int64_t cse_v4, int64_t s50, int64_t s67);"
+   }
+  },
+  "2093": {
+   "results/alerts.jsonl": {
+    "literal": "3",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) max_pool2d_kernel(float* __restrict__ lv1_ptr, float* __restrict__ pool_max_ptr, int64_t 3, int64_t cse_v3, int64_t cse_v4);"
+   },
+   "source_sha256": "469a56d01039f93280e90e87f0de3f475eb10a80af173b654dbc75ac8550f1df",
+   "round1.jsonl": {
+    "literal": "3",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) max_pool2d_kernel(float* __restrict__ lv1_ptr, float* __restrict__ pool_max_ptr, int64_t 3, int64_t cse_v3, int64_t cse_v4);"
+   },
+   "round2.jsonl": {
+    "literal": "3",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) max_pool2d_kernel(float* __restrict__ lv1_ptr, float* __restrict__ pool_max_ptr, int64_t 3, int64_t cse_v3, int64_t cse_v4);"
+   }
+  },
+  "2213": {
+   "results/alerts.jsonl": {
+    "literal": "2592",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul2_kernel(float* __restrict__ lv_ptr, float* __restrict__ lv2_ptr, float* __restrict__ matmul_ptr, int64_t 2592, int64_t 6) {"
+   },
+   "source_sha256": "2d959cb385009fc231511878318c2685c6cd4ef6c93631d7b67e884e3a15a706",
+   "round1.jsonl": {
+    "literal": "2592",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul2_kernel(float* __restrict__ lv_ptr, float* __restrict__ lv2_ptr, float* __restrict__ matmul_ptr, int64_t 2592, int64_t 6) {"
+   },
+   "round2.jsonl": {
+    "literal": "2592",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul2_kernel(float* __restrict__ lv_ptr, float* __restrict__ lv2_ptr, float* __restrict__ matmul_ptr, int64_t 2592, int64_t 6) {"
+   }
+  },
+  "2478": {
+   "results/alerts.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ lv3_ptr, int64_t 5) {"
+   },
+   "source_sha256": "601d87c1d49d907664c973c69d82c78ebd5b134fcf29acf1f1290ab43749d04d",
+   "round1.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ lv3_ptr, int64_t 5) {"
+   },
+   "round2.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ lv3_ptr, int64_t 5) {"
+   }
+  },
+  "2566": {
+   "results/alerts.jsonl": {
+    "literal": "9",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul2_kernel(float* __restrict__ lv5_ptr, float* __restrict__ lv6_ptr, float* __restrict__ matmul_ptr, int64_t 9) {"
+   },
+   "source_sha256": "f04863a62f89d020ebe14e2767c24e9c198106667ee94043dc13b667503048d5",
+   "round1.jsonl": {
+    "literal": "9",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul2_kernel(float* __restrict__ lv5_ptr, float* __restrict__ lv6_ptr, float* __restrict__ matmul_ptr, int64_t 9) {"
+   },
+   "round2.jsonl": {
+    "literal": "9",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul2_kernel(float* __restrict__ lv5_ptr, float* __restrict__ lv6_ptr, float* __restrict__ matmul_ptr, int64_t 9) {"
+   }
+  },
+  "2593": {
+   "results/alerts.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_subtract_tir_sign_tir_bitwise_not_transpose_transpose_split_kernel_1(int* __restrict__ T_split_intermediate_1_ptr, int* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v5, int64_t s31) {"
+   },
+   "source_sha256": "2e911ae2493ffc7d2f95a946078ee04ec8ae93e65e4d273c07eeb8220b01af5b",
+   "round1.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_subtract_tir_sign_tir_bitwise_not_transpose_transpose_split_kernel_1(int* __restrict__ T_split_intermediate_1_ptr, int* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v5, int64_t s31) {"
+   },
+   "round2.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_subtract_tir_sign_tir_bitwise_not_transpose_transpose_split_kernel_1(int* __restrict__ T_split_intermediate_1_ptr, int* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v5, int64_t s31) {"
+   }
+  },
+  "2639": {
+   "results/alerts.jsonl": {
+    "literal": "4",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul3_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv13_ptr, float* __restrict__ matmul_ptr, int64_t 4, int64_t s0) {"
+   },
+   "source_sha256": "8742d4825cf2437402a6f3610cc5f0c38ae1354a6b7d722495f2d61024e2a010",
+   "round1.jsonl": {
+    "literal": "4",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul3_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv13_ptr, float* __restrict__ matmul_ptr, int64_t 4, int64_t s0) {"
+   },
+   "round2.jsonl": {
+    "literal": "4",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul3_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv13_ptr, float* __restrict__ matmul_ptr, int64_t 4, int64_t s0) {"
+   }
+  },
+  "2725": {
+   "results/alerts.jsonl": {
+    "literal": "23",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_trunc_broadcast_to3_kernel(double* __restrict__ T_broadcast_to_intermediate_ptr, double* __restrict__ t_1_ptr, int64_t 23, int64_t cse_v1, int64_t s0) {"
+   },
+   "source_sha256": "666262cb2a63bbe02b91fdf6558fc11cebce38401ff210d172f872ba23f95178",
+   "round1.jsonl": {
+    "literal": "23",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_trunc_broadcast_to3_kernel(double* __restrict__ T_broadcast_to_intermediate_ptr, double* __restrict__ t_1_ptr, int64_t 23, int64_t cse_v1, int64_t s0) {"
+   },
+   "round2.jsonl": {
+    "literal": "23",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_trunc_broadcast_to3_kernel(double* __restrict__ T_broadcast_to_intermediate_ptr, double* __restrict__ t_1_ptr, int64_t 23, int64_t cse_v1, int64_t s0) {"
+   }
+  },
+  "2878": {
+   "results/alerts.jsonl": {
+    "literal": "6",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul4_kernel(float* __restrict__ lv31_ptr, float* __restrict__ lv32_ptr, float* __restrict__ matmul_ptr, int64_t 6, int64_t s0) {"
+   },
+   "source_sha256": "5262ddde6dd10696e1521f7a227daef604afe143b61152cb9cc0b5b523e602f7",
+   "round1.jsonl": {
+    "literal": "6",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul4_kernel(float* __restrict__ lv31_ptr, float* __restrict__ lv32_ptr, float* __restrict__ matmul_ptr, int64_t 6, int64_t s0) {"
+   },
+   "round2.jsonl": {
+    "literal": "6",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul4_kernel(float* __restrict__ lv31_ptr, float* __restrict__ lv32_ptr, float* __restrict__ matmul_ptr, int64_t 6, int64_t s0) {"
+   }
+  },
+  "2909": {
+   "results/alerts.jsonl": {
+    "literal": "15",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) expand_dims_kernel(float* __restrict__ expand_dims_ptr, float* __restrict__ t_0_ptr, int64_t 15);"
+   },
+   "source_sha256": "563eb8c2dbd80414736ad766a1e3a8bb3f700e5cce69a4f9c05859fdaca7bb3e",
+   "round1.jsonl": {
+    "literal": "15",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) expand_dims_kernel(float* __restrict__ expand_dims_ptr, float* __restrict__ t_0_ptr, int64_t 15);"
+   },
+   "round2.jsonl": {
+    "literal": "15",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) expand_dims_kernel(float* __restrict__ expand_dims_ptr, float* __restrict__ t_0_ptr, int64_t 15);"
+   }
+  },
+  "3023": {
+   "results/alerts.jsonl": {
+    "literal": "26",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(112) matmul3_kernel(double* __restrict__ lv10_ptr, double* __restrict__ lv9_ptr, float* __restrict__ matmul_ptr, int64_t 26) {"
+   },
+   "source_sha256": "2ef338afbc513a98cc680c199db536889916d48e20cf9f3cc6a0508a0ca2f62c",
+   "round1.jsonl": {
+    "literal": "26",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(112) matmul3_kernel(double* __restrict__ lv10_ptr, double* __restrict__ lv9_ptr, float* __restrict__ matmul_ptr, int64_t 26) {"
+   },
+   "round2.jsonl": {
+    "literal": "26",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(112) matmul3_kernel(double* __restrict__ lv10_ptr, double* __restrict__ lv9_ptr, float* __restrict__ matmul_ptr, int64_t 26) {"
+   }
+  },
+  "3039": {
+   "results/alerts.jsonl": {
+    "literal": "10",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul6_kernel(float* __restrict__ lv20_ptr, float* __restrict__ lv21_ptr, float* __restrict__ matmul_ptr, int64_t 10, int64_t s41) {"
+   },
+   "source_sha256": "da7484973d608c585944a9b9dcdfc5dd76a5561a4041315a1113cf804ab77cbf",
+   "round1.jsonl": {
+    "literal": "10",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul6_kernel(float* __restrict__ lv20_ptr, float* __restrict__ lv21_ptr, float* __restrict__ matmul_ptr, int64_t 10, int64_t s41) {"
+   },
+   "round2.jsonl": {
+    "literal": "10",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul6_kernel(float* __restrict__ lv20_ptr, float* __restrict__ lv21_ptr, float* __restrict__ matmul_ptr, int64_t 10, int64_t s41) {"
+   }
+  },
+  "3314": {
+   "results/alerts.jsonl": {
+    "literal": "1130358",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ lv_ptr, int64_t 1130358);"
+   },
+   "source_sha256": "500d0af77ea2863f8518991e56706ca5ff8d86031f0c4cddafd929cb61817d64",
+   "round1.jsonl": {
+    "literal": "1130358",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ lv_ptr, int64_t 1130358);"
+   },
+   "round2.jsonl": {
+    "literal": "1130358",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ lv_ptr, int64_t 1130358);"
+   }
+  },
+  "3361": {
+   "results/alerts.jsonl": {
+    "literal": "3",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ t_0_ptr, int64_t 3);"
+   },
+   "source_sha256": "3f617d6756122e6fe17343bf8b32bd35597949f7d04b35086bfc1f9e2120c950",
+   "round1.jsonl": {
+    "literal": "3",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ t_0_ptr, int64_t 3);"
+   },
+   "round2.jsonl": {
+    "literal": "3",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ t_0_ptr, int64_t 3);"
+   }
+  },
+  "3362": {
+   "results/alerts.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(signed char* __restrict__ T_reshape_ptr, signed char* __restrict__ t_0_ptr, int64_t 5);"
+   },
+   "source_sha256": "4aefe25e495f75916f2b76b04d78dd1dff14d1648b024c67382a430378a78564",
+   "round1.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(signed char* __restrict__ T_reshape_ptr, signed char* __restrict__ t_0_ptr, int64_t 5);"
+   },
+   "round2.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(signed char* __restrict__ T_reshape_ptr, signed char* __restrict__ t_0_ptr, int64_t 5);"
+   }
+  },
+  "3451": {
+   "results/alerts.jsonl": {
+    "literal": "13",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_broadcast_to1_reshape1_kernel(float* __restrict__ T_reshape_intermediate_ptr, float* __restrict__ t_0_ptr, int64_t 13, int64_t 21, int64_t 54);"
+   },
+   "source_sha256": "b29ca82be35ceff0a11632c47c56a870ab5c990f506a75dcc5221485b45533e7",
+   "round1.jsonl": {
+    "literal": "13",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_broadcast_to1_reshape1_kernel(float* __restrict__ T_reshape_intermediate_ptr, float* __restrict__ t_0_ptr, int64_t 13, int64_t 21, int64_t 54);"
+   },
+   "round2.jsonl": {
+    "literal": "13",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_broadcast_to1_reshape1_kernel(float* __restrict__ T_reshape_intermediate_ptr, float* __restrict__ t_0_ptr, int64_t 13, int64_t 21, int64_t 54);"
+   }
+  },
+  "3939": {
+   "results/alerts.jsonl": {
+    "literal": "14",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(64) matmul_kernel(float* __restrict__ matmul_ptr, double* __restrict__ t_0_ptr, double* __restrict__ t_1_ptr, int64_t 14, int64_t s50) {"
+   },
+   "source_sha256": "b12f66cec4f915f4196cc57c367b0c5eaf880bd49166e9ff5fb280921372f5ec",
+   "round1.jsonl": {
+    "literal": "14",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(64) matmul_kernel(float* __restrict__ matmul_ptr, double* __restrict__ t_0_ptr, double* __restrict__ t_1_ptr, int64_t 14, int64_t s50) {"
+   },
+   "round2.jsonl": {
+    "literal": "14",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(64) matmul_kernel(float* __restrict__ matmul_ptr, double* __restrict__ t_0_ptr, double* __restrict__ t_1_ptr, int64_t 14, int64_t s50) {"
+   }
+  },
+  "4020": {
+   "results/alerts.jsonl": {
+    "literal": "6",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul5_kernel(float* __restrict__ lv15_ptr, float* __restrict__ lv16_ptr, float* __restrict__ matmul_ptr, int64_t 6, int64_t s26) {"
+   },
+   "source_sha256": "3feb3ee127cdd523ac01ca1e784e6374795a2bd0dacb3cca6a644b188fc95556",
+   "round1.jsonl": {
+    "literal": "6",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul5_kernel(float* __restrict__ lv15_ptr, float* __restrict__ lv16_ptr, float* __restrict__ matmul_ptr, int64_t 6, int64_t s26) {"
+   },
+   "round2.jsonl": {
+    "literal": "6",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul5_kernel(float* __restrict__ lv15_ptr, float* __restrict__ lv16_ptr, float* __restrict__ matmul_ptr, int64_t 6, int64_t s26) {"
+   }
+  },
+  "4036": {
+   "results/alerts.jsonl": {
+    "literal": "4",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(224) matmul3_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv14_ptr, float* __restrict__ matmul_ptr, int64_t 4) {"
+   },
+   "source_sha256": "dcf7c8e6485cc73dd8f85fe0d31e05ea0dd1611fd90694511439127495e4bea2",
+   "round1.jsonl": {
+    "literal": "4",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(224) matmul3_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv14_ptr, float* __restrict__ matmul_ptr, int64_t 4) {"
+   },
+   "round2.jsonl": {
+    "literal": "4",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(224) matmul3_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv14_ptr, float* __restrict__ matmul_ptr, int64_t 4) {"
+   }
+  },
+  "4122": {
+   "results/alerts.jsonl": {
+    "literal": "4",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) broadcast_to1_kernel(double* __restrict__ T_broadcast_to_ptr, double* __restrict__ t_1_ptr, int64_t 4, int64_t cse_v1, int64_t s31);"
+   },
+   "source_sha256": "cc313c3a7a9e0f1a3ef61628b3daf0ca1c28a31b46708f17c8570d01f0dd4d8d",
+   "round1.jsonl": {
+    "literal": "4",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) broadcast_to1_kernel(double* __restrict__ T_broadcast_to_ptr, double* __restrict__ t_1_ptr, int64_t 4, int64_t cse_v1, int64_t s31);"
+   },
+   "round2.jsonl": {
+    "literal": "4",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) broadcast_to1_kernel(double* __restrict__ T_broadcast_to_ptr, double* __restrict__ t_1_ptr, int64_t 4, int64_t cse_v1, int64_t s31);"
+   }
+  },
+  "4238": {
+   "results/alerts.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv10_ptr, int64_t 5) {"
+   },
+   "source_sha256": "21152329ee47f0b326dc570beccc1faa91b6531e653dfcf080cf91bfc3b08bec",
+   "round1.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv10_ptr, int64_t 5) {"
+   },
+   "round2.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv10_ptr, int64_t 5) {"
+   }
+  },
+  "4306": {
+   "results/alerts.jsonl": {
+    "literal": "320",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(bool* __restrict__ T_reshape_ptr, bool* __restrict__ t_0_ptr, int64_t 320);"
+   },
+   "source_sha256": "0f6cd23f9a22a1adc06db707fc2492a981cc8f90b8e5aa1c53a51ee709acb494",
+   "round1.jsonl": {
+    "literal": "320",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(bool* __restrict__ T_reshape_ptr, bool* __restrict__ t_0_ptr, int64_t 320);"
+   },
+   "round2.jsonl": {
+    "literal": "320",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(bool* __restrict__ T_reshape_ptr, bool* __restrict__ t_0_ptr, int64_t 320);"
+   }
+  },
+  "4334": {
+   "results/alerts.jsonl": {
+    "literal": "2049",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) expand_dims_kernel(float* __restrict__ expand_dims_ptr, float* __restrict__ t_0_ptr, int64_t 2049);"
+   },
+   "source_sha256": "87fd2d0a829d32641fd3493cdbd9cac4b1aeb2faa42c1800b804f2b71a998fcc",
+   "round1.jsonl": {
+    "literal": "2049",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) expand_dims_kernel(float* __restrict__ expand_dims_ptr, float* __restrict__ t_0_ptr, int64_t 2049);"
+   },
+   "round2.jsonl": {
+    "literal": "2049",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) expand_dims_kernel(float* __restrict__ expand_dims_ptr, float* __restrict__ t_0_ptr, int64_t 2049);"
+   }
+  },
+  "4391": {
+   "results/alerts.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv2_ptr, int64_t 2, int64_t cse_v2, int64_t s29, int64_t s50, int64_t s67) {"
+   },
+   "source_sha256": "71fb4cb0578ac9d0b9e9186160fb1c91443d5fc04e2e8f7270328f43d03f44e9",
+   "round1.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv2_ptr, int64_t 2, int64_t cse_v2, int64_t s29, int64_t s50, int64_t s67) {"
+   },
+   "round2.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv2_ptr, int64_t 2, int64_t cse_v2, int64_t s29, int64_t s50, int64_t s67) {"
+   }
+  },
+  "4395": {
+   "results/alerts.jsonl": {
+    "literal": "52",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(64) fused_multiply_sum_kernel(double* __restrict__ lv_red_intermediate_ptr, double* __restrict__ t_0_ptr, double* __restrict__ t_1_ptr, int64_t 52, int64_t s50) {"
+   },
+   "source_sha256": "fe1a01ab41160abeddd178ea0916d34cac737888f720c27db75ee7a4bb1ab663",
+   "round1.jsonl": {
+    "literal": "52",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(64) fused_multiply_sum_kernel(double* __restrict__ lv_red_intermediate_ptr, double* __restrict__ t_0_ptr, double* __restrict__ t_1_ptr, int64_t 52, int64_t s50) {"
+   },
+   "round2.jsonl": {
+    "literal": "52",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(64) fused_multiply_sum_kernel(double* __restrict__ lv_red_intermediate_ptr, double* __restrict__ t_0_ptr, double* __restrict__ t_1_ptr, int64_t 52, int64_t s50) {"
+   }
+  },
+  "4401": {
+   "results/alerts.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_transpose_transpose_split_kernel_1(short* __restrict__ T_split_intermediate_1_ptr, short* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v5, int64_t s31) {"
+   },
+   "source_sha256": "bbb15457fa710b375fb5670ee5dff25851e2c337ec225a711bf3f5e7725b54fc",
+   "round1.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_transpose_transpose_split_kernel_1(short* __restrict__ T_split_intermediate_1_ptr, short* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v5, int64_t s31) {"
+   },
+   "round2.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_transpose_transpose_split_kernel_1(short* __restrict__ T_split_intermediate_1_ptr, short* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v5, int64_t s31) {"
+   }
+  },
+  "4417": {
+   "results/alerts.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) grid_sample_kernel(double* __restrict__ compute_ptr, double* __restrict__ t_0_ptr, double* __restrict__ t_1_ptr, int64_t 2, int64_t cse_v11, int64_t s29, int64_t s31, int64_t s50, int64_t s55, int64_t s86);"
+   },
+   "source_sha256": "a57eadf9286c235da1b8343ac17f79fe28853f062dff9beeaf1ef29fe6fcd378",
+   "round1.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) grid_sample_kernel(double* __restrict__ compute_ptr, double* __restrict__ t_0_ptr, double* __restrict__ t_1_ptr, int64_t 2, int64_t cse_v11, int64_t s29, int64_t s31, int64_t s50, int64_t s55, int64_t s86);"
+   },
+   "round2.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) grid_sample_kernel(double* __restrict__ compute_ptr, double* __restrict__ t_0_ptr, double* __restrict__ t_1_ptr, int64_t 2, int64_t cse_v11, int64_t s29, int64_t s31, int64_t s50, int64_t s55, int64_t s86);"
+   }
+  },
+  "4426": {
+   "results/alerts.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_full_reshape_equal_expand_dims_broadcast_to_where_kernel(signed char* __restrict__ T_where_intermediate_ptr, int64_t* __restrict__ param_0_ptr, signed char* __restrict__ t_1_ptr, int64_t 5);"
+   },
+   "source_sha256": "9cad8a6d2e3d9fd5191c74b45aa01e441e570c45fd35e58443ae990bfbb7dbe6",
+   "round1.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_full_reshape_equal_expand_dims_broadcast_to_where_kernel(signed char* __restrict__ T_where_intermediate_ptr, int64_t* __restrict__ param_0_ptr, signed char* __restrict__ t_1_ptr, int64_t 5);"
+   },
+   "round2.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_full_reshape_equal_expand_dims_broadcast_to_where_kernel(signed char* __restrict__ T_where_intermediate_ptr, int64_t* __restrict__ param_0_ptr, signed char* __restrict__ t_1_ptr, int64_t 5);"
+   }
+  },
+  "4433": {
+   "results/alerts.jsonl": {
+    "literal": "23",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(144) matmul3_kernel(float* __restrict__ lv10_ptr, float* __restrict__ lv9_ptr, float* __restrict__ matmul_ptr, int64_t 23) {"
+   },
+   "source_sha256": "eb2288e7838dd298a4530f493b817d4e0f748505b9ed1fa69da613770dbaa5c1",
+   "round1.jsonl": {
+    "literal": "23",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(144) matmul3_kernel(float* __restrict__ lv10_ptr, float* __restrict__ lv9_ptr, float* __restrict__ matmul_ptr, int64_t 23) {"
+   },
+   "round2.jsonl": {
+    "literal": "23",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(144) matmul3_kernel(float* __restrict__ lv10_ptr, float* __restrict__ lv9_ptr, float* __restrict__ matmul_ptr, int64_t 23) {"
+   }
+  },
+  "4449": {
+   "results/alerts.jsonl": {
+    "literal": "4160",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ lv_ptr, int64_t 4160);"
+   },
+   "source_sha256": "6a2996cdb9c9c9fdf2e7dab56c7db87be0ca453713b18693f2e5cbba103c276d",
+   "round1.jsonl": {
+    "literal": "4160",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ lv_ptr, int64_t 4160);"
+   },
+   "round2.jsonl": {
+    "literal": "4160",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ lv_ptr, int64_t 4160);"
+   }
+  },
+  "4456": {
+   "results/alerts.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) sum_kernel(float* __restrict__ lv1_ptr, float* __restrict__ lv1_red_ptr, int64_t 5, int64_t cse_v1, int64_t s50) {"
+   },
+   "source_sha256": "3f57295691bbaad4f91c16d9a69e05bda0cbe8ef15f1dc157a01b89df3ff9775",
+   "round1.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) sum_kernel(float* __restrict__ lv1_ptr, float* __restrict__ lv1_red_ptr, int64_t 5, int64_t cse_v1, int64_t s50) {"
+   },
+   "round2.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) sum_kernel(float* __restrict__ lv1_ptr, float* __restrict__ lv1_red_ptr, int64_t 5, int64_t cse_v1, int64_t s50) {"
+   }
+  },
+  "4470": {
+   "results/alerts.jsonl": {
+    "literal": "26",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(176) matmul3_kernel(double* __restrict__ lv10_ptr, double* __restrict__ lv9_ptr, float* __restrict__ matmul_ptr, int64_t 26) {"
+   },
+   "source_sha256": "624eb55509e121ef558773ea8d4c5b4b98822bd4aebe78fc0a33ccadc4e14f56",
+   "round1.jsonl": {
+    "literal": "26",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(176) matmul3_kernel(double* __restrict__ lv10_ptr, double* __restrict__ lv9_ptr, float* __restrict__ matmul_ptr, int64_t 26) {"
+   },
+   "round2.jsonl": {
+    "literal": "26",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(176) matmul3_kernel(double* __restrict__ lv10_ptr, double* __restrict__ lv9_ptr, float* __restrict__ matmul_ptr, int64_t 26) {"
+   }
+  },
+  "4530": {
+   "results/alerts.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) grid_sample_kernel(float* __restrict__ compute_ptr, float* __restrict__ t_0_ptr, float* __restrict__ t_1_ptr, int64_t 2, int64_t cse_v11, int64_t s29, int64_t s31, int64_t s50, int64_t s55, int64_t s86) {"
+   },
+   "source_sha256": "5d090e352b83495f9d171916408852ea1754b7dae231b1ddab33575b862f5e55",
+   "round1.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) grid_sample_kernel(float* __restrict__ compute_ptr, float* __restrict__ t_0_ptr, float* __restrict__ t_1_ptr, int64_t 2, int64_t cse_v11, int64_t s29, int64_t s31, int64_t s50, int64_t s55, int64_t s86) {"
+   },
+   "round2.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) grid_sample_kernel(float* __restrict__ compute_ptr, float* __restrict__ t_0_ptr, float* __restrict__ t_1_ptr, int64_t 2, int64_t cse_v11, int64_t s29, int64_t s31, int64_t s50, int64_t s55, int64_t s86) {"
+   }
+  },
+  "4700": {
+   "results/alerts.jsonl": {
+    "literal": "92700",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) floor_mod_kernel(int64_t* __restrict__ T_floor_mod_ptr, int64_t* __restrict__ t_2_ptr, int64_t 92700, int64_t s90) {"
+   },
+   "source_sha256": "c275457a1714a55cc8133fde89d76ed8e2111c745f879ae69b1483ac7dbd8c5b",
+   "round1.jsonl": {
+    "literal": "92700",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) floor_mod_kernel(int64_t* __restrict__ T_floor_mod_ptr, int64_t* __restrict__ t_2_ptr, int64_t 92700, int64_t s90) {"
+   },
+   "round2.jsonl": {
+    "literal": "92700",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) floor_mod_kernel(int64_t* __restrict__ T_floor_mod_ptr, int64_t* __restrict__ t_2_ptr, int64_t 92700, int64_t s90) {"
+   }
+  },
+  "5079": {
+   "results/alerts.jsonl": {
+    "literal": "12",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_log_divide_broadcast_to3_reshape4_cast_kernel(float* __restrict__ compute_intermediate_1_ptr, half* __restrict__ t_0_ptr, int64_t 12, int64_t 334);"
+   },
+   "source_sha256": "9c7cefef654fc0dc025359e6e4bbec76495033f6f0bad615ca8aadb711c8e175",
+   "round1.jsonl": {
+    "literal": "12",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_log_divide_broadcast_to3_reshape4_cast_kernel(float* __restrict__ compute_intermediate_1_ptr, half* __restrict__ t_0_ptr, int64_t 12, int64_t 334);"
+   },
+   "round2.jsonl": {
+    "literal": "12",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_log_divide_broadcast_to3_reshape4_cast_kernel(float* __restrict__ compute_intermediate_1_ptr, half* __restrict__ t_0_ptr, int64_t 12, int64_t 334);"
+   }
+  },
+  "5193": {
+   "results/alerts.jsonl": {
+    "literal": "4",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) broadcast_to1_kernel(double* __restrict__ T_broadcast_to_ptr, double* __restrict__ t_1_ptr, int64_t 4, int64_t cse_v1, int64_t s31);"
+   },
+   "source_sha256": "4234cccc32304df894acfd7f88617ce918ae981302bc72f923c1bfb0bd15da77",
+   "round1.jsonl": {
+    "literal": "4",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) broadcast_to1_kernel(double* __restrict__ T_broadcast_to_ptr, double* __restrict__ t_1_ptr, int64_t 4, int64_t cse_v1, int64_t s31);"
+   },
+   "round2.jsonl": {
+    "literal": "4",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) broadcast_to1_kernel(double* __restrict__ T_broadcast_to_ptr, double* __restrict__ t_1_ptr, int64_t 4, int64_t cse_v1, int64_t s31);"
+   }
+  },
+  "5206": {
+   "results/alerts.jsonl": {
+    "literal": "10",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(256) softmax_kernel(float* __restrict__ T_softmax_norm_ptr, float* __restrict__ lv1_ptr, int64_t 10, int64_t s0) {"
+   },
+   "source_sha256": "5b5f5edf34a0f3edd976f906ec5e61069c7ea25af7a073230aeacb492a85a4e1",
+   "round1.jsonl": {
+    "literal": "10",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(256) softmax_kernel(float* __restrict__ T_softmax_norm_ptr, float* __restrict__ lv1_ptr, int64_t 10, int64_t s0) {"
+   },
+   "round2.jsonl": {
+    "literal": "10",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(256) softmax_kernel(float* __restrict__ T_softmax_norm_ptr, float* __restrict__ lv1_ptr, int64_t 10, int64_t s0) {"
+   }
+  },
+  "5249": {
+   "results/alerts.jsonl": {
+    "literal": "7",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul_kernel(float* __restrict__ matmul_ptr, half* __restrict__ t_0_ptr, half* __restrict__ t_1_ptr, int64_t 7, int64_t s50);"
+   },
+   "source_sha256": "0fc5c7c37498b9ef8832c6e4abd4e3b2f8d37eb13f03e777ac3d045f317f4964",
+   "round1.jsonl": {
+    "literal": "7",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul_kernel(float* __restrict__ matmul_ptr, half* __restrict__ t_0_ptr, half* __restrict__ t_1_ptr, int64_t 7, int64_t s50);"
+   },
+   "round2.jsonl": {
+    "literal": "7",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul_kernel(float* __restrict__ matmul_ptr, half* __restrict__ t_0_ptr, half* __restrict__ t_1_ptr, int64_t 7, int64_t s50);"
+   }
+  },
+  "5346": {
+   "results/alerts.jsonl": {
+    "literal": "10",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) broadcast_to_kernel(ushort* __restrict__ T_broadcast_to_ptr, ushort* __restrict__ t_0_ptr, int64_t 10);"
+   },
+   "source_sha256": "16bb7e173c562e394121702c2ec9dec76109b6f6b2186a6277de68b0c6adb6a1",
+   "round1.jsonl": {
+    "literal": "10",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) broadcast_to_kernel(ushort* __restrict__ T_broadcast_to_ptr, ushort* __restrict__ t_0_ptr, int64_t 10);"
+   },
+   "round2.jsonl": {
+    "literal": "10",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) broadcast_to_kernel(ushort* __restrict__ T_broadcast_to_ptr, ushort* __restrict__ t_0_ptr, int64_t 10);"
+   }
+  },
+  "5375": {
+   "results/alerts.jsonl": {
+    "literal": "11",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_matmul_tir_sigmoid_multiply_cast_kernel(double* __restrict__ compute_intermediate_1_ptr, double* __restrict__ lv1_ptr, double* __restrict__ t_0_ptr, int64_t 11);"
+   },
+   "source_sha256": "38024625e530ccf9813269c380ad0f0a31da3d6999999fa8890a090fc98f0335",
+   "round1.jsonl": {
+    "literal": "11",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_matmul_tir_sigmoid_multiply_cast_kernel(double* __restrict__ compute_intermediate_1_ptr, double* __restrict__ lv1_ptr, double* __restrict__ t_0_ptr, int64_t 11);"
+   },
+   "round2.jsonl": {
+    "literal": "11",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_matmul_tir_sigmoid_multiply_cast_kernel(double* __restrict__ compute_intermediate_1_ptr, double* __restrict__ lv1_ptr, double* __restrict__ t_0_ptr, int64_t 11);"
+   }
+  },
+  "5401": {
+   "results/alerts.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_asin_broadcast_to1_kernel(double* __restrict__ T_broadcast_to_intermediate_ptr, double* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v1, int64_t s50) {"
+   },
+   "source_sha256": "f98d0c5f9d6f8600942b611d21873dac803be66480a27ad1c20e4d249387139b",
+   "round1.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_asin_broadcast_to1_kernel(double* __restrict__ T_broadcast_to_intermediate_ptr, double* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v1, int64_t s50) {"
+   },
+   "round2.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_asin_broadcast_to1_kernel(double* __restrict__ T_broadcast_to_intermediate_ptr, double* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v1, int64_t s50) {"
+   }
+  },
+  "5469": {
+   "results/alerts.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(48) fused_matmul_tir_sqrt_kernel(float* __restrict__ compute_intermediate_ptr, float* __restrict__ lv_ptr, float* __restrict__ t_0_ptr, int64_t 5);"
+   },
+   "source_sha256": "4139edd26156e137d157e936ec9680810dbe9ab3c7ab4db871888ead75e61139",
+   "round1.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(48) fused_matmul_tir_sqrt_kernel(float* __restrict__ compute_intermediate_ptr, float* __restrict__ lv_ptr, float* __restrict__ t_0_ptr, int64_t 5);"
+   },
+   "round2.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(48) fused_matmul_tir_sqrt_kernel(float* __restrict__ compute_intermediate_ptr, float* __restrict__ lv_ptr, float* __restrict__ t_0_ptr, int64_t 5);"
+   }
+  },
+  "5519": {
+   "results/alerts.jsonl": {
+    "literal": "11",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul_kernel(float* __restrict__ lv_ptr, float* __restrict__ matmul_ptr, float* __restrict__ t_0_ptr, int64_t 11);"
+   },
+   "source_sha256": "20d0c0bfc41e837548759d50c41f2ab8521751376a19546d8ea7cfa01a57c8dc",
+   "round1.jsonl": {
+    "literal": "11",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul_kernel(float* __restrict__ lv_ptr, float* __restrict__ matmul_ptr, float* __restrict__ t_0_ptr, int64_t 11);"
+   },
+   "round2.jsonl": {
+    "literal": "11",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul_kernel(float* __restrict__ lv_ptr, float* __restrict__ matmul_ptr, float* __restrict__ t_0_ptr, int64_t 11);"
+   }
+  },
+  "5577": {
+   "results/alerts.jsonl": {
+    "literal": "35",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) expand_dims_kernel(float* __restrict__ expand_dims_ptr, float* __restrict__ t_0_ptr, int64_t 35);"
+   },
+   "source_sha256": "90ce17f144186beb56251725f1cef2445bfd2b334e2e247f8d8ee65b2309c7d4",
+   "round1.jsonl": {
+    "literal": "35",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) expand_dims_kernel(float* __restrict__ expand_dims_ptr, float* __restrict__ t_0_ptr, int64_t 35);"
+   },
+   "round2.jsonl": {
+    "literal": "35",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) expand_dims_kernel(float* __restrict__ expand_dims_ptr, float* __restrict__ t_0_ptr, int64_t 35);"
+   }
+  },
+  "5744": {
+   "results/alerts.jsonl": {
+    "literal": "23",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_trunc_broadcast_to3_kernel(double* __restrict__ T_broadcast_to_intermediate_ptr, double* __restrict__ t_1_ptr, int64_t 23, int64_t cse_v1, int64_t s0) {"
+   },
+   "source_sha256": "7013f2caec4a205a8ee9e848078678c2f6c0e827278e1c0b7802a391161b3284",
+   "round1.jsonl": {
+    "literal": "23",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_trunc_broadcast_to3_kernel(double* __restrict__ T_broadcast_to_intermediate_ptr, double* __restrict__ t_1_ptr, int64_t 23, int64_t cse_v1, int64_t s0) {"
+   },
+   "round2.jsonl": {
+    "literal": "23",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_trunc_broadcast_to3_kernel(double* __restrict__ T_broadcast_to_intermediate_ptr, double* __restrict__ t_1_ptr, int64_t 23, int64_t cse_v1, int64_t s0) {"
+   }
+  },
+  "6135": {
+   "results/alerts.jsonl": {
+    "literal": "1023",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_broadcast_to1_reshape1_kernel(float* __restrict__ T_reshape_intermediate_ptr, float* __restrict__ t_0_ptr, int64_t 1023, int64_t 27, int64_t 5);"
+   },
+   "source_sha256": "2bd5aa6fbc369efeca2de915dd594e38be40e8f28c1c03c0ef9f0e694aa02746",
+   "round1.jsonl": {
+    "literal": "1023",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_broadcast_to1_reshape1_kernel(float* __restrict__ T_reshape_intermediate_ptr, float* __restrict__ t_0_ptr, int64_t 1023, int64_t 27, int64_t 5);"
+   },
+   "round2.jsonl": {
+    "literal": "1023",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_broadcast_to1_reshape1_kernel(float* __restrict__ T_reshape_intermediate_ptr, float* __restrict__ t_0_ptr, int64_t 1023, int64_t 27, int64_t 5);"
+   }
+  },
+  "6239": {
+   "results/alerts.jsonl": {
+    "literal": "4",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul3_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv13_ptr, float* __restrict__ matmul_ptr, int64_t 4, int64_t s0) {"
+   },
+   "source_sha256": "b05aca662316a103be773a607c3c25822fb2047174b3a3d4b17cf5371a8d719b",
+   "round1.jsonl": {
+    "literal": "4",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul3_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv13_ptr, float* __restrict__ matmul_ptr, int64_t 4, int64_t s0) {"
+   },
+   "round2.jsonl": {
+    "literal": "4",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul3_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv13_ptr, float* __restrict__ matmul_ptr, int64_t 4, int64_t s0) {"
+   }
+  },
+  "6276": {
+   "results/alerts.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv2_ptr, int64_t 2, int64_t cse_v2, int64_t s29, int64_t s50, int64_t s67) {"
+   },
+   "source_sha256": "7b735eda3ddc82989b4ccf72df4fad66832d85176232278318c0dfbddba8e72d",
+   "round1.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv2_ptr, int64_t 2, int64_t cse_v2, int64_t s29, int64_t s50, int64_t s67) {"
+   },
+   "round2.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv2_ptr, int64_t 2, int64_t cse_v2, int64_t s29, int64_t s50, int64_t s67) {"
+   }
+  },
+  "6287": {
+   "results/alerts.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) grid_sample_kernel(float* __restrict__ compute_ptr, float* __restrict__ lv1_ptr, float* __restrict__ t_1_ptr, int64_t 2, int64_t cse_v11, int64_t s29, int64_t s31, int64_t s50, int64_t s55, int64_t s86) {"
+   },
+   "source_sha256": "8883badd1a03f0392e1b8de9a74f46aa0ddd117eeda726fb91bb690961dae5e1",
+   "round1.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) grid_sample_kernel(float* __restrict__ compute_ptr, float* __restrict__ lv1_ptr, float* __restrict__ t_1_ptr, int64_t 2, int64_t cse_v11, int64_t s29, int64_t s31, int64_t s50, int64_t s55, int64_t s86) {"
+   },
+   "round2.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) grid_sample_kernel(float* __restrict__ compute_ptr, float* __restrict__ lv1_ptr, float* __restrict__ t_1_ptr, int64_t 2, int64_t cse_v11, int64_t s29, int64_t s31, int64_t s50, int64_t s55, int64_t s86) {"
+   }
+  },
+  "6327": {
+   "results/alerts.jsonl": {
+    "literal": "11",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(48) matmul5_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv12_ptr, float* __restrict__ matmul_ptr, int64_t 11) {"
+   },
+   "source_sha256": "080e7b5e636908fd6d6394fb0f74386e18ed4b3000220ebfdd971d386cea40ff",
+   "round1.jsonl": {
+    "literal": "11",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(48) matmul5_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv12_ptr, float* __restrict__ matmul_ptr, int64_t 11) {"
+   },
+   "round2.jsonl": {
+    "literal": "11",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(48) matmul5_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv12_ptr, float* __restrict__ matmul_ptr, int64_t 11) {"
+   }
+  },
+  "6428": {
+   "results/alerts.jsonl": {
+    "literal": "8",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int* __restrict__ T_reshape_ptr, int* __restrict__ t_0_ptr, int64_t 8);"
+   },
+   "source_sha256": "45cec92ac06acc8dd04276af09c454253dc5b2529c4fbb1232b9b24bda215c03",
+   "round1.jsonl": {
+    "literal": "8",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int* __restrict__ T_reshape_ptr, int* __restrict__ t_0_ptr, int64_t 8);"
+   },
+   "round2.jsonl": {
+    "literal": "8",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int* __restrict__ T_reshape_ptr, int* __restrict__ t_0_ptr, int64_t 8);"
+   }
+  },
+  "6436": {
+   "results/alerts.jsonl": {
+    "literal": "3",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape2_kernel(double* __restrict__ T_reshape_ptr, double* __restrict__ t_2_ptr, int64_t 3, int64_t cse_v2, int64_t cse_v5, int64_t s23) {"
+   },
+   "source_sha256": "dc951e46b03972775b9f2d71600e4296f39cf497a79ae2870e1d7a4f16dd35ea",
+   "round1.jsonl": {
+    "literal": "3",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape2_kernel(double* __restrict__ T_reshape_ptr, double* __restrict__ t_2_ptr, int64_t 3, int64_t cse_v2, int64_t cse_v5, int64_t s23) {"
+   },
+   "round2.jsonl": {
+    "literal": "3",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape2_kernel(double* __restrict__ T_reshape_ptr, double* __restrict__ t_2_ptr, int64_t 3, int64_t cse_v2, int64_t cse_v5, int64_t s23) {"
+   }
+  },
+  "6523": {
+   "results/alerts.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv10_ptr, int64_t 5) {"
+   },
+   "source_sha256": "e92de2134b6658a1411156f93b4c31e151ed209b05ac39615b96d6f0bdeab28f",
+   "round1.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv10_ptr, int64_t 5) {"
+   },
+   "round2.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv10_ptr, int64_t 5) {"
+   }
+  },
+  "6575": {
+   "results/alerts.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_transpose_transpose_split_kernel(float* __restrict__ T_split_intermediate_ptr, float* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v1, int64_t s31) {"
+   },
+   "source_sha256": "0db6f4478c8c3fc14338eea2ef4ca77c2b99ac8ed599c19c863eff082a8c39ba",
+   "round1.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_transpose_transpose_split_kernel(float* __restrict__ T_split_intermediate_ptr, float* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v1, int64_t s31) {"
+   },
+   "round2.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_transpose_transpose_split_kernel(float* __restrict__ T_split_intermediate_ptr, float* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v1, int64_t s31) {"
+   }
+  },
+  "6605": {
+   "results/alerts.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) grid_sample_kernel(float* __restrict__ compute_ptr, float* __restrict__ t_0_ptr, float* __restrict__ t_1_ptr, int64_t 2, int64_t cse_v11, int64_t s29, int64_t s31, int64_t s50, int64_t s55, int64_t s86) {"
+   },
+   "source_sha256": "cdbc0b96c8daacbed060d6bcfb4e1ea30d92ba00a1d9def5a362443c514d1098",
+   "round1.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) grid_sample_kernel(float* __restrict__ compute_ptr, float* __restrict__ t_0_ptr, float* __restrict__ t_1_ptr, int64_t 2, int64_t cse_v11, int64_t s29, int64_t s31, int64_t s50, int64_t s55, int64_t s86) {"
+   },
+   "round2.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) grid_sample_kernel(float* __restrict__ compute_ptr, float* __restrict__ t_0_ptr, float* __restrict__ t_1_ptr, int64_t 2, int64_t cse_v11, int64_t s29, int64_t s31, int64_t s50, int64_t s55, int64_t s86) {"
+   }
+  },
+  "6660": {
+   "results/alerts.jsonl": {
+    "literal": "3",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) expand_dims_kernel(half* __restrict__ expand_dims_ptr, half* __restrict__ t_1_ptr, int64_t 3);"
+   },
+   "source_sha256": "049bb7167778e0d64582f3498d5caf71315df25a24c2392561ecd867f5a49c92",
+   "round1.jsonl": {
+    "literal": "3",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) expand_dims_kernel(half* __restrict__ expand_dims_ptr, half* __restrict__ t_1_ptr, int64_t 3);"
+   },
+   "round2.jsonl": {
+    "literal": "3",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) expand_dims_kernel(half* __restrict__ expand_dims_ptr, half* __restrict__ t_1_ptr, int64_t 3);"
+   }
+  },
+  "6902": {
+   "results/alerts.jsonl": {
+    "literal": "25",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(double* __restrict__ T_reshape_ptr, double* __restrict__ t_0_ptr, int64_t 25, int64_t 5);"
+   },
+   "source_sha256": "30e1a6334cb009955a45fcde50d04279ac8aa89c5ae7ee558a4aa4cbc8eed2b8",
+   "round1.jsonl": {
+    "literal": "25",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(double* __restrict__ T_reshape_ptr, double* __restrict__ t_0_ptr, int64_t 25, int64_t 5);"
+   },
+   "round2.jsonl": {
+    "literal": "25",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(double* __restrict__ T_reshape_ptr, double* __restrict__ t_0_ptr, int64_t 25, int64_t 5);"
+   }
+  },
+  "6912": {
+   "results/alerts.jsonl": {
+    "literal": "4",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(signed char* __restrict__ T_reshape_ptr, signed char* __restrict__ lv_ptr, int64_t 4);"
+   },
+   "source_sha256": "8a6011c521b0310d4150da9f642f18dd707ad4f4aa72f42a298aacbf0e29797f",
+   "round1.jsonl": {
+    "literal": "4",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(signed char* __restrict__ T_reshape_ptr, signed char* __restrict__ lv_ptr, int64_t 4);"
+   },
+   "round2.jsonl": {
+    "literal": "4",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(signed char* __restrict__ T_reshape_ptr, signed char* __restrict__ lv_ptr, int64_t 4);"
+   }
+  },
+  "7069": {
+   "results/alerts.jsonl": {
+    "literal": "4",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_multiply_sum_kernel(float* __restrict__ lv_red_intermediate_ptr, float* __restrict__ t_0_ptr, float* __restrict__ t_1_ptr, int64_t 4);"
+   },
+   "source_sha256": "12a225fe5f24995cbb96df5126bc77b97ffddd6196bef3343cff6928a3f29f2b",
+   "round1.jsonl": {
+    "literal": "4",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_multiply_sum_kernel(float* __restrict__ lv_red_intermediate_ptr, float* __restrict__ t_0_ptr, float* __restrict__ t_1_ptr, int64_t 4);"
+   },
+   "round2.jsonl": {
+    "literal": "4",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_multiply_sum_kernel(float* __restrict__ lv_red_intermediate_ptr, float* __restrict__ t_0_ptr, float* __restrict__ t_1_ptr, int64_t 4);"
+   }
+  },
+  "7188": {
+   "results/alerts.jsonl": {
+    "literal": "8",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) broadcast_to1_kernel(double* __restrict__ T_broadcast_to_ptr, double* __restrict__ t_1_ptr, int64_t 8, int64_t cse_v1, int64_t s31);"
+   },
+   "source_sha256": "0422634d9be53ed8aef45a77a81d6cc30f0eb4a1c2ffdcf7cfab075130545251",
+   "round1.jsonl": {
+    "literal": "8",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) broadcast_to1_kernel(double* __restrict__ T_broadcast_to_ptr, double* __restrict__ t_1_ptr, int64_t 8, int64_t cse_v1, int64_t s31);"
+   },
+   "round2.jsonl": {
+    "literal": "8",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) broadcast_to1_kernel(double* __restrict__ T_broadcast_to_ptr, double* __restrict__ t_1_ptr, int64_t 8, int64_t cse_v1, int64_t s31);"
+   }
+  },
+  "7269": {
+   "results/alerts.jsonl": {
+    "literal": "6",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul4_kernel(float* __restrict__ lv31_ptr, float* __restrict__ lv32_ptr, float* __restrict__ matmul_ptr, int64_t 6, int64_t s0) {"
+   },
+   "source_sha256": "0eff7999f72a95ea4de2ce7e7055da6a40816e369ec4d69de83e4932c25eeca1",
+   "round1.jsonl": {
+    "literal": "6",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul4_kernel(float* __restrict__ lv31_ptr, float* __restrict__ lv32_ptr, float* __restrict__ matmul_ptr, int64_t 6, int64_t s0) {"
+   },
+   "round2.jsonl": {
+    "literal": "6",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul4_kernel(float* __restrict__ lv31_ptr, float* __restrict__ lv32_ptr, float* __restrict__ matmul_ptr, int64_t 6, int64_t s0) {"
+   }
+  },
+  "7560": {
+   "results/alerts.jsonl": {
+    "literal": "9",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul2_kernel(float* __restrict__ lv5_ptr, float* __restrict__ lv6_ptr, float* __restrict__ matmul_ptr, int64_t 9) {"
+   },
+   "source_sha256": "fbbc2bd111ea165e640fab2b4c6a7bc46bca624cf9d8ac78e783153b24d33fb3",
+   "round1.jsonl": {
+    "literal": "9",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul2_kernel(float* __restrict__ lv5_ptr, float* __restrict__ lv6_ptr, float* __restrict__ matmul_ptr, int64_t 9) {"
+   },
+   "round2.jsonl": {
+    "literal": "9",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul2_kernel(float* __restrict__ lv5_ptr, float* __restrict__ lv6_ptr, float* __restrict__ matmul_ptr, int64_t 9) {"
+   }
+  },
+  "7729": {
+   "results/alerts.jsonl": {
+    "literal": "1611",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul8_kernel(float* __restrict__ lv15_ptr, float* __restrict__ lv17_ptr, float* __restrict__ matmul_ptr, int64_t 1611, int64_t s1) {"
+   },
+   "source_sha256": "c554a8e20e1b088339cf4b4396b1d99bb0a22541c18c35b26dc28a9e8af09014",
+   "round1.jsonl": {
+    "literal": "1611",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul8_kernel(float* __restrict__ lv15_ptr, float* __restrict__ lv17_ptr, float* __restrict__ matmul_ptr, int64_t 1611, int64_t s1) {"
+   },
+   "round2.jsonl": {
+    "literal": "1611",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul8_kernel(float* __restrict__ lv15_ptr, float* __restrict__ lv17_ptr, float* __restrict__ matmul_ptr, int64_t 1611, int64_t s1) {"
+   }
+  },
+  "7952": {
+   "results/alerts.jsonl": {
+    "literal": "39",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) full_kernel(bool* __restrict__ T_full_ptr, int64_t 39);"
+   },
+   "source_sha256": "ebf9ee1af512588804c874497c103d2e8a6c3929607d86826b2b724e52314c29",
+   "round1.jsonl": {
+    "literal": "39",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) full_kernel(bool* __restrict__ T_full_ptr, int64_t 39);"
+   },
+   "round2.jsonl": {
+    "literal": "39",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) full_kernel(bool* __restrict__ T_full_ptr, int64_t 39);"
+   }
+  },
+  "8023": {
+   "results/alerts.jsonl": {
+    "literal": "11",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(512) matmul2_kernel(float* __restrict__ lv4_ptr, float* __restrict__ lv5_ptr, float* __restrict__ matmul_ptr, int64_t 11) {"
+   },
+   "source_sha256": "e62feb4b9562b349d786fc4987fcf7f08293e5e9a427dba18b6985656deb6e55",
+   "round1.jsonl": {
+    "literal": "11",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(512) matmul2_kernel(float* __restrict__ lv4_ptr, float* __restrict__ lv5_ptr, float* __restrict__ matmul_ptr, int64_t 11) {"
+   },
+   "round2.jsonl": {
+    "literal": "11",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(512) matmul2_kernel(float* __restrict__ lv4_ptr, float* __restrict__ lv5_ptr, float* __restrict__ matmul_ptr, int64_t 11) {"
+   }
+  },
+  "8113": {
+   "results/alerts.jsonl": {
+    "literal": "3",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape2_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ t_2_ptr, int64_t 3, int64_t cse_v2, int64_t cse_v5, int64_t s23) {"
+   },
+   "source_sha256": "7fd88986c251d0b0ef27e2313d2e352adb1574936d44ae5279bec91005760893",
+   "round1.jsonl": {
+    "literal": "3",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape2_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ t_2_ptr, int64_t 3, int64_t cse_v2, int64_t cse_v5, int64_t s23) {"
+   },
+   "round2.jsonl": {
+    "literal": "3",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape2_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ t_2_ptr, int64_t 3, int64_t cse_v2, int64_t cse_v5, int64_t s23) {"
+   }
+  },
+  "8145": {
+   "results/alerts.jsonl": {
+    "literal": "513",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) expand_dims_kernel(double* __restrict__ expand_dims_ptr, double* __restrict__ t_0_ptr, int64_t 513);"
+   },
+   "source_sha256": "30ea70639f069de6b429d20fe46acf7a91a9cf08f678f2b2fa3d547eceea4ae0",
+   "round1.jsonl": {
+    "literal": "513",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) expand_dims_kernel(double* __restrict__ expand_dims_ptr, double* __restrict__ t_0_ptr, int64_t 513);"
+   },
+   "round2.jsonl": {
+    "literal": "513",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) expand_dims_kernel(double* __restrict__ expand_dims_ptr, double* __restrict__ t_0_ptr, int64_t 513);"
+   }
+  },
+  "8294": {
+   "results/alerts.jsonl": {
+    "literal": "14",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(80) matmul5_kernel(float* __restrict__ lv13_ptr, float* __restrict__ lv15_ptr, float* __restrict__ matmul_ptr, int64_t 14) {"
+   },
+   "source_sha256": "4c0ffe7db8109ff6269546f309e8b0f06ce8b4c28a86bb3e97ca850e64e4a574",
+   "round1.jsonl": {
+    "literal": "14",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(80) matmul5_kernel(float* __restrict__ lv13_ptr, float* __restrict__ lv15_ptr, float* __restrict__ matmul_ptr, int64_t 14) {"
+   },
+   "round2.jsonl": {
+    "literal": "14",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(80) matmul5_kernel(float* __restrict__ lv13_ptr, float* __restrict__ lv15_ptr, float* __restrict__ matmul_ptr, int64_t 14) {"
+   }
+  },
+  "8377": {
+   "results/alerts.jsonl": {
+    "literal": "61",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) broadcast_to1_kernel(double* __restrict__ T_broadcast_to_ptr, double* __restrict__ t_1_ptr, int64_t 61, int64_t cse_v1, int64_t s31);"
+   },
+   "source_sha256": "e0d65838069e415fb38ef027fec0cbf7f7743eef65f1818b6b7a2f73a805be74",
+   "round1.jsonl": {
+    "literal": "61",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) broadcast_to1_kernel(double* __restrict__ T_broadcast_to_ptr, double* __restrict__ t_1_ptr, int64_t 61, int64_t cse_v1, int64_t s31);"
+   },
+   "round2.jsonl": {
+    "literal": "61",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) broadcast_to1_kernel(double* __restrict__ T_broadcast_to_ptr, double* __restrict__ t_1_ptr, int64_t 61, int64_t cse_v1, int64_t s31);"
+   }
+  },
+  "8505": {
+   "results/alerts.jsonl": {
+    "literal": "18",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) matmul2_kernel(double* __restrict__ lv7_ptr, float* __restrict__ matmul_ptr, double* __restrict__ t_0_ptr, int64_t 18);"
+   },
+   "source_sha256": "d25bc27799863e4df72926a0c0cae43ecee2f6077b33aab1a809cedcf55cb484",
+   "round1.jsonl": {
+    "literal": "18",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) matmul2_kernel(double* __restrict__ lv7_ptr, float* __restrict__ matmul_ptr, double* __restrict__ t_0_ptr, int64_t 18);"
+   },
+   "round2.jsonl": {
+    "literal": "18",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) matmul2_kernel(double* __restrict__ lv7_ptr, float* __restrict__ matmul_ptr, double* __restrict__ t_0_ptr, int64_t 18);"
+   }
+  },
+  "8514": {
+   "results/alerts.jsonl": {
+    "literal": "13",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(32) matmul1_kernel(float* __restrict__ lv2_ptr, float* __restrict__ lv3_ptr, float* __restrict__ matmul_ptr, int64_t 13) {"
+   },
+   "source_sha256": "db6de61c005f76520d1b7b6206a3465a60e0480b191f9df459b2d51acd6a01be",
+   "round1.jsonl": {
+    "literal": "13",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(32) matmul1_kernel(float* __restrict__ lv2_ptr, float* __restrict__ lv3_ptr, float* __restrict__ matmul_ptr, int64_t 13) {"
+   },
+   "round2.jsonl": {
+    "literal": "13",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(32) matmul1_kernel(float* __restrict__ lv2_ptr, float* __restrict__ lv3_ptr, float* __restrict__ matmul_ptr, int64_t 13) {"
+   }
+  },
+  "8510": {
+   "results/alerts.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv2_ptr, int64_t 2, int64_t cse_v2, int64_t s29, int64_t s50, int64_t s67) {"
+   },
+   "source_sha256": "3cbf80daaad20077f55342b109bc812516ca979aba4cc91ad952b0fba5f33cc0",
+   "round1.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv2_ptr, int64_t 2, int64_t cse_v2, int64_t s29, int64_t s50, int64_t s67) {"
+   },
+   "round2.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv2_ptr, int64_t 2, int64_t cse_v2, int64_t s29, int64_t s50, int64_t s67) {"
+   }
+  },
+  "8580": {
+   "results/alerts.jsonl": {
+    "literal": "126",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) broadcast_to1_kernel(float* __restrict__ T_broadcast_to_ptr, float* __restrict__ t_2_ptr, int64_t 126, int64_t cse_v2, int64_t s0);"
+   },
+   "source_sha256": "b414ff5ec8d9e635b44bb6f80f1be4c8ef9c08c12b7d5532b0fa50b90106c184",
+   "round1.jsonl": {
+    "literal": "126",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) broadcast_to1_kernel(float* __restrict__ T_broadcast_to_ptr, float* __restrict__ t_2_ptr, int64_t 126, int64_t cse_v2, int64_t s0);"
+   },
+   "round2.jsonl": {
+    "literal": "126",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) broadcast_to1_kernel(float* __restrict__ T_broadcast_to_ptr, float* __restrict__ t_2_ptr, int64_t 126, int64_t cse_v2, int64_t s0);"
+   }
+  },
+  "8745": {
+   "results/alerts.jsonl": {
+    "literal": "16",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) take_kernel(float* __restrict__ T_take_ptr, float* __restrict__ lv1_ptr, int* __restrict__ lv4_ptr, int64_t 16, int64_t cse_v4) {"
+   },
+   "source_sha256": "9781a7198d3cc380ec51a79492edb8ce8c7d3d37f45ec1acc6f277f363f5950b",
+   "round1.jsonl": {
+    "literal": "16",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) take_kernel(float* __restrict__ T_take_ptr, float* __restrict__ lv1_ptr, int* __restrict__ lv4_ptr, int64_t 16, int64_t cse_v4) {"
+   },
+   "round2.jsonl": {
+    "literal": "16",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) take_kernel(float* __restrict__ T_take_ptr, float* __restrict__ lv1_ptr, int* __restrict__ lv4_ptr, int64_t 16, int64_t cse_v4) {"
+   }
+  },
+  "8835": {
+   "results/alerts.jsonl": {
+    "literal": "13",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(176) fused_matmul_cast_kernel(double* __restrict__ compute_intermediate_ptr, double* __restrict__ lv_ptr, double* __restrict__ lv1_ptr, int64_t 13);"
+   },
+   "source_sha256": "837fb499841987b1aff54306d4d251d0bf66724a982522fb8cabd9975865b0d6",
+   "round1.jsonl": {
+    "literal": "13",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(176) fused_matmul_cast_kernel(double* __restrict__ compute_intermediate_ptr, double* __restrict__ lv_ptr, double* __restrict__ lv1_ptr, int64_t 13);"
+   },
+   "round2.jsonl": {
+    "literal": "13",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(176) fused_matmul_cast_kernel(double* __restrict__ compute_intermediate_ptr, double* __restrict__ lv_ptr, double* __restrict__ lv1_ptr, int64_t 13);"
+   }
+  },
+  "8849": {
+   "results/alerts.jsonl": {
+    "literal": "8192",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_exp_subtract_relu_multiply_relu_add_expand_dims_kernel(float* __restrict__ expand_dims_intermediate_ptr, float* __restrict__ t_1_ptr, int64_t 8192) {"
+   },
+   "source_sha256": "c8cfe39a6ecb298ee3747559e9780e6caef2781b3d7af6f5e4693acb791cf599",
+   "round1.jsonl": {
+    "literal": "8192",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_exp_subtract_relu_multiply_relu_add_expand_dims_kernel(float* __restrict__ expand_dims_intermediate_ptr, float* __restrict__ t_1_ptr, int64_t 8192) {"
+   },
+   "round2.jsonl": {
+    "literal": "8192",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_exp_subtract_relu_multiply_relu_add_expand_dims_kernel(float* __restrict__ expand_dims_intermediate_ptr, float* __restrict__ t_1_ptr, int64_t 8192) {"
+   }
+  },
+  "8926": {
+   "results/alerts.jsonl": {
+    "literal": "3",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) take_kernel(double* __restrict__ T_take_ptr, int64_t* __restrict__ lv2_ptr, double* __restrict__ t_0_ptr, int64_t 3, int64_t cse_v3, int64_t s29);"
+   },
+   "source_sha256": "4ce8e66f1e48c0bf9553f17d4462257332d21e4869338f1d7c495e054122f579",
+   "round1.jsonl": {
+    "literal": "3",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) take_kernel(double* __restrict__ T_take_ptr, int64_t* __restrict__ lv2_ptr, double* __restrict__ t_0_ptr, int64_t 3, int64_t cse_v3, int64_t s29);"
+   },
+   "round2.jsonl": {
+    "literal": "3",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) take_kernel(double* __restrict__ T_take_ptr, int64_t* __restrict__ lv2_ptr, double* __restrict__ t_0_ptr, int64_t 3, int64_t cse_v3, int64_t s29);"
+   }
+  },
+  "8966": {
+   "results/alerts.jsonl": {
+    "literal": "255",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul2_kernel(float* __restrict__ lv_ptr, float* __restrict__ lv2_ptr, float* __restrict__ matmul_ptr, int64_t 255, int64_t 8) {"
+   },
+   "source_sha256": "845c94ca55f3106ca0e7e501bf7aef8906da608d0f9d0d16f457d27f418918a1",
+   "round1.jsonl": {
+    "literal": "255",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul2_kernel(float* __restrict__ lv_ptr, float* __restrict__ lv2_ptr, float* __restrict__ matmul_ptr, int64_t 255, int64_t 8) {"
+   },
+   "round2.jsonl": {
+    "literal": "255",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul2_kernel(float* __restrict__ lv_ptr, float* __restrict__ lv2_ptr, float* __restrict__ matmul_ptr, int64_t 255, int64_t 8) {"
+   }
+  },
+  "9007": {
+   "results/alerts.jsonl": {
+    "literal": "1134",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_multiply_cast_greater_kernel(bool* __restrict__ T_greater_intermediate_ptr, signed char* __restrict__ param_0_ptr, int64_t* __restrict__ t_0_ptr, int64_t 1134);"
+   },
+   "source_sha256": "53d5c6036c91cd65c50fe6dafc9d3ec4e64672ce2581515a49530fa801c66a43",
+   "round1.jsonl": {
+    "literal": "1134",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_multiply_cast_greater_kernel(bool* __restrict__ T_greater_intermediate_ptr, signed char* __restrict__ param_0_ptr, int64_t* __restrict__ t_0_ptr, int64_t 1134);"
+   },
+   "round2.jsonl": {
+    "literal": "1134",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) fused_multiply_cast_greater_kernel(bool* __restrict__ T_greater_intermediate_ptr, signed char* __restrict__ param_0_ptr, int64_t* __restrict__ t_0_ptr, int64_t 1134);"
+   }
+  },
+  "9087": {
+   "results/alerts.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul2_kernel(float* __restrict__ lv4_ptr, float* __restrict__ lv5_ptr, float* __restrict__ matmul_ptr, int64_t 2, int64_t s0) {"
+   },
+   "source_sha256": "fe227b7c96b3d18e6023a9976d87e28917b0808916a29f4e33ff2c0ec023d5be",
+   "round1.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul2_kernel(float* __restrict__ lv4_ptr, float* __restrict__ lv5_ptr, float* __restrict__ matmul_ptr, int64_t 2, int64_t s0) {"
+   },
+   "round2.jsonl": {
+    "literal": "2",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul2_kernel(float* __restrict__ lv4_ptr, float* __restrict__ lv5_ptr, float* __restrict__ matmul_ptr, int64_t 2, int64_t s0) {"
+   }
+  },
+  "9176": {
+   "results/alerts.jsonl": {
+    "literal": "2294320",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) floor_mod_kernel(int64_t* __restrict__ T_floor_mod_ptr, int64_t* __restrict__ t_2_ptr, int64_t 2294320, int64_t s90) {"
+   },
+   "source_sha256": "db77c3edead8482f22bdd062b993081123a63e4a9c988bdd75ed416ea3d58b83",
+   "round1.jsonl": {
+    "literal": "2294320",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) floor_mod_kernel(int64_t* __restrict__ T_floor_mod_ptr, int64_t* __restrict__ t_2_ptr, int64_t 2294320, int64_t s90) {"
+   },
+   "round2.jsonl": {
+    "literal": "2294320",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) floor_mod_kernel(int64_t* __restrict__ T_floor_mod_ptr, int64_t* __restrict__ t_2_ptr, int64_t 2294320, int64_t s90) {"
+   }
+  },
+  "9245": {
+   "results/alerts.jsonl": {
+    "literal": "7",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(112) matmul1_kernel(double* __restrict__ lv2_ptr, double* __restrict__ lv3_ptr, float* __restrict__ matmul_ptr, int64_t 7) {"
+   },
+   "source_sha256": "467833790ecc459d342f4ea5bff3a6a90bf1128d11463af2e18298db964e6779",
+   "round1.jsonl": {
+    "literal": "7",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(112) matmul1_kernel(double* __restrict__ lv2_ptr, double* __restrict__ lv3_ptr, float* __restrict__ matmul_ptr, int64_t 7) {"
+   },
+   "round2.jsonl": {
+    "literal": "7",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(112) matmul1_kernel(double* __restrict__ lv2_ptr, double* __restrict__ lv3_ptr, float* __restrict__ matmul_ptr, int64_t 7) {"
+   }
+  },
+  "9299": {
+   "results/alerts.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) split_kernel(double* __restrict__ T_split_ptr, double* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v1) {"
+   },
+   "source_sha256": "4192233d44d6d3795eaec8fc8f33a01667960f8171b01a3a98630c2883ecdf19",
+   "round1.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) split_kernel(double* __restrict__ T_split_ptr, double* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v1) {"
+   },
+   "round2.jsonl": {
+    "literal": "5",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) split_kernel(double* __restrict__ T_split_ptr, double* __restrict__ t_0_ptr, int64_t 5, int64_t cse_v1) {"
+   }
+  },
+  "9317": {
+   "results/alerts.jsonl": {
+    "literal": "6",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul4_kernel(float* __restrict__ lv31_ptr, float* __restrict__ lv32_ptr, float* __restrict__ matmul_ptr, int64_t 6, int64_t s0) {"
+   },
+   "source_sha256": "ab723e4badf1a13b381c7819a60a8878cd00e4c3328fe95e78794d856a54c9aa",
+   "round1.jsonl": {
+    "literal": "6",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul4_kernel(float* __restrict__ lv31_ptr, float* __restrict__ lv32_ptr, float* __restrict__ matmul_ptr, int64_t 6, int64_t s0) {"
+   },
+   "round2.jsonl": {
+    "literal": "6",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul4_kernel(float* __restrict__ lv31_ptr, float* __restrict__ lv32_ptr, float* __restrict__ matmul_ptr, int64_t 6, int64_t s0) {"
+   }
+  },
+  "9413": {
+   "results/alerts.jsonl": {
+    "literal": "200",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) multiply_kernel(int* __restrict__ T_multiply_ptr, int* __restrict__ t_0_ptr, int* __restrict__ t_0_ptr_1, int64_t 200);"
+   },
+   "source_sha256": "b0b42e78e48fffaf0b73d417530f92c79da12650909be46235d3e0afe4146e80",
+   "round1.jsonl": {
+    "literal": "200",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) multiply_kernel(int* __restrict__ T_multiply_ptr, int* __restrict__ t_0_ptr, int* __restrict__ t_0_ptr_1, int64_t 200);"
+   },
+   "round2.jsonl": {
+    "literal": "200",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) multiply_kernel(int* __restrict__ T_multiply_ptr, int* __restrict__ t_0_ptr, int* __restrict__ t_0_ptr_1, int64_t 200);"
+   }
+  },
+  "9472": {
+   "results/alerts.jsonl": {
+    "literal": "3",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(512) matmul1_kernel(float* __restrict__ lv8_ptr, float* __restrict__ matmul_ptr, float* __restrict__ t_0_ptr, int64_t 3);"
+   },
+   "source_sha256": "656a7da02d2c63c315c2d59900265271a8ccf184085511072ad72a6ef0bbd2e0",
+   "round1.jsonl": {
+    "literal": "3",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(512) matmul1_kernel(float* __restrict__ lv8_ptr, float* __restrict__ matmul_ptr, float* __restrict__ t_0_ptr, int64_t 3);"
+   },
+   "round2.jsonl": {
+    "literal": "3",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(512) matmul1_kernel(float* __restrict__ lv8_ptr, float* __restrict__ matmul_ptr, float* __restrict__ t_0_ptr, int64_t 3);"
+   }
+  },
+  "9557": {
+   "results/alerts.jsonl": {
+    "literal": "8",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(half* __restrict__ T_reshape_ptr, half* __restrict__ t_0_ptr, int64_t 8);"
+   },
+   "source_sha256": "bfffe7e7d5ce4c6bc813fe648b493ba71d6f1a98d943c4d1773094d3bab155f6",
+   "round1.jsonl": {
+    "literal": "8",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(half* __restrict__ T_reshape_ptr, half* __restrict__ t_0_ptr, int64_t 8);"
+   },
+   "round2.jsonl": {
+    "literal": "8",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(half* __restrict__ T_reshape_ptr, half* __restrict__ t_0_ptr, int64_t 8);"
+   }
+  },
+  "9707": {
+   "results/alerts.jsonl": {
+    "literal": "1024",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) matmul1_kernel(float* __restrict__ lv6_ptr, float* __restrict__ lv7_ptr, float* __restrict__ matmul_ptr, int64_t 1024);"
+   },
+   "source_sha256": "d04254685b478f5565adb409eecb529c69f8bbf5efdf237b0c80f970fb778fc7",
+   "round1.jsonl": {
+    "literal": "1024",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) matmul1_kernel(float* __restrict__ lv6_ptr, float* __restrict__ lv7_ptr, float* __restrict__ matmul_ptr, int64_t 1024);"
+   },
+   "round2.jsonl": {
+    "literal": "1024",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) matmul1_kernel(float* __restrict__ lv6_ptr, float* __restrict__ lv7_ptr, float* __restrict__ matmul_ptr, int64_t 1024);"
+   }
+  },
+  "9804": {
+   "results/alerts.jsonl": {
+    "literal": "6",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul4_kernel(float* __restrict__ lv31_ptr, float* __restrict__ lv32_ptr, float* __restrict__ matmul_ptr, int64_t 6, int64_t s0) {"
+   },
+   "source_sha256": "81a33397a845562a0a0e6600929fafb04772c73f4b8b0bbc3c054a055efcaabf",
+   "round1.jsonl": {
+    "literal": "6",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul4_kernel(float* __restrict__ lv31_ptr, float* __restrict__ lv32_ptr, float* __restrict__ matmul_ptr, int64_t 6, int64_t s0) {"
+   },
+   "round2.jsonl": {
+    "literal": "6",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(16) matmul4_kernel(float* __restrict__ lv31_ptr, float* __restrict__ lv32_ptr, float* __restrict__ matmul_ptr, int64_t 6, int64_t s0) {"
+   }
+  },
+  "9821": {
+   "results/alerts.jsonl": {
+    "literal": "15",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(signed char* __restrict__ T_reshape_ptr, signed char* __restrict__ t_0_ptr, int64_t 15);"
+   },
+   "source_sha256": "d4dbcfd5d6a2312ab3ec98994817805bb2d2833f8ba94cc457eb5ed0c68a7905",
+   "round1.jsonl": {
+    "literal": "15",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(signed char* __restrict__ T_reshape_ptr, signed char* __restrict__ t_0_ptr, int64_t 15);"
+   },
+   "round2.jsonl": {
+    "literal": "15",
+    "declaration": "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(signed char* __restrict__ T_reshape_ptr, signed char* __restrict__ t_0_ptr, int64_t 15);"
+   }
+  }
+ },
+ "not_verified_by_this_check": [
+  533,
+  2625,
+  3130,
+  5908,
+  9113,
+  9499,
+  9807
+ ]
+}

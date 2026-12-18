@@ -1,0 +1,33 @@
+component,method,seed,status,programs,coverage_records_or_replay_tasks,lines_hit,lines_total,line_pct,branches_taken,branches_total,branch_pct,snapshot
+TorchInductor CUDA backend scheduling,TorchFuzz,2026,final,100000,99722,2689,5818,46.2186,769,2370,32.4473,2026-12-07T22:12:04+08:00
+TorchInductor CUDA backend scheduling,TorchFuzz,173173,final,100000,99712,2676,5818,45.9952,775,2370,32.7004,2026-12-11T00:30:49+08:00
+TorchInductor CUDA backend scheduling,TorchFuzz,941941,final,100000,99714,2675,5818,45.978,770,2370,32.4895,2026-12-09T22:30:54+08:00
+TorchInductor CUDA backend scheduling,LLM+TorchFuzz,2026,final,100000,99821,2944,5818,50.6016,878,2370,37.0464,2026-12-07T22:13:59+08:00
+TorchInductor CUDA backend scheduling,Ours,2026,final,100000,99980,2970,5818,51.0485,878,2370,37.0464,2026-12-07T22:20:53+08:00
+TorchInductor CUDA backend scheduling,Ours,173173,final,100000,99983,3024,5818,51.9766,903,2370,38.1013,2026-12-09T20:00:33+08:00
+TorchInductor CUDA backend scheduling,Ours,941941,final,100000,99976,2965,5818,50.9625,880,2370,37.1308,2026-12-10T01:30:35+08:00
+TorchInductor CUDA backend scheduling,Ours+LLM,2026,final,100000,99984,3005,5818,51.6501,893,2370,37.6793,2026-12-07T22:21:44+08:00
+TorchInductor CUDA backend scheduling,OATest,2026,final,93693,93527,2694,5818,46.3046,775,2370,32.7004,2026-12-07T22:28:20+08:00
+TorchInductor CUDA backend scheduling,OATest,173,final,93722,93592,2728,5818,46.889,776,2370,32.7426,2026-12-12T06:30:36+08:00
+TorchInductor CUDA backend scheduling,OATest,941,final,93679,93529,2719,5818,46.7343,776,2370,32.7426,2026-12-12T09:00:33+08:00
+TorchInductor CUDA backend scheduling,WhiteFox,2026,final,90206,89894,2746,5818,47.1983,778,2370,32.827,2026-12-07T22:23:41+08:00
+TorchInductor CUDA backend scheduling,w/o structure,2026,final,100000,99973,2734,5818,46.9921,791,2370,33.3755,2026-12-07T22:29:25+08:00
+TorchInductor CUDA backend scheduling,w/o structure,173173,final,100000,99972,2734,5818,46.9921,791,2370,33.3755,2026-12-09T19:30:09+08:00
+TorchInductor CUDA backend scheduling,w/o structure,941941,final,100000,99975,2710,5818,46.5796,787,2370,33.2068,2026-12-10T10:30:25+08:00
+TorchInductor CUDA backend scheduling,w/o conditions,2026,final,100000,99849,3004,5818,51.6329,893,2370,37.6793,2026-12-07T22:31:13+08:00
+TorchInductor CUDA backend scheduling,w/o conditions,173173,final,100000,99844,2926,5818,50.2922,858,2370,36.2025,2026-12-11T04:30:11+08:00
+TorchInductor CUDA backend scheduling,w/o conditions,941941,final,100000,99856,2933,5818,50.4125,864,2370,36.4557,2026-12-11T10:00:59+08:00
+TorchInductor CUDA backend scheduling,w/o feedback,2026,final,100000,99993,3007,5818,51.6844,897,2370,37.8481,2026-12-07T22:36:35+08:00
+TorchInductor CUDA backend scheduling,w/o feedback,173173,final,100000,99992,3019,5818,51.8907,899,2370,37.9325,2026-12-10T22:00:51+08:00
+TorchInductor CUDA backend scheduling,w/o feedback,941941,final,100000,99991,2993,5818,51.4438,889,2370,37.5105,2026-12-10T21:00:36+08:00
+TVM CUDA default Relax transforms,TorchFuzz,2026,final,10000,9759,2207,3653,60.4161,2519,10128,24.8716,2026-12-12T19:19:30+08:00
+TVM CUDA default Relax transforms,TorchFuzz,173173,final,10000,9791,2206,3653,60.3887,2518,10128,24.8618,2026-12-12T19:19:30+08:00
+TVM CUDA default Relax transforms,TorchFuzz,941941,final,10000,9759,2207,3653,60.4161,2519,10128,24.8716,2026-12-12T19:19:30+08:00
+TVM CUDA default Relax transforms,LLM+TorchFuzz,2026,final,10000,6743,2235,3653,61.1826,2599,10128,25.6615,2026-12-12T19:19:30+08:00
+TVM CUDA default Relax transforms,Ours,2026,final,10000,9606,2254,3653,61.7027,2643,10128,26.096,2026-12-12T19:19:30+08:00
+TVM CUDA default Relax transforms,Ours,173173,final,10000,9620,2266,3653,62.0312,2666,10128,26.3231,2026-12-12T19:19:30+08:00
+TVM CUDA default Relax transforms,Ours,941941,final,10000,9603,2256,3653,61.7575,2629,10128,25.9577,2026-12-12T19:19:30+08:00
+TVM CUDA default Relax transforms,Ours+LLM,2026,final,10000,9204,2244,3653,61.429,2634,10128,26.0071,2026-12-12T19:19:30+08:00
+TVM CUDA default Relax transforms,OATest,2026,no gcov recording,,,,3653,,,10128,,
+TVM CUDA default Relax transforms,OATest,173,no gcov recording,,,,3653,,,10128,,
+TVM CUDA default Relax transforms,OATest,941,no gcov recording,,,,3653,,,10128,,

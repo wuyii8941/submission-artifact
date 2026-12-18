@@ -1,0 +1,292 @@
+W1205 21:24:55.129000 5 torch/utils/cpp_extension.py:184] [0/0] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0] failed to eagerly compile backwards for dynamic, suppressing in case backwards not needed
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0] Traceback (most recent call last):
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 2464, in _aot_stage2b_bw_compile
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     compiled_bw_func = bw_compiler(bw_module_copy, placeholder_list)
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/schemas.py", line 1530, in __call__
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     output_code = self.compiler_fn(gm, example_inputs)
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_dynamo/backends/common.py", line 114, in _wrapped_bw_compiler
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     disable(
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1653, in _fn
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     return fn(*args, **kwargs)
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]            ^^^^^^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_utils_internal.py", line 169, in wrapper_function
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     return function(*args, **kwargs)
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 3491, in bw_compiler
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     return compile_fx_backward(
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]            ^^^^^^^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 3108, in compile_fx_backward
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     return inner_compile(
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]            ^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 1116, in compile_fx_inner
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     compiled_graph = wrap_compiler_debug(
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]                      ^^^^^^^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_dynamo/repro/after_aot.py", line 329, in debug_wrapper
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     inner_compiled_fn = compiler_fn(gm, example_inputs)
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 1389, in _compile_fx_inner
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     raise InductorError(e, currentframe()).with_traceback(
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 1366, in _compile_fx_inner
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     mb_compiled_graph = fx_codegen_and_compile(
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]                         ^^^^^^^^^^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 2228, in fx_codegen_and_compile
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     return scheme.codegen_and_compile(gm, example_inputs, inputs_to_check, graph_kwargs)
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 1971, in codegen_and_compile
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     compiled_module = graph.compile_to_module()
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/graph.py", line 3173, in compile_to_module
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     return self._compile_to_module()
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/graph.py", line 3179, in _compile_to_module
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     self.codegen_with_cpp_wrapper() if self.cpp_wrapper else self.codegen()
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]                                                              ^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/graph.py", line 3111, in codegen
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     self._update_scheduler()
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/graph.py", line 3105, in _update_scheduler
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     self.scheduler = Scheduler(self.operations)
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/scheduler.py", line 6266, in __init__
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     self._init(nodes)
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/scheduler.py", line 6295, in _init
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     self.nodes = [self.create_scheduler_node(n) for n in nodes]
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/scheduler.py", line 6295, in <listcomp>
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     self.nodes = [self.create_scheduler_node(n) for n in nodes]
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/scheduler.py", line 6761, in create_scheduler_node
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     return SchedulerNode(self, node)
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/scheduler.py", line 4033, in __init__
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     self._compute_attrs()
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/scheduler.py", line 4044, in _compute_attrs
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     self._sizes, body = self.node.simplify_and_reorder(
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/ir.py", line 6332, in simplify_and_reorder
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     ) = self.get_default_sizes_body()
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "<string>", line 6, in get_default_sizes_body_cache_on_self
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/ir.py", line 6282, in get_default_sizes_body
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     body = LoopBody(
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]            ^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/loop_body.py", line 148, in __init__
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     self._init_with_tracing(fn, args)
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/loop_body.py", line 179, in _init_with_tracing
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     self.root_block = LoopBodyBlock(self, fn, args)  # traces
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/loop_body.py", line 664, in __init__
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     ops.output(fn(*args))
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]                ^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/ir.py", line 1281, in store_output
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     return ops.store(output_name or "unnamed", indexer(vars), loader(vars))
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]                                                               ^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/lowering.py", line 950, in inner_fn
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     out = load(index)
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]           ^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/ir.py", line 3964, in loader
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     return inner(reindex(idx))
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]            ^^^^^^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/lowering.py", line 950, in inner_fn
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     out = load(index)
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]           ^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/lowering.py", line 950, in inner_fn
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     out = load(index)
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]           ^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/ir.py", line 3964, in loader
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     return inner(reindex(idx))
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]            ^^^^^^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/lowering.py", line 950, in inner_fn
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     out = load(index)
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]           ^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/ir.py", line 3964, in loader
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     return inner(reindex(idx))
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]            ^^^^^^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/ir.py", line 4964, in loader
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     return ops.index_expr(self.index, self.dtype)
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "<string>", line 200, in index_expr
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/virtualized.py", line 369, in _default
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     return OpsWrapper._wrap(getattr(_ops, name)(*new_args, **new_kwargs))
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "<string>", line 200, in index_expr
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/index_propagation.py", line 334, in _default
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     return self.propagate_sympy(name, args, kwargs)
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/index_propagation.py", line 309, in propagate_sympy
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     new_expr = getattr(SymPyOps, name)(*new_args, **new_kwargs)
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/index_propagation.py", line 98, in index_expr
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     return TypedExpr(value, dtype)
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]            ^^^^^^^^^^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "<string>", line 5, in __init__
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/new_experiments/main_eval_v1/analysis/rootcause/draft_audit_20261204/unsubmitted_review_20261205/compare.py", line 30, in dump
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     return prior(self)
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]            ^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/index_propagation.py", line 69, in __post_init__
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     expr = dtype_to_type(self.dtype)(expr)
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]   File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/sympy/core/expr.py", line 406, in __float__
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0]     raise TypeError("Cannot convert expression to float")
+W1205 21:25:09.519000 5 torch/_functorch/_aot_autograd/graph_compile.py:2482] [0/0] torch._inductor.exc.InductorError: TypeError: Cannot convert expression to float
+Traceback (most recent call last):
+  File "/data1/tzh/new_experiments/main_eval_v1/analysis/rootcause/draft_audit_20261204/unsubmitted_review_20261205/compare.py", line 106, in <module>
+    else:run_one(sys.argv[1])
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/new_experiments/main_eval_v1/analysis/rootcause/draft_audit_20261204/unsubmitted_review_20261205/compare.py", line 80, in run_one
+    runpy.run_path(str(upstream),run_name="__main__")
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/data1/tzh/new_experiments/main_eval_v1/analysis/rootcause/draft_audit_20261204/unsubmitted_review_20261205/runs/M52/positive/example.py", line 11, in <module>
+    torch.compile(norm, dynamic=True, fullgraph=True)(x, w, b)[0].sum().backward()
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_tensor.py", line 647, in backward
+    torch.autograd.backward(
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/autograd/__init__.py", line 406, in backward
+    _engine_run_backward(
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/autograd/graph.py", line 1113, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/autograd/function.py", line 460, in apply_boxed
+    return self._get_user_fn()(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 3655, in backward
+    return CompiledFunction._bwd_fn(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_backward)", line 16, in _compiled_backward
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_backward)", line 10, in impl_fn
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 3711, in _backward_impl
+    compiled_bw = backward_compiler.get_or_compile(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2947, in get_or_compile
+    self.compiled_bw = self.bw_compiler(
+                       ^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/schemas.py", line 1530, in __call__
+    output_code = self.compiler_fn(gm, example_inputs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_dynamo/backends/common.py", line 114, in _wrapped_bw_compiler
+    disable(
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1653, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_utils_internal.py", line 169, in wrapper_function
+    return function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 3491, in bw_compiler
+    return compile_fx_backward(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 3108, in compile_fx_backward
+    return inner_compile(
+           ^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 1116, in compile_fx_inner
+    compiled_graph = wrap_compiler_debug(
+                     ^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_dynamo/repro/after_aot.py", line 329, in debug_wrapper
+    inner_compiled_fn = compiler_fn(gm, example_inputs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 1389, in _compile_fx_inner
+    raise InductorError(e, currentframe()).with_traceback(
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 1366, in _compile_fx_inner
+    mb_compiled_graph = fx_codegen_and_compile(
+                        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 2228, in fx_codegen_and_compile
+    return scheme.codegen_and_compile(gm, example_inputs, inputs_to_check, graph_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/compile_fx.py", line 1971, in codegen_and_compile
+    compiled_module = graph.compile_to_module()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/graph.py", line 3173, in compile_to_module
+    return self._compile_to_module()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/graph.py", line 3179, in _compile_to_module
+    self.codegen_with_cpp_wrapper() if self.cpp_wrapper else self.codegen()
+                                                             ^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/graph.py", line 3111, in codegen
+    self._update_scheduler()
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/graph.py", line 3105, in _update_scheduler
+    self.scheduler = Scheduler(self.operations)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/scheduler.py", line 6266, in __init__
+    self._init(nodes)
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/scheduler.py", line 6295, in _init
+    self.nodes = [self.create_scheduler_node(n) for n in nodes]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/scheduler.py", line 6295, in <listcomp>
+    self.nodes = [self.create_scheduler_node(n) for n in nodes]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/scheduler.py", line 6761, in create_scheduler_node
+    return SchedulerNode(self, node)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/scheduler.py", line 4033, in __init__
+    self._compute_attrs()
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/scheduler.py", line 4044, in _compute_attrs
+    self._sizes, body = self.node.simplify_and_reorder(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/ir.py", line 6332, in simplify_and_reorder
+    ) = self.get_default_sizes_body()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 6, in get_default_sizes_body_cache_on_self
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/ir.py", line 6282, in get_default_sizes_body
+    body = LoopBody(
+           ^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/loop_body.py", line 148, in __init__
+    self._init_with_tracing(fn, args)
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/loop_body.py", line 179, in _init_with_tracing
+    self.root_block = LoopBodyBlock(self, fn, args)  # traces
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/loop_body.py", line 664, in __init__
+    ops.output(fn(*args))
+               ^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/ir.py", line 1281, in store_output
+    return ops.store(output_name or "unnamed", indexer(vars), loader(vars))
+                                                              ^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/lowering.py", line 950, in inner_fn
+    out = load(index)
+          ^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/ir.py", line 3964, in loader
+    return inner(reindex(idx))
+           ^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/lowering.py", line 950, in inner_fn
+    out = load(index)
+          ^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/lowering.py", line 950, in inner_fn
+    out = load(index)
+          ^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/ir.py", line 3964, in loader
+    return inner(reindex(idx))
+           ^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/lowering.py", line 950, in inner_fn
+    out = load(index)
+          ^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/ir.py", line 3964, in loader
+    return inner(reindex(idx))
+           ^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/ir.py", line 4964, in loader
+    return ops.index_expr(self.index, self.dtype)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 200, in index_expr
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/virtualized.py", line 369, in _default
+    return OpsWrapper._wrap(getattr(_ops, name)(*new_args, **new_kwargs))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 200, in index_expr
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/index_propagation.py", line 334, in _default
+    return self.propagate_sympy(name, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/index_propagation.py", line 309, in propagate_sympy
+    new_expr = getattr(SymPyOps, name)(*new_args, **new_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/index_propagation.py", line 98, in index_expr
+    return TypedExpr(value, dtype)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 5, in __init__
+  File "/data1/tzh/new_experiments/main_eval_v1/analysis/rootcause/draft_audit_20261204/unsubmitted_review_20261205/compare.py", line 30, in dump
+    return prior(self)
+           ^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/torch/_inductor/index_propagation.py", line 69, in __post_init__
+    expr = dtype_to_type(self.dtype)(expr)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/tzh/conda-envs/nightly_latest/lib/python3.11/site-packages/sympy/core/expr.py", line 406, in __float__
+    raise TypeError("Cannot convert expression to float")
+torch._inductor.exc.InductorError: TypeError: Cannot convert expression to float

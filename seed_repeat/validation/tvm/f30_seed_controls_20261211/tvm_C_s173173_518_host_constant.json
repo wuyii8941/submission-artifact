@@ -1,0 +1,19 @@
+{
+  "group": "tvm_C_s173173",
+  "case_id": "518",
+  "correction": "host_constant",
+  "observations": [
+    {
+      "device": "cuda:0",
+      "dtype": "torch.float32",
+      "shape": []
+    }
+  ],
+  "source_sha256": "026c2872dc0a6d5ec0d09a8416a397c3e65811f1f3093e5988dd4682bb544ecf",
+  "oracle": {
+    "status": "pass",
+    "forward": [],
+    "t_compile": 0.7912662029266357,
+    "t_total": 5.706362247467041
+  }
+}

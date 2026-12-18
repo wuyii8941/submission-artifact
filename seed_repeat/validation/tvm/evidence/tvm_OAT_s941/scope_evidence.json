@@ -1,0 +1,14 @@
+{
+ "group": "tvm_OAT_s941",
+ "selected_for_replay": null,
+ "adjudicated": 8,
+ "confirmed": 7,
+ "excluded": 1,
+ "roots": [
+  "OA2_inconsistent_tensors",
+  "OA4_mergecomposite_missing_var",
+  "S126_RuntimeError_Check_failed_target_ind",
+  "S162_ValueError_The_function_body_is_expe"
+ ],
+ "method": "crash: normalized traceback signature matched against the frozen known-mechanism table, the main-evaluation M catalogue and the TVM F/T catalogue; unmapped signatures become study-local Sxx mechanisms. numeric: fp64 adjudication recorded by tfk/worker.py.compare (4x/2x rule, plus err_eager_vs_fp64==0 with the compiled result beyond the dtype tolerance), then the main catalogue wrong-result rules by op family; unmapped divergences become Nxx mechanisms."
+}

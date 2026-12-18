@@ -1,0 +1,164 @@
+[
+  {
+    "id": "F03",
+    "name": "control_static",
+    "code": "import torch\nfrom torch.export import Dim\nimport tvm\nfrom tvm.relax.frontend.torch import from_exported_program\n\nclass M(torch.nn.Module):\n\n    def forward(self, x):\n        return torch.squeeze(x[:, :-1] + x[:, 1:], 0)\nx = torch.randn(1, 8)\nep = torch.export.export(M(), (x,), strict=False)\ntry:\n    tvm.compile(from_exported_program(ep), target='cuda')\nexcept Exception as e:\n    print(f'{type(e).__name__}: {e}')\n",
+    "change": "Remove only the dynamic_shapes export argument"
+  },
+  {
+    "id": "F10",
+    "name": "control_static",
+    "code": "import torch\nfrom torch.export import Dim\nimport tvm\nfrom tvm.relax.frontend.torch import from_exported_program\n\nclass M(torch.nn.Module):\n\n    def forward(self, x):\n        return torch.squeeze(x)\nx = torch.randint(5, 30, (4, 160), device='cuda', dtype=torch.int32)\nep = torch.export.export(M(), (x,), strict=False)\ntry:\n    print('Relax result', from_exported_program(ep)['main'].ret_ty)\nexcept Exception as e:\n    print(f'{type(e).__name__}: {e}')\n",
+    "change": "Remove only the dynamic_shapes export argument"
+  },
+  {
+    "id": "F15",
+    "name": "control_static",
+    "code": "import torch\nfrom torch.export import Dim\nimport tvm\nfrom tvm.relax.frontend.torch import from_exported_program\n\nclass M(torch.nn.Module):\n\n    def forward(self, x, mean, var, weight, bias):\n        return torch.nn.functional.batch_norm(x, mean, var, weight, bias, training=False)\nx = torch.randn(10, 17, device='cuda')\nargs = (x, torch.randn(17, device='cuda'), torch.rand(17, device='cuda') + 1, torch.randn(17, device='cuda'), torch.randn(17, device='cuda'))\ndyn = ({0: Dim.AUTO, 1: Dim.AUTO}, {0: Dim.AUTO}, {0: Dim.AUTO}, {0: Dim.AUTO}, {0: Dim.AUTO})\nep = torch.export.export(M(), args, strict=False)\ntry:\n    tvm.compile(from_exported_program(ep), target='cuda')\nexcept Exception as e:\n    print(f'{type(e).__name__}: {e}')\n",
+    "change": "Remove only the dynamic_shapes export argument"
+  },
+  {
+    "id": "F24",
+    "name": "control_static",
+    "code": "import torch\nimport torch.nn.functional as F\nimport tvm\nfrom tvm.relax.frontend.torch import from_exported_program\n\nclass M(torch.nn.Module):\n\n    def forward(self, x):\n        return F.interpolate(x, scale_factor=2.0, mode='bilinear', align_corners=False)\nx = torch.randn(2, 4, 12, 17, device='cuda')\ndyn = ({d: torch.export.Dim.AUTO for d in range(4)},)\nep = torch.export.export(M(), (x,), strict=False)\ntry:\n    tvm.compile(from_exported_program(ep), target='cuda')\nexcept Exception as e:\n    print(f'{type(e).__name__}: {e}')\n",
+    "change": "Remove only the dynamic_shapes export argument"
+  },
+  {
+    "id": "F25",
+    "name": "control_static",
+    "code": "import torch\nimport tvm\nfrom tvm.relax.frontend.torch import from_exported_program\n\nclass M(torch.nn.Module):\n\n    def forward(self, b):\n        return torch.chunk(b, 2, dim=1)[0]\nb = torch.ones(1, 8, 1, dtype=torch.float64, device='cuda')\nep = torch.export.export(M(), (b,), strict=False)\ntry:\n    tvm.compile(from_exported_program(ep, run_ep_decomposition=False), target='cuda')\nexcept Exception as e:\n    print(f'{type(e).__name__}: {e}')\n",
+    "change": "Remove only the dynamic_shapes export argument"
+  },
+  {
+    "id": "T13",
+    "name": "control_static",
+    "code": "import torch\nfrom torch.export import Dim\nimport tvm\nfrom tvm.relax.frontend.torch import from_exported_program\n\nclass M(torch.nn.Module):\n\n    def forward(self, x):\n        return x.reshape(5, 1)\nx = torch.randn(5, device='cuda')\nep = torch.export.export(M(), (x,), strict=False)\ntry:\n    tvm.compile(from_exported_program(ep), target='cuda')\nexcept Exception as e:\n    print(f'{type(e).__name__}: {e}')\n",
+    "change": "Remove only the dynamic_shapes export argument"
+  },
+  {
+    "id": "T25",
+    "name": "control_static",
+    "code": "import torch\nimport tvm\nfrom torch.export import Dim\nfrom tvm.relax.frontend.torch import from_exported_program\n\nclass M(torch.nn.Module):\n\n    def forward(self, b, a):\n        flat = b.reshape(-1)\n        return torch.remainder(flat + 1, a.shape[0] + 1)\nb = torch.randint(0, 9, (4, 5), device='cuda', dtype=torch.int64)\na = torch.randint(1, 9, (7,), device='cuda', dtype=torch.int64)\nep = torch.export.export(M(), (b, a), strict=False)\ntry:\n    tvm.compile(from_exported_program(ep), target='cuda')\nexcept Exception as e:\n    lines = str(e).splitlines()\n    print(f'{type(e).__name__}: {lines[0]}')\n",
+    "change": "Remove only the dynamic_shapes export argument"
+  },
+  {
+    "id": "T34",
+    "name": "control_static",
+    "code": "import torch\nimport tvm\nfrom torch.export import Dim\nfrom tvm.relax.frontend.torch import from_exported_program\n\nclass M(torch.nn.Module):\n\n    def forward(self, x):\n        n = x.shape[0]\n        k = (n + 1) // 2\n        a = x.narrow(0, 0, k)\n        b = x.narrow(0, n - k, k)\n        return (a * 2.0, torch.tanh(b) + 1.0)\nx = torch.randn(9, 12, device='cuda')\nep = torch.export.export(M(), (x,), strict=False)\ntry:\n    tvm.compile(from_exported_program(ep), target='cuda')\nexcept Exception as e:\n    print(f'{type(e).__name__}: {e}')\n",
+    "change": "Remove only the dynamic_shapes export argument"
+  },
+  {
+    "id": "T41",
+    "name": "control_static",
+    "code": "import torch\nimport torch.nn.functional as F\nimport tvm\nfrom torch.export import Dim\nfrom tvm.relax.frontend.torch import from_exported_program\n\nclass M(torch.nn.Module):\n\n    def forward(self, x, w, b):\n        return F.group_norm(x, 1, weight=w, bias=b)\nx = torch.randn(16, 11, dtype=torch.float16, device='cuda')\nw = torch.randn(11, dtype=torch.float16, device='cuda')\nb = torch.randn(11, dtype=torch.float16, device='cuda')\nd = Dim.AUTO\nep = torch.export.export(M(), (x, w, b), strict=False)\ntry:\n    tvm.compile(from_exported_program(ep), target='cuda')\nexcept Exception as e:\n    print(next((line for line in str(e).splitlines() if line.startswith('Error message:'))))\n",
+    "change": "Remove only the dynamic_shapes export argument"
+  },
+  {
+    "id": "T42",
+    "name": "control_static",
+    "code": "import torch\nimport torch.nn.functional as F\nimport tvm\nfrom torch.export import Dim\nfrom tvm.relax.frontend.torch import from_exported_program\n\nclass M(torch.nn.Module):\n\n    def forward(self, ids):\n        w = torch.ones((6, 4), dtype=torch.float64, device='cuda')\n        return F.embedding(ids, w).sum(dim=1)\nids = torch.randint(0, 6, (5, 5, 18), device='cuda')\nep = torch.export.export(M(), (ids,), strict=False)\ntry:\n    tvm.compile(from_exported_program(ep), target='cuda')\nexcept Exception as e:\n    lines = str(e).splitlines()\n    print(f'{type(e).__name__}: {lines[0]}')\n    print([ln for ln in lines if ln.startswith('Error message:')][0])\n",
+    "change": "Remove only the dynamic_shapes export argument"
+  },
+  {
+    "id": "F05",
+    "name": "control",
+    "code": "import torch\nfrom torch.export import Dim\nimport tvm\nfrom tvm.relax.frontend.torch import from_exported_program\n\n\nclass M(torch.nn.Module):\n    def forward(self, x):\n        return torch.clamp(x, 0, 4.0)\n\n\nx = torch.randn(20, device=\"cuda\")\nep = torch.export.export(M(), (x,), dynamic_shapes=({0: Dim.AUTO},), strict=False)\ntry:\n    tvm.compile(from_exported_program(ep), target=\"cuda\")\nexcept Exception as e:\n    print(f\"{type(e).__name__}: {e}\")\n",
+    "change": "Use a Python scalar clamp bound"
+  },
+  {
+    "id": "F13",
+    "name": "control",
+    "code": "import torch\nimport tvm\nfrom tvm.relax.frontend.torch import from_exported_program\n\n\nclass M(torch.nn.Module):\n    def forward(self, x):\n        return torch.sort(x, 0)[0]\n\n\nx = torch.randn((1,), device=\"cuda\")\nep = torch.export.export(M(), (x,), strict=False)\ntry:\n    tvm.compile(from_exported_program(ep), target=\"cuda\")\nexcept Exception as e:\n    print(f\"{type(e).__name__}: {e}\")\n",
+    "change": "Use a length-one vector sort input"
+  },
+  {
+    "id": "F14",
+    "name": "control",
+    "code": "import torch\nimport tvm\nfrom tvm.relax.frontend.torch import from_exported_program\n\n\nclass M(torch.nn.Module):\n    def forward(self, x):\n        # no weight / bias: F.group_norm(x, num_groups)\n        return torch.nn.functional.group_norm(x, 1, weight=torch.ones(1, device=x.device), bias=torch.zeros(1, device=x.device))\n\n\nx = torch.randn(4, 1, device=\"cuda\")\nep = torch.export.export(M(), (x,), strict=False)\ntry:\n    tvm.compile(from_exported_program(ep), target=\"cuda\")\nexcept Exception as e:\n    print(f\"{type(e).__name__}: {e}\")\n",
+    "change": "Provide affine parameters"
+  },
+  {
+    "id": "F16",
+    "name": "control",
+    "code": "import torch\nimport torch.nn.functional as F\nimport tvm\nfrom tvm.relax.frontend.torch import from_exported_program\n\n\nclass M(torch.nn.Module):\n    def forward(self, x):\n        return F.max_pool3d(x, kernel_size=(3, 2, 3), stride=(3, 2, 3),\n                            padding=1, dilation=(1, 2, 1), ceil_mode=True)\n\n\nx = torch.randn(1, 2, 6, 6, 6, device=\"cuda\")\nep = torch.export.export(M(), (x,), strict=False)\ntry:\n    tvm.compile(from_exported_program(ep), target=\"cuda\")\nexcept Exception as e:\n    print(f\"{type(e).__name__}: {e}\")\n",
+    "change": "Specify the stride explicitly"
+  },
+  {
+    "id": "F17",
+    "name": "control",
+    "code": "import torch\nimport tvm\nfrom tvm.relax.frontend.torch import from_exported_program\n\n\nclass M(torch.nn.Module):\n    def forward(self, x):\n        return torch.topk(x, 1, 0)\n\n\nx = torch.randn((1,), device=\"cuda\")\nep = torch.export.export(M(), (x,), strict=False)\ntry:\n    tvm.compile(from_exported_program(ep), target=\"cuda\")\nexcept Exception as e:\n    print(f\"{type(e).__name__}: {e}\")\n",
+    "change": "Use a length-one vector topk input"
+  },
+  {
+    "id": "F20",
+    "name": "control",
+    "code": "import torch\nimport tvm\nfrom tvm.relax.frontend.torch import from_exported_program\n\n\nclass M(torch.nn.Module):\n    def forward(self, x):\n        return torch.xlogy(0.5, torch.ones((), dtype=torch.float32))\n\n\nx = torch.randn((), dtype=torch.float32, device=\"cuda\")\nep = torch.export.export(M(), (x,), strict=False)\ntry:\n    tvm.compile(from_exported_program(ep), target=\"cuda\")\nexcept Exception as e:\n    print(f\"{type(e).__name__}: {e}\")\n",
+    "change": "Use a compile-time scalar"
+  },
+  {
+    "id": "F30",
+    "name": "control",
+    "code": "import torch\nimport tvm\nfrom tvm.relax.frontend.torch import from_exported_program\n\n\nclass M(torch.nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.c = torch.randn(4, device=\"cpu\")   # non-parameter buffer lives on the GPU\n\n    def forward(self, x):\n        return x + self.c\n\n\nx = torch.randn(4, device=\"cpu\")\nep = torch.export.export(M(), (x,), strict=False)\ntry:\n    tvm.compile(from_exported_program(ep), target=\"cuda\")\nexcept Exception as e:\n    print(f\"{type(e).__name__}: {e}\")\n",
+    "change": "Place reference inputs and captured constant on CPU and retain CUDA compilation"
+  },
+  {
+    "id": "F45",
+    "name": "control",
+    "code": "import torch\nimport tvm\nfrom tvm.relax.frontend.torch import from_exported_program\n\n\nclass M(torch.nn.Module):\n    def forward(self, x, s):\n        return torch.slice_scatter(x, s, 0, 1, 3)\n\n\nx = torch.zeros(6, dtype=torch.float32, device=\"cuda\")\ns = torch.ones(2, dtype=torch.float32, device=\"cuda\")\nep = torch.export.export(M(), (x, s), strict=False)\ntry:\n    tvm.compile(from_exported_program(ep), target=\"cuda\")\nexcept Exception as e:\n    print(f\"{type(e).__name__}: {e}\")\n",
+    "change": "Match the source dtype to the destination"
+  },
+  {
+    "id": "T09",
+    "name": "control",
+    "code": "import torch\nimport tvm\nfrom tvm.relax.frontend.torch import from_exported_program\n\n\nclass M(torch.nn.Module):\n    def forward(self, x, a, b):\n        return torch.baddbmm(x, a, b, beta=1, alpha=1)\n\n\nx = torch.randn(1, 5, 10, dtype=torch.float32, device=\"cuda\")\na = torch.randn(1, 5, 5, dtype=torch.float32, device=\"cuda\")\nb = torch.randn(1, 5, 10, dtype=torch.float32, device=\"cuda\")\nep = torch.export.export(M(), (x, a, b), strict=False)\ntry:\n    tvm.compile(from_exported_program(ep), target=\"cuda\")\nexcept Exception as e:\n    lines = str(e).splitlines()\n    print(f\"{type(e).__name__}: {lines[0]}\")\n    print([ln for ln in lines if ln.startswith(\"Error message:\")][0])\n",
+    "change": "Use a nonzero batch extent"
+  },
+  {
+    "id": "T11",
+    "name": "control",
+    "code": "import torch\nimport tvm\nfrom tvm.relax.frontend.torch import from_exported_program\n\n\nclass M(torch.nn.Module):\n    def forward(self, x):\n        return torch.triu(x[0:1], 2).sum(dim=-1)\n\n\nx = torch.randn(5, 10, 5, dtype=torch.float16, device=\"cuda\")\nep = torch.export.export(M(), (x,), strict=False)\ntry:\n    tvm.compile(from_exported_program(ep), target=\"cuda\")\nexcept Exception as e:\n    print(f\"{type(e).__name__}: {e}\")\n",
+    "change": "Remove expand"
+  },
+  {
+    "id": "T12",
+    "name": "control",
+    "code": "import torch\nimport tvm\nfrom tvm.relax.frontend.torch import from_exported_program\n\n\nclass M(torch.nn.Module):\n    def forward(self, a, b):\n        return torch.matmul(a, b)\n\n\na = torch.randn(1, 2, dtype=torch.float32, device=\"cuda\")\nb = torch.randn(2, 10, dtype=torch.float32, device=\"cuda\")\nep = torch.export.export(M(), (a, b), strict=False)\ntry:\n    tvm.compile(from_exported_program(ep), target=\"cuda\")\nexcept Exception as e:\n    print(f\"{type(e).__name__}: {e}\")\n",
+    "change": "Use a nonzero row extent"
+  },
+  {
+    "id": "T31a",
+    "name": "control",
+    "code": "import torch\nimport torch.nn.functional as F\nimport tvm\nfrom tvm.relax.frontend.torch import from_exported_program\n\n\nclass M(torch.nn.Module):\n    def forward(self, x):\n        return F.pad(x, (1, 1), \"constant\", 1.0)\n\n\nx = torch.tensor([True, False, True], device=\"cuda\")\nep = torch.export.export(M(), (x,), strict=False)\ntry:\n    tvm.compile(from_exported_program(ep), target=\"cuda\")\nexcept Exception as e:\n    print(f\"{type(e).__name__}: {e}\")\n",
+    "change": "Use a bool-representable literal"
+  },
+  {
+    "id": "T31b",
+    "name": "control",
+    "code": "import torch\nimport tvm\nfrom tvm.relax.frontend.torch import from_exported_program\n\n\nclass M(torch.nn.Module):\n    def forward(self, x):\n        return torch.sign(x)\n\n\nfor name, x in ((\"bool\", torch.tensor([True, False, True], device=\"cuda\")),\n                (\"uint8\", torch.tensor([0, 3, 7], dtype=torch.uint8, device=\"cuda\"))):\n    x = x.to(torch.int8)\n    ep = torch.export.export(M(), (x,), strict=False)\n    try:\n        tvm.compile(from_exported_program(ep), target=\"cuda\")\n        print(f\"{name}: COMPILE_OK\")\n    except Exception as e:\n        print(f\"{name}: {type(e).__name__}: {str(e).splitlines()[0]}\")\n",
+    "change": "Use signed int8 sign inputs"
+  },
+  {
+    "id": "T33",
+    "name": "control",
+    "code": "import torch\nimport torch.nn.functional as F\nimport tvm\nfrom torch.export import Dim\nfrom tvm.relax.frontend.torch import from_exported_program\n\n\nclass M(torch.nn.Module):\n    def forward(self, x):\n        return F.max_pool2d(x, 2, 3, 0, 1, ceil_mode=False)\n\n\nx = torch.randn(2, 3, 9, 11, device=\"cuda\")\nep = torch.export.export(M(), (x,), dynamic_shapes=({0: Dim.AUTO, 1: Dim.AUTO, 2: Dim.AUTO, 3: Dim.AUTO},), strict=False)\ntry:\n    tvm.compile(from_exported_program(ep), target=\"cuda\")\nexcept Exception as e:\n    print(f\"{type(e).__name__}: {e}\")\n",
+    "change": "Disable ceil_mode"
+  },
+  {
+    "id": "T35",
+    "name": "control",
+    "code": "import torch\nimport tvm\nfrom tvm.relax.frontend.torch import from_exported_program\n\n\nclass M(torch.nn.Module):\n    def forward(self, x, lo):\n        return torch.clamp(x, min=lo)\n\n\nx = torch.randn(5, 24, 1, device=\"cuda\")\nlo = torch.randn(1, 1, 1, device=\"cuda\")\nep = torch.export.export(M(), (x, lo), strict=False)\ntry:\n    tvm.compile(from_exported_program(ep), target=\"cuda\")\nexcept Exception as e:\n    print(f\"{type(e).__name__}: {e}\")\n",
+    "change": "Use a bound that does not enlarge the input shape"
+  },
+  {
+    "id": "T40",
+    "name": "control",
+    "code": "import torch\nimport tvm\nfrom tvm.relax.frontend.torch import from_exported_program\n\n\nclass M(torch.nn.Module):\n    def forward(self, x):\n        return torch.cumsum(x, dim=0)\n\n\nx = torch.tensor([3.0], device=\"cuda\")\nep = torch.export.export(M(), (x,), strict=False)\ntry:\n    tvm.compile(from_exported_program(ep), target=\"cuda\")\nexcept Exception as e:\n    print(f\"{type(e).__name__}: {e}\")\n",
+    "change": "Use a length-one vector scan input"
+  },
+  {
+    "id": "T12c",
+    "name": "variable_channels",
+    "code": "import torch\nimport torch.nn.functional as F\nimport tvm\nfrom tvm.relax.frontend.torch import from_exported_program\n\n\nclass M(torch.nn.Module):\n    def forward(self, x, w):\n        return F.conv2d(x, w, None, stride=1, padding=1, groups=x.shape[1])\n\n\nx = torch.randn(2, 8, 24, 24, device=\"cuda\")\nw = torch.randn(8, 1, 3, 3, device=\"cuda\")\ndyn = ({d: torch.export.Dim.AUTO for d in range(4)}, {0: torch.export.Dim.AUTO})\nep = torch.export.export(M(), (x, w), dynamic_shapes=dyn, strict=False)\ntry:\n    tvm.compile(from_exported_program(ep), target=\"cuda\")\nexcept Exception as e:\n    print(f\"{type(e).__name__}: {e}\")\n",
+    "change": "Keep both input and weight channel dimensions variable"
+  }
+]

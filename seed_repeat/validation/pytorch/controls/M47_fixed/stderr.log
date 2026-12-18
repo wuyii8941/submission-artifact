@@ -1,0 +1,4 @@
+/data1/tzh/new_experiments/main_eval_v1/analysis/rootcause/draft_audit_20261204/controls/M47_fixed/example.py:3: UserWarning: var(): degrees of freedom is <= 0. Correction should be strictly less than the reduction factor (input numel divided by output numel). (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/ReduceOps.cpp:1940.)
+  y=x.var(dim=1,correction=2)
+/data1/tzh/new_experiments/main_eval_v1/analysis/rootcause/draft_audit_20261204/controls/M47_fixed/example.py:5: UserWarning: var(): degrees of freedom is <= 0. Correction should be strictly less than the reduction factor (input numel divided by output numel). (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/ReduceOps.cpp:1940.)
+  print('constant reference',torch.ones(1,2).var(dim=1,correction=2))

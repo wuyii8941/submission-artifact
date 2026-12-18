@@ -1,0 +1,2 @@
+torch.Size([]) torch.float16 torch.float16 torch.float16
+torch.Size([1, 1]) torch.float32 torch.float32 torch.float32

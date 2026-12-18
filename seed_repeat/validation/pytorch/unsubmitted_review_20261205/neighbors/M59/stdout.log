@@ -1,0 +1,2 @@
+mix_order_reduction False
+eager torch.Size([1, 11])

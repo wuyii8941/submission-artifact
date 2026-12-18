@@ -1,0 +1,1475 @@
+{
+ "prior_minimization": "/data1/tzh/new_experiments/tvm_port/rootcause/repros/T13_min.py",
+ "declarations": {
+  "31": {
+   "results/alerts.jsonl": [
+    "11",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul4_kernel(float* __restrict__ lv5_ptr, float* __restrict__ lv6_ptr, float* __restrict__ matmul_ptr, int64_t 11, int64_t s49) {"
+   ],
+   "round1.jsonl": [
+    "11",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul4_kernel(float* __restrict__ lv5_ptr, float* __restrict__ lv6_ptr, float* __restrict__ matmul_ptr, int64_t 11, int64_t s49) {"
+   ],
+   "round2.jsonl": [
+    "11",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul4_kernel(float* __restrict__ lv5_ptr, float* __restrict__ lv6_ptr, float* __restrict__ matmul_ptr, int64_t 11, int64_t s49) {"
+   ]
+  },
+  "48": {
+   "results/alerts.jsonl": [
+    "850",
+    "extern \"C\" __global__ void __launch_bounds__(1024) floor_mod_kernel(int64_t* __restrict__ T_floor_mod_ptr, int64_t* __restrict__ t_1_ptr, int64_t 850, int64_t s67);"
+   ],
+   "round1.jsonl": [
+    "850",
+    "extern \"C\" __global__ void __launch_bounds__(1024) floor_mod_kernel(int64_t* __restrict__ T_floor_mod_ptr, int64_t* __restrict__ t_1_ptr, int64_t 850, int64_t s67);"
+   ],
+   "round2.jsonl": [
+    "850",
+    "extern \"C\" __global__ void __launch_bounds__(1024) floor_mod_kernel(int64_t* __restrict__ T_floor_mod_ptr, int64_t* __restrict__ t_1_ptr, int64_t 850, int64_t s67);"
+   ]
+  },
+  "56": {
+   "results/alerts.jsonl": [
+    "56",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ t_0_ptr, int64_t 56);"
+   ],
+   "round1.jsonl": [
+    "56",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ t_0_ptr, int64_t 56);"
+   ],
+   "round2.jsonl": [
+    "56",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ t_0_ptr, int64_t 56);"
+   ]
+  },
+  "284": {
+   "results/alerts.jsonl": [
+    "8",
+    "extern \"C\" __global__ void __launch_bounds__(1024) matmul9_kernel(float* __restrict__ lv15_ptr, float* __restrict__ matmul_ptr, float* __restrict__ t_5_ptr, int64_t 8, int64_t cse_v1) {"
+   ],
+   "round1.jsonl": [
+    "8",
+    "extern \"C\" __global__ void __launch_bounds__(1024) matmul9_kernel(float* __restrict__ lv15_ptr, float* __restrict__ matmul_ptr, float* __restrict__ t_5_ptr, int64_t 8, int64_t cse_v1) {"
+   ],
+   "round2.jsonl": [
+    "8",
+    "extern \"C\" __global__ void __launch_bounds__(1024) matmul9_kernel(float* __restrict__ lv15_ptr, float* __restrict__ matmul_ptr, float* __restrict__ t_5_ptr, int64_t 8, int64_t cse_v1) {"
+   ]
+  },
+  "290": {
+   "results/alerts.jsonl": [
+    "6",
+    "extern \"C\" __global__ void __launch_bounds__(512) matmul3_kernel(float* __restrict__ lv5_ptr, float* __restrict__ matmul_ptr, float* __restrict__ t_4_ptr, int64_t 6) {"
+   ],
+   "round1.jsonl": [
+    "6",
+    "extern \"C\" __global__ void __launch_bounds__(512) matmul3_kernel(float* __restrict__ lv5_ptr, float* __restrict__ matmul_ptr, float* __restrict__ t_4_ptr, int64_t 6) {"
+   ],
+   "round2.jsonl": [
+    "6",
+    "extern \"C\" __global__ void __launch_bounds__(512) matmul3_kernel(float* __restrict__ lv5_ptr, float* __restrict__ matmul_ptr, float* __restrict__ t_4_ptr, int64_t 6) {"
+   ]
+  },
+  "295": {
+   "results/alerts.jsonl": [
+    "10",
+    "extern \"C\" __global__ void __launch_bounds__(1024) matmul8_kernel(float* __restrict__ matmul_ptr, double* __restrict__ t_3_ptr, double* __restrict__ t_4_ptr, int64_t 10) {"
+   ],
+   "round1.jsonl": [
+    "10",
+    "extern \"C\" __global__ void __launch_bounds__(1024) matmul8_kernel(float* __restrict__ matmul_ptr, double* __restrict__ t_3_ptr, double* __restrict__ t_4_ptr, int64_t 10) {"
+   ],
+   "round2.jsonl": [
+    "10",
+    "extern \"C\" __global__ void __launch_bounds__(1024) matmul8_kernel(float* __restrict__ matmul_ptr, double* __restrict__ t_3_ptr, double* __restrict__ t_4_ptr, int64_t 10) {"
+   ]
+  },
+  "329": {
+   "results/alerts.jsonl": [
+    "9",
+    "extern \"C\" __global__ void __launch_bounds__(1024) transpose_kernel(float* __restrict__ T_transpose_ptr, float* __restrict__ lv8_ptr, int64_t 9, int64_t cse_v1) {"
+   ],
+   "round1.jsonl": [
+    "9",
+    "extern \"C\" __global__ void __launch_bounds__(1024) transpose_kernel(float* __restrict__ T_transpose_ptr, float* __restrict__ lv8_ptr, int64_t 9, int64_t cse_v1) {"
+   ],
+   "round2.jsonl": [
+    "9",
+    "extern \"C\" __global__ void __launch_bounds__(1024) transpose_kernel(float* __restrict__ T_transpose_ptr, float* __restrict__ lv8_ptr, int64_t 9, int64_t cse_v1) {"
+   ]
+  },
+  "332": {
+   "results/alerts.jsonl": [
+    "3",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul9_kernel(float* __restrict__ lv22_ptr, float* __restrict__ lv23_ptr, float* __restrict__ matmul_ptr, int64_t 3, int64_t s41) {"
+   ],
+   "round1.jsonl": [
+    "3",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul9_kernel(float* __restrict__ lv22_ptr, float* __restrict__ lv23_ptr, float* __restrict__ matmul_ptr, int64_t 3, int64_t s41) {"
+   ],
+   "round2.jsonl": [
+    "3",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul9_kernel(float* __restrict__ lv22_ptr, float* __restrict__ lv23_ptr, float* __restrict__ matmul_ptr, int64_t 3, int64_t s41) {"
+   ]
+  },
+  "402": {
+   "results/alerts.jsonl": [
+    "12",
+    "extern \"C\" __global__ void __launch_bounds__(16) mean_kernel(float* __restrict__ T_divide_ptr, float* __restrict__ t_1_ptr, int64_t 12, int64_t cse_v1, int64_t s50, int64_t s90) {"
+   ],
+   "round1.jsonl": [
+    "12",
+    "extern \"C\" __global__ void __launch_bounds__(16) mean_kernel(float* __restrict__ T_divide_ptr, float* __restrict__ t_1_ptr, int64_t 12, int64_t cse_v1, int64_t s50, int64_t s90) {"
+   ],
+   "round2.jsonl": [
+    "12",
+    "extern \"C\" __global__ void __launch_bounds__(16) mean_kernel(float* __restrict__ T_divide_ptr, float* __restrict__ t_1_ptr, int64_t 12, int64_t cse_v1, int64_t s50, int64_t s90) {"
+   ]
+  },
+  "410": {
+   "results/alerts.jsonl": [
+    "9",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul3_kernel(float* __restrict__ lv5_ptr, float* __restrict__ lv6_ptr, float* __restrict__ matmul_ptr, int64_t 9) {"
+   ],
+   "round1.jsonl": [
+    "9",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul3_kernel(float* __restrict__ lv5_ptr, float* __restrict__ lv6_ptr, float* __restrict__ matmul_ptr, int64_t 9) {"
+   ],
+   "round2.jsonl": [
+    "9",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul3_kernel(float* __restrict__ lv5_ptr, float* __restrict__ lv6_ptr, float* __restrict__ matmul_ptr, int64_t 9) {"
+   ]
+  },
+  "418": {
+   "results/alerts.jsonl": [
+    "3",
+    "extern \"C\" __global__ void __launch_bounds__(1024) matmul6_kernel(half* __restrict__ lv12_ptr, float* __restrict__ matmul_ptr, half* __restrict__ t_3_ptr, int64_t 3) {"
+   ],
+   "round1.jsonl": [
+    "3",
+    "extern \"C\" __global__ void __launch_bounds__(1024) matmul6_kernel(half* __restrict__ lv12_ptr, float* __restrict__ matmul_ptr, half* __restrict__ t_3_ptr, int64_t 3) {"
+   ],
+   "round2.jsonl": [
+    "3",
+    "extern \"C\" __global__ void __launch_bounds__(1024) matmul6_kernel(half* __restrict__ lv12_ptr, float* __restrict__ matmul_ptr, half* __restrict__ t_3_ptr, int64_t 3) {"
+   ]
+  },
+  "559": {
+   "results/alerts.jsonl": [
+    "64",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape1_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv1_ptr, int64_t 64, int64_t cse_v1, int64_t cse_v4, int64_t s50) {"
+   ],
+   "round1.jsonl": [
+    "64",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape1_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv1_ptr, int64_t 64, int64_t cse_v1, int64_t cse_v4, int64_t s50) {"
+   ],
+   "round2.jsonl": [
+    "64",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape1_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv1_ptr, int64_t 64, int64_t cse_v1, int64_t cse_v4, int64_t s50) {"
+   ]
+  },
+  "598": {
+   "results/alerts.jsonl": [
+    "10",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul6_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv12_ptr, float* __restrict__ matmul_ptr, int64_t 10, int64_t s41) {"
+   ],
+   "round1.jsonl": [
+    "10",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul6_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv12_ptr, float* __restrict__ matmul_ptr, int64_t 10, int64_t s41) {"
+   ],
+   "round2.jsonl": [
+    "10",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul6_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv12_ptr, float* __restrict__ matmul_ptr, int64_t 10, int64_t s41) {"
+   ]
+  },
+  "599": {
+   "results/alerts.jsonl": [
+    "11",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul7_kernel(double* __restrict__ lv12_ptr, double* __restrict__ lv13_ptr, float* __restrict__ matmul_ptr, int64_t 11, int64_t s49) {"
+   ],
+   "round1.jsonl": [
+    "11",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul7_kernel(double* __restrict__ lv12_ptr, double* __restrict__ lv13_ptr, float* __restrict__ matmul_ptr, int64_t 11, int64_t s49) {"
+   ],
+   "round2.jsonl": [
+    "11",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul7_kernel(double* __restrict__ lv12_ptr, double* __restrict__ lv13_ptr, float* __restrict__ matmul_ptr, int64_t 11, int64_t s49) {"
+   ]
+  },
+  "878": {
+   "results/alerts.jsonl": [
+    "7",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_full1_minimum_tir_abs_tir_negative_tir_exp1_add1_tir_log1_subtract_kernel(double* __restrict__ T_subtract_intermediate_ptr, double* __restrict__ t_0_ptr, int64_t 7);"
+   ],
+   "round1.jsonl": [
+    "7",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_full1_minimum_tir_abs_tir_negative_tir_exp1_add1_tir_log1_subtract_kernel(double* __restrict__ T_subtract_intermediate_ptr, double* __restrict__ t_0_ptr, int64_t 7);"
+   ],
+   "round2.jsonl": [
+    "7",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_full1_minimum_tir_abs_tir_negative_tir_exp1_add1_tir_log1_subtract_kernel(double* __restrict__ T_subtract_intermediate_ptr, double* __restrict__ t_0_ptr, int64_t 7);"
+   ]
+  },
+  "910": {
+   "results/alerts.jsonl": [
+    "6",
+    "extern \"C\" __global__ void __launch_bounds__(256) group_norm_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv_ptr, float* __restrict__ lv1_ptr, float* __restrict__ t_0_ptr, int64_t 6);"
+   ],
+   "round1.jsonl": [
+    "6",
+    "extern \"C\" __global__ void __launch_bounds__(256) group_norm_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv_ptr, float* __restrict__ lv1_ptr, float* __restrict__ t_0_ptr, int64_t 6);"
+   ],
+   "round2.jsonl": [
+    "6",
+    "extern \"C\" __global__ void __launch_bounds__(256) group_norm_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv_ptr, float* __restrict__ lv1_ptr, float* __restrict__ t_0_ptr, int64_t 6);"
+   ]
+  },
+  "1148": {
+   "results/alerts.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_split1_kernel(short* __restrict__ T_split_intermediate_ptr, short* __restrict__ lv2_ptr, int64_t 2, int64_t cse_v1) {"
+   ],
+   "round1.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_split1_kernel(short* __restrict__ T_split_intermediate_ptr, short* __restrict__ lv2_ptr, int64_t 2, int64_t cse_v1) {"
+   ],
+   "round2.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_split1_kernel(short* __restrict__ T_split_intermediate_ptr, short* __restrict__ lv2_ptr, int64_t 2, int64_t cse_v1) {"
+   ]
+  },
+  "1460": {
+   "results/alerts.jsonl": [
+    "24",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv2_ptr, int64_t 24, int64_t cse_v2, int64_t s67) {"
+   ],
+   "round1.jsonl": [
+    "24",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv2_ptr, int64_t 24, int64_t cse_v2, int64_t s67) {"
+   ],
+   "round2.jsonl": [
+    "24",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv2_ptr, int64_t 24, int64_t cse_v2, int64_t s67) {"
+   ]
+  },
+  "1477": {
+   "results/alerts.jsonl": [
+    "18",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_abs_floor_mod_kernel(int64_t* __restrict__ T_floor_mod_intermediate_ptr, int64_t* __restrict__ t_0_ptr, int64_t 18) {"
+   ],
+   "round1.jsonl": [
+    "18",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_abs_floor_mod_kernel(int64_t* __restrict__ T_floor_mod_intermediate_ptr, int64_t* __restrict__ t_0_ptr, int64_t 18) {"
+   ],
+   "round2.jsonl": [
+    "18",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_abs_floor_mod_kernel(int64_t* __restrict__ T_floor_mod_intermediate_ptr, int64_t* __restrict__ t_0_ptr, int64_t 18) {"
+   ]
+  },
+  "1571": {
+   "results/alerts.jsonl": [
+    "4",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape5_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv14_ptr, int64_t 4, int64_t cse_v1, int64_t cse_v2) {"
+   ],
+   "round1.jsonl": [
+    "4",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape5_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv14_ptr, int64_t 4, int64_t cse_v1, int64_t cse_v2) {"
+   ],
+   "round2.jsonl": [
+    "4",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape5_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv14_ptr, int64_t 4, int64_t cse_v1, int64_t cse_v2) {"
+   ]
+  },
+  "1823": {
+   "results/alerts.jsonl": [
+    "16",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul7_kernel(float* __restrict__ lv15_ptr, float* __restrict__ lv17_ptr, float* __restrict__ matmul_ptr, int64_t 16, int64_t s1) {"
+   ],
+   "round1.jsonl": [
+    "16",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul7_kernel(float* __restrict__ lv15_ptr, float* __restrict__ lv17_ptr, float* __restrict__ matmul_ptr, int64_t 16, int64_t s1) {"
+   ],
+   "round2.jsonl": [
+    "16",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul7_kernel(float* __restrict__ lv15_ptr, float* __restrict__ lv17_ptr, float* __restrict__ matmul_ptr, int64_t 16, int64_t s1) {"
+   ]
+  },
+  "1991": {
+   "results/alerts.jsonl": [
+    "17",
+    "extern \"C\" __global__ void __launch_bounds__(1024) split1_kernel_1(float* __restrict__ T_split_ptr, float* __restrict__ t_0_ptr, int64_t 17, int64_t 5, int64_t cse_v13, int64_t cse_v3, int64_t cse_v7) {"
+   ],
+   "round1.jsonl": [
+    "17",
+    "extern \"C\" __global__ void __launch_bounds__(1024) split1_kernel_1(float* __restrict__ T_split_ptr, float* __restrict__ t_0_ptr, int64_t 17, int64_t 5, int64_t cse_v13, int64_t cse_v3, int64_t cse_v7) {"
+   ],
+   "round2.jsonl": [
+    "17",
+    "extern \"C\" __global__ void __launch_bounds__(1024) split1_kernel_1(float* __restrict__ T_split_ptr, float* __restrict__ t_0_ptr, int64_t 17, int64_t 5, int64_t cse_v13, int64_t cse_v3, int64_t cse_v7) {"
+   ]
+  },
+  "2255": {
+   "results/alerts.jsonl": [
+    "3",
+    "extern \"C\" __global__ void __launch_bounds__(1024) gather1_kernel(float* __restrict__ T_gather_ptr, int64_t* __restrict__ lv3_ptr, float* __restrict__ t_1_ptr, int64_t 3, int64_t cse_v1, int64_t s29, int64_t s86) {"
+   ],
+   "round1.jsonl": [
+    "3",
+    "extern \"C\" __global__ void __launch_bounds__(1024) gather1_kernel(float* __restrict__ T_gather_ptr, int64_t* __restrict__ lv3_ptr, float* __restrict__ t_1_ptr, int64_t 3, int64_t cse_v1, int64_t s29, int64_t s86) {"
+   ],
+   "round2.jsonl": [
+    "3",
+    "extern \"C\" __global__ void __launch_bounds__(1024) gather1_kernel(float* __restrict__ T_gather_ptr, int64_t* __restrict__ lv3_ptr, float* __restrict__ t_1_ptr, int64_t 3, int64_t cse_v1, int64_t s29, int64_t s86) {"
+   ]
+  },
+  "2382": {
+   "results/alerts.jsonl": [
+    "3",
+    "extern \"C\" __global__ void __launch_bounds__(1024) cumprod_kernel_2(float* __restrict__ T_multiply_ptr, float* __restrict__ data_buf_ptr, float* __restrict__ output_buf_ptr, int64_t 3, int cse_v2);"
+   ],
+   "round1.jsonl": [
+    "3",
+    "extern \"C\" __global__ void __launch_bounds__(1024) cumprod_kernel_2(float* __restrict__ T_multiply_ptr, float* __restrict__ data_buf_ptr, float* __restrict__ output_buf_ptr, int64_t 3, int cse_v2);"
+   ],
+   "round2.jsonl": [
+    "3",
+    "extern \"C\" __global__ void __launch_bounds__(1024) cumprod_kernel_2(float* __restrict__ T_multiply_ptr, float* __restrict__ data_buf_ptr, float* __restrict__ output_buf_ptr, int64_t 3, int cse_v2);"
+   ]
+  },
+  "2536": {
+   "results/alerts.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(short* __restrict__ T_reshape_ptr, short* __restrict__ lv_ptr, int64_t 2) {"
+   ],
+   "round1.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(short* __restrict__ T_reshape_ptr, short* __restrict__ lv_ptr, int64_t 2) {"
+   ],
+   "round2.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(short* __restrict__ T_reshape_ptr, short* __restrict__ lv_ptr, int64_t 2) {"
+   ]
+  },
+  "2557": {
+   "results/alerts.jsonl": [
+    "21",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_clip_broadcast_to_broadcast_to1_where_floor_mod_kernel(int64_t* __restrict__ T_floor_mod_intermediate_ptr, bool* __restrict__ lv2_ptr, int64_t* __restrict__ param_0_ptr, int64_t* __restrict__ t_1_ptr, int64_t 21, int64_t s67);"
+   ],
+   "round1.jsonl": [
+    "21",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_clip_broadcast_to_broadcast_to1_where_floor_mod_kernel(int64_t* __restrict__ T_floor_mod_intermediate_ptr, bool* __restrict__ lv2_ptr, int64_t* __restrict__ param_0_ptr, int64_t* __restrict__ t_1_ptr, int64_t 21, int64_t s67);"
+   ],
+   "round2.jsonl": [
+    "21",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_clip_broadcast_to_broadcast_to1_where_floor_mod_kernel(int64_t* __restrict__ T_floor_mod_intermediate_ptr, bool* __restrict__ lv2_ptr, int64_t* __restrict__ param_0_ptr, int64_t* __restrict__ t_1_ptr, int64_t 21, int64_t s67);"
+   ]
+  },
+  "2592": {
+   "results/alerts.jsonl": [
+    "29",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_layer_norm_broadcast_to1_multiply_kernel(float* __restrict__ t_0_ptr, float* __restrict__ t_0_sum_ptr, int64_t 29, int64_t cse_v1) {"
+   ],
+   "round1.jsonl": [
+    "29",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_layer_norm_broadcast_to1_multiply_kernel(float* __restrict__ t_0_ptr, float* __restrict__ t_0_sum_ptr, int64_t 29, int64_t cse_v1) {"
+   ],
+   "round2.jsonl": [
+    "29",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_layer_norm_broadcast_to1_multiply_kernel(float* __restrict__ t_0_ptr, float* __restrict__ t_0_sum_ptr, int64_t 29, int64_t cse_v1) {"
+   ]
+  },
+  "2603": {
+   "results/alerts.jsonl": [
+    "117",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(double* __restrict__ T_reshape_ptr, double* __restrict__ lv1_ptr, int64_t 117);"
+   ],
+   "round1.jsonl": [
+    "117",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(double* __restrict__ T_reshape_ptr, double* __restrict__ lv1_ptr, int64_t 117);"
+   ],
+   "round2.jsonl": [
+    "117",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(double* __restrict__ T_reshape_ptr, double* __restrict__ lv1_ptr, int64_t 117);"
+   ]
+  },
+  "2622": {
+   "results/alerts.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(1024) concatenate_kernel(float* __restrict__ T_concat_ptr, float* __restrict__ lv1_ptr, float* __restrict__ t_0_ptr, int64_t 2, int64_t cse_v1);"
+   ],
+   "round1.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(1024) concatenate_kernel(float* __restrict__ T_concat_ptr, float* __restrict__ lv1_ptr, float* __restrict__ t_0_ptr, int64_t 2, int64_t cse_v1);"
+   ],
+   "round2.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(1024) concatenate_kernel(float* __restrict__ T_concat_ptr, float* __restrict__ lv1_ptr, float* __restrict__ t_0_ptr, int64_t 2, int64_t cse_v1);"
+   ]
+  },
+  "2625": {
+   "results/alerts.jsonl": [
+    "783",
+    "extern \"C\" __global__ void __launch_bounds__(1024) flip_kernel(double* __restrict__ T_reverse_sequence_ptr, double* __restrict__ t_0_ptr, int64_t 783);"
+   ],
+   "round1.jsonl": [
+    "783",
+    "extern \"C\" __global__ void __launch_bounds__(1024) flip_kernel(double* __restrict__ T_reverse_sequence_ptr, double* __restrict__ t_0_ptr, int64_t 783);"
+   ],
+   "round2.jsonl": [
+    "783",
+    "extern \"C\" __global__ void __launch_bounds__(1024) flip_kernel(double* __restrict__ T_reverse_sequence_ptr, double* __restrict__ t_0_ptr, int64_t 783);"
+   ]
+  },
+  "2631": {
+   "results/alerts.jsonl": [
+    "8",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape2_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv9_ptr, int64_t 8);"
+   ],
+   "round1.jsonl": [
+    "8",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape2_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv9_ptr, int64_t 8);"
+   ],
+   "round2.jsonl": [
+    "8",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape2_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv9_ptr, int64_t 8);"
+   ]
+  },
+  "2653": {
+   "results/alerts.jsonl": [
+    "160",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ t_0_ptr, int64_t 160);"
+   ],
+   "round1.jsonl": [
+    "160",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ t_0_ptr, int64_t 160);"
+   ],
+   "round2.jsonl": [
+    "160",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ t_0_ptr, int64_t 160);"
+   ]
+  },
+  "2654": {
+   "results/alerts.jsonl": [
+    "19",
+    "extern \"C\" __global__ void __launch_bounds__(1024) floor_mod_kernel(int64_t* __restrict__ T_floor_mod_ptr, int64_t* __restrict__ t_2_ptr, int64_t 19, int64_t s90) {"
+   ],
+   "round1.jsonl": [
+    "19",
+    "extern \"C\" __global__ void __launch_bounds__(1024) floor_mod_kernel(int64_t* __restrict__ T_floor_mod_ptr, int64_t* __restrict__ t_2_ptr, int64_t 19, int64_t s90) {"
+   ],
+   "round2.jsonl": [
+    "19",
+    "extern \"C\" __global__ void __launch_bounds__(1024) floor_mod_kernel(int64_t* __restrict__ T_floor_mod_ptr, int64_t* __restrict__ t_2_ptr, int64_t 19, int64_t s90) {"
+   ]
+  },
+  "2660": {
+   "results/alerts.jsonl": [
+    "12",
+    "extern \"C\" __global__ void __launch_bounds__(1024) broadcast_to_kernel(short* __restrict__ T_broadcast_to_ptr, short* __restrict__ t_0_ptr, int64_t 12);"
+   ],
+   "round1.jsonl": [
+    "12",
+    "extern \"C\" __global__ void __launch_bounds__(1024) broadcast_to_kernel(short* __restrict__ T_broadcast_to_ptr, short* __restrict__ t_0_ptr, int64_t 12);"
+   ],
+   "round2.jsonl": [
+    "12",
+    "extern \"C\" __global__ void __launch_bounds__(1024) broadcast_to_kernel(short* __restrict__ T_broadcast_to_ptr, short* __restrict__ t_0_ptr, int64_t 12);"
+   ]
+  },
+  "2687": {
+   "results/alerts.jsonl": [
+    "3",
+    "extern \"C\" __global__ void __launch_bounds__(1024) cumprod_kernel_4(signed char* __restrict__ output_buf_ptr, int* __restrict__ v_ptr, int* __restrict__ v_ptr_1, int* __restrict__ v_ptr_2, signed char* __restrict__ v_ptr_3, int64_t 3, int64_t cse_v13, double cse_v2, int64_t v) {"
+   ],
+   "round1.jsonl": [
+    "3",
+    "extern \"C\" __global__ void __launch_bounds__(1024) cumprod_kernel_4(signed char* __restrict__ output_buf_ptr, int* __restrict__ v_ptr, int* __restrict__ v_ptr_1, int* __restrict__ v_ptr_2, signed char* __restrict__ v_ptr_3, int64_t 3, int64_t cse_v13, double cse_v2, int64_t v) {"
+   ],
+   "round2.jsonl": [
+    "3",
+    "extern \"C\" __global__ void __launch_bounds__(1024) cumprod_kernel_4(signed char* __restrict__ output_buf_ptr, int* __restrict__ v_ptr, int* __restrict__ v_ptr_1, int* __restrict__ v_ptr_2, signed char* __restrict__ v_ptr_3, int64_t 3, int64_t cse_v13, double cse_v2, int64_t v) {"
+   ]
+  },
+  "2688": {
+   "results/alerts.jsonl": [
+    "2320",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ t_0_ptr, int64_t 2320);"
+   ],
+   "round1.jsonl": [
+    "2320",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ t_0_ptr, int64_t 2320);"
+   ],
+   "round2.jsonl": [
+    "2320",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(int64_t* __restrict__ T_reshape_ptr, int64_t* __restrict__ t_0_ptr, int64_t 2320);"
+   ]
+  },
+  "2700": {
+   "results/alerts.jsonl": [
+    "13",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(half* __restrict__ T_reshape_ptr, half* __restrict__ t_0_ptr, int64_t 13);"
+   ],
+   "round1.jsonl": [
+    "13",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(half* __restrict__ T_reshape_ptr, half* __restrict__ t_0_ptr, int64_t 13);"
+   ],
+   "round2.jsonl": [
+    "13",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(half* __restrict__ T_reshape_ptr, half* __restrict__ t_0_ptr, int64_t 13);"
+   ]
+  },
+  "2804": {
+   "results/alerts.jsonl": [
+    "7",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul6_kernel(float* __restrict__ lv14_ptr, float* __restrict__ matmul_ptr, float* __restrict__ t_1_ptr, int64_t 7, int64_t s67) {"
+   ],
+   "round1.jsonl": [
+    "7",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul6_kernel(float* __restrict__ lv14_ptr, float* __restrict__ matmul_ptr, float* __restrict__ t_1_ptr, int64_t 7, int64_t s67) {"
+   ],
+   "round2.jsonl": [
+    "7",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul6_kernel(float* __restrict__ lv14_ptr, float* __restrict__ matmul_ptr, float* __restrict__ t_1_ptr, int64_t 7, int64_t s67) {"
+   ]
+  },
+  "2817": {
+   "results/alerts.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(64) matmul1_kernel(float* __restrict__ matmul_ptr, float* __restrict__ t_3_ptr, float* __restrict__ t_4_ptr, int64_t 2, int64_t s26) {"
+   ],
+   "round1.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(64) matmul1_kernel(float* __restrict__ matmul_ptr, float* __restrict__ t_3_ptr, float* __restrict__ t_4_ptr, int64_t 2, int64_t s26) {"
+   ],
+   "round2.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(64) matmul1_kernel(float* __restrict__ matmul_ptr, float* __restrict__ t_3_ptr, float* __restrict__ t_4_ptr, int64_t 2, int64_t s26) {"
+   ]
+  },
+  "2839": {
+   "results/alerts.jsonl": [
+    "14",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_squeeze_expand_dims_kernel(float* __restrict__ expand_dims_intermediate_ptr, float* __restrict__ lv7_ptr, int64_t 14) {"
+   ],
+   "round1.jsonl": [
+    "14",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_squeeze_expand_dims_kernel(float* __restrict__ expand_dims_intermediate_ptr, float* __restrict__ lv7_ptr, int64_t 14) {"
+   ],
+   "round2.jsonl": [
+    "14",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_squeeze_expand_dims_kernel(float* __restrict__ expand_dims_intermediate_ptr, float* __restrict__ lv7_ptr, int64_t 14) {"
+   ]
+  },
+  "2852": {
+   "results/alerts.jsonl": [
+    "5",
+    "extern \"C\" __global__ void __launch_bounds__(512) fused_matmul_squeeze_multiply_kernel(float* __restrict__ T_multiply_intermediate_ptr, float* __restrict__ lv_ptr, float* __restrict__ lv3_ptr, float* __restrict__ t_0_ptr, int64_t 5);"
+   ],
+   "round1.jsonl": [
+    "5",
+    "extern \"C\" __global__ void __launch_bounds__(512) fused_matmul_squeeze_multiply_kernel(float* __restrict__ T_multiply_intermediate_ptr, float* __restrict__ lv_ptr, float* __restrict__ lv3_ptr, float* __restrict__ t_0_ptr, int64_t 5);"
+   ],
+   "round2.jsonl": [
+    "5",
+    "extern \"C\" __global__ void __launch_bounds__(512) fused_matmul_squeeze_multiply_kernel(float* __restrict__ T_multiply_intermediate_ptr, float* __restrict__ lv_ptr, float* __restrict__ lv3_ptr, float* __restrict__ t_0_ptr, int64_t 5);"
+   ]
+  },
+  "2866": {
+   "results/alerts.jsonl": [
+    "15",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul9_kernel(float* __restrict__ lv17_ptr, float* __restrict__ lv18_ptr, float* __restrict__ matmul_ptr, int64_t 15, int64_t s0) {"
+   ],
+   "round1.jsonl": [
+    "15",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul9_kernel(float* __restrict__ lv17_ptr, float* __restrict__ lv18_ptr, float* __restrict__ matmul_ptr, int64_t 15, int64_t s0) {"
+   ],
+   "round2.jsonl": [
+    "15",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul9_kernel(float* __restrict__ lv17_ptr, float* __restrict__ lv18_ptr, float* __restrict__ matmul_ptr, int64_t 15, int64_t s0) {"
+   ]
+  },
+  "3125": {
+   "results/alerts.jsonl": [
+    "20",
+    "extern \"C\" __global__ void __launch_bounds__(1024) take_kernel(int64_t* __restrict__ T_take_ptr, int64_t* __restrict__ lv4_ptr, int64_t* __restrict__ t_0_ptr, int64_t 20, int64_t cse_v2);"
+   ],
+   "round1.jsonl": [
+    "20",
+    "extern \"C\" __global__ void __launch_bounds__(1024) take_kernel(int64_t* __restrict__ T_take_ptr, int64_t* __restrict__ lv4_ptr, int64_t* __restrict__ t_0_ptr, int64_t 20, int64_t cse_v2);"
+   ],
+   "round2.jsonl": [
+    "20",
+    "extern \"C\" __global__ void __launch_bounds__(1024) take_kernel(int64_t* __restrict__ T_take_ptr, int64_t* __restrict__ lv4_ptr, int64_t* __restrict__ t_0_ptr, int64_t 20, int64_t cse_v2);"
+   ]
+  },
+  "3251": {
+   "results/alerts.jsonl": [
+    "6",
+    "extern \"C\" __global__ void __launch_bounds__(1024) strided_slice_kernel(int64_t* __restrict__ T_dynamic_strided_slice_with_axes_ptr, int64_t* __restrict__ lv17_ptr, int64_t 6, int64_t cse_v1) {"
+   ],
+   "round1.jsonl": [
+    "6",
+    "extern \"C\" __global__ void __launch_bounds__(1024) strided_slice_kernel(int64_t* __restrict__ T_dynamic_strided_slice_with_axes_ptr, int64_t* __restrict__ lv17_ptr, int64_t 6, int64_t cse_v1) {"
+   ],
+   "round2.jsonl": [
+    "6",
+    "extern \"C\" __global__ void __launch_bounds__(1024) strided_slice_kernel(int64_t* __restrict__ T_dynamic_strided_slice_with_axes_ptr, int64_t* __restrict__ lv17_ptr, int64_t 6, int64_t cse_v1) {"
+   ]
+  },
+  "3462": {
+   "results/alerts.jsonl": [
+    "16",
+    "extern \"C\" __global__ void __launch_bounds__(256) softmax_kernel(float* __restrict__ T_softmax_norm_ptr, float* __restrict__ lv1_ptr, int64_t 16) {"
+   ],
+   "round1.jsonl": [
+    "16",
+    "extern \"C\" __global__ void __launch_bounds__(256) softmax_kernel(float* __restrict__ T_softmax_norm_ptr, float* __restrict__ lv1_ptr, int64_t 16) {"
+   ],
+   "round2.jsonl": [
+    "16",
+    "extern \"C\" __global__ void __launch_bounds__(256) softmax_kernel(float* __restrict__ T_softmax_norm_ptr, float* __restrict__ lv1_ptr, int64_t 16) {"
+   ]
+  },
+  "3531": {
+   "results/alerts.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape1_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv12_ptr, int64_t 2) {"
+   ],
+   "round1.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape1_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv12_ptr, int64_t 2) {"
+   ],
+   "round2.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape1_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv12_ptr, int64_t 2) {"
+   ]
+  },
+  "3548": {
+   "results/alerts.jsonl": [
+    "13",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul3_kernel(float* __restrict__ lv4_ptr, float* __restrict__ lv5_ptr, float* __restrict__ matmul_ptr, int64_t 13, int64_t s49) {"
+   ],
+   "round1.jsonl": [
+    "13",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul3_kernel(float* __restrict__ lv4_ptr, float* __restrict__ lv5_ptr, float* __restrict__ matmul_ptr, int64_t 13, int64_t s49) {"
+   ],
+   "round2.jsonl": [
+    "13",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul3_kernel(float* __restrict__ lv4_ptr, float* __restrict__ lv5_ptr, float* __restrict__ matmul_ptr, int64_t 13, int64_t s49) {"
+   ]
+  },
+  "3553": {
+   "results/alerts.jsonl": [
+    "15",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_matmul_cast_kernel(double* __restrict__ compute_intermediate_ptr, double* __restrict__ lv1_ptr, double* __restrict__ t_0_ptr, int64_t 15, int64_t cse_v1);"
+   ],
+   "round1.jsonl": [
+    "15",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_matmul_cast_kernel(double* __restrict__ compute_intermediate_ptr, double* __restrict__ lv1_ptr, double* __restrict__ t_0_ptr, int64_t 15, int64_t cse_v1);"
+   ],
+   "round2.jsonl": [
+    "15",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_matmul_cast_kernel(double* __restrict__ compute_intermediate_ptr, double* __restrict__ lv1_ptr, double* __restrict__ t_0_ptr, int64_t 15, int64_t cse_v1);"
+   ]
+  },
+  "3636": {
+   "results/alerts.jsonl": [
+    "16",
+    "extern \"C\" __global__ void __launch_bounds__(1024) transpose_kernel(float* __restrict__ T_transpose_ptr, float* __restrict__ t_0_ptr, int64_t 16, int64_t cse_v3, int64_t s31) {"
+   ],
+   "round1.jsonl": [
+    "16",
+    "extern \"C\" __global__ void __launch_bounds__(1024) transpose_kernel(float* __restrict__ T_transpose_ptr, float* __restrict__ t_0_ptr, int64_t 16, int64_t cse_v3, int64_t s31) {"
+   ],
+   "round2.jsonl": [
+    "16",
+    "extern \"C\" __global__ void __launch_bounds__(1024) transpose_kernel(float* __restrict__ T_transpose_ptr, float* __restrict__ t_0_ptr, int64_t 16, int64_t cse_v3, int64_t s31) {"
+   ]
+  },
+  "3640": {
+   "results/alerts.jsonl": [
+    "19",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_expand_dims1_transpose_multiply1_broadcast_to1_reshape1_kernel(float* __restrict__ T_reshape_intermediate_ptr, float* __restrict__ t_0_ptr, int64_t 19);"
+   ],
+   "round1.jsonl": [
+    "19",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_expand_dims1_transpose_multiply1_broadcast_to1_reshape1_kernel(float* __restrict__ T_reshape_intermediate_ptr, float* __restrict__ t_0_ptr, int64_t 19);"
+   ],
+   "round2.jsonl": [
+    "19",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_expand_dims1_transpose_multiply1_broadcast_to1_reshape1_kernel(float* __restrict__ T_reshape_intermediate_ptr, float* __restrict__ t_0_ptr, int64_t 19);"
+   ]
+  },
+  "3720": {
+   "results/alerts.jsonl": [
+    "29",
+    "extern \"C\" __global__ void __launch_bounds__(256) group_norm_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv_ptr, float* __restrict__ lv2_ptr, float* __restrict__ t_2_ptr, int64_t 29) {"
+   ],
+   "round1.jsonl": [
+    "29",
+    "extern \"C\" __global__ void __launch_bounds__(256) group_norm_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv_ptr, float* __restrict__ lv2_ptr, float* __restrict__ t_2_ptr, int64_t 29) {"
+   ],
+   "round2.jsonl": [
+    "29",
+    "extern \"C\" __global__ void __launch_bounds__(256) group_norm_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv_ptr, float* __restrict__ lv2_ptr, float* __restrict__ t_2_ptr, int64_t 29) {"
+   ]
+  },
+  "3861": {
+   "results/alerts.jsonl": [
+    "3",
+    "extern \"C\" __global__ void __launch_bounds__(1024) squeeze_kernel(int64_t* __restrict__ T_squeeze_ptr, int64_t* __restrict__ lv7_ptr, int64_t 3);"
+   ],
+   "round1.jsonl": [
+    "3",
+    "extern \"C\" __global__ void __launch_bounds__(1024) squeeze_kernel(int64_t* __restrict__ T_squeeze_ptr, int64_t* __restrict__ lv7_ptr, int64_t 3);"
+   ],
+   "round2.jsonl": [
+    "3",
+    "extern \"C\" __global__ void __launch_bounds__(1024) squeeze_kernel(int64_t* __restrict__ T_squeeze_ptr, int64_t* __restrict__ lv7_ptr, int64_t 3);"
+   ]
+  },
+  "3994": {
+   "results/alerts.jsonl": [
+    "6",
+    "extern \"C\" __global__ void __launch_bounds__(1024) matmul9_kernel(half* __restrict__ lv15_ptr, float* __restrict__ matmul_ptr, half* __restrict__ t_6_ptr, int64_t 6, int64_t cse_v1) {"
+   ],
+   "round1.jsonl": [
+    "6",
+    "extern \"C\" __global__ void __launch_bounds__(1024) matmul9_kernel(half* __restrict__ lv15_ptr, float* __restrict__ matmul_ptr, half* __restrict__ t_6_ptr, int64_t 6, int64_t cse_v1) {"
+   ],
+   "round2.jsonl": [
+    "6",
+    "extern \"C\" __global__ void __launch_bounds__(1024) matmul9_kernel(half* __restrict__ lv15_ptr, float* __restrict__ matmul_ptr, half* __restrict__ t_6_ptr, int64_t 6, int64_t cse_v1) {"
+   ]
+  },
+  "3998": {
+   "results/alerts.jsonl": [
+    "12",
+    "extern \"C\" __global__ void __launch_bounds__(64) matmul7_kernel(float* __restrict__ matmul_ptr, float* __restrict__ t_2_ptr, float* __restrict__ t_3_ptr, int64_t 12, int64_t s0) {"
+   ],
+   "round1.jsonl": [
+    "12",
+    "extern \"C\" __global__ void __launch_bounds__(64) matmul7_kernel(float* __restrict__ matmul_ptr, float* __restrict__ t_2_ptr, float* __restrict__ t_3_ptr, int64_t 12, int64_t s0) {"
+   ],
+   "round2.jsonl": [
+    "12",
+    "extern \"C\" __global__ void __launch_bounds__(64) matmul7_kernel(float* __restrict__ matmul_ptr, float* __restrict__ t_2_ptr, float* __restrict__ t_3_ptr, int64_t 12, int64_t s0) {"
+   ]
+  },
+  "4010": {
+   "results/alerts.jsonl": [
+    "7",
+    "extern \"C\" __global__ void __launch_bounds__(144) matmul4_kernel(float* __restrict__ lv12_ptr, float* __restrict__ lv13_ptr, float* __restrict__ matmul_ptr, int64_t 7) {"
+   ],
+   "round1.jsonl": [
+    "7",
+    "extern \"C\" __global__ void __launch_bounds__(144) matmul4_kernel(float* __restrict__ lv12_ptr, float* __restrict__ lv13_ptr, float* __restrict__ matmul_ptr, int64_t 7) {"
+   ],
+   "round2.jsonl": [
+    "7",
+    "extern \"C\" __global__ void __launch_bounds__(144) matmul4_kernel(float* __restrict__ lv12_ptr, float* __restrict__ lv13_ptr, float* __restrict__ matmul_ptr, int64_t 7) {"
+   ]
+  },
+  "4011": {
+   "results/alerts.jsonl": [
+    "6",
+    "extern \"C\" __global__ void __launch_bounds__(64) matmul3_kernel(float* __restrict__ lv3_ptr, float* __restrict__ lv4_ptr, float* __restrict__ matmul_ptr, int64_t 6, int64_t s23) {"
+   ],
+   "round1.jsonl": [
+    "6",
+    "extern \"C\" __global__ void __launch_bounds__(64) matmul3_kernel(float* __restrict__ lv3_ptr, float* __restrict__ lv4_ptr, float* __restrict__ matmul_ptr, int64_t 6, int64_t s23) {"
+   ],
+   "round2.jsonl": [
+    "6",
+    "extern \"C\" __global__ void __launch_bounds__(64) matmul3_kernel(float* __restrict__ lv3_ptr, float* __restrict__ lv4_ptr, float* __restrict__ matmul_ptr, int64_t 6, int64_t s23) {"
+   ]
+  },
+  "4017": {
+   "results/alerts.jsonl": [
+    "11",
+    "extern \"C\" __global__ void __launch_bounds__(256) softmax_kernel(double* __restrict__ T_softmax_norm_ptr, double* __restrict__ t_3_ptr, int64_t 11, int64_t s26) {"
+   ],
+   "round1.jsonl": [
+    "11",
+    "extern \"C\" __global__ void __launch_bounds__(256) softmax_kernel(double* __restrict__ T_softmax_norm_ptr, double* __restrict__ t_3_ptr, int64_t 11, int64_t s26) {"
+   ],
+   "round2.jsonl": [
+    "11",
+    "extern \"C\" __global__ void __launch_bounds__(256) softmax_kernel(double* __restrict__ T_softmax_norm_ptr, double* __restrict__ t_3_ptr, int64_t 11, int64_t s26) {"
+   ]
+  },
+  "4038": {
+   "results/alerts.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(512) matmul8_kernel(double* __restrict__ lv14_ptr, double* __restrict__ lv16_ptr, float* __restrict__ matmul_ptr, int64_t 2) {"
+   ],
+   "round1.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(512) matmul8_kernel(double* __restrict__ lv14_ptr, double* __restrict__ lv16_ptr, float* __restrict__ matmul_ptr, int64_t 2) {"
+   ],
+   "round2.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(512) matmul8_kernel(double* __restrict__ lv14_ptr, double* __restrict__ lv16_ptr, float* __restrict__ matmul_ptr, int64_t 2) {"
+   ]
+  },
+  "4068": {
+   "results/alerts.jsonl": [
+    "5",
+    "extern \"C\" __global__ void __launch_bounds__(64) matmul9_kernel(float* __restrict__ lv15_ptr, float* __restrict__ lv17_ptr, float* __restrict__ matmul_ptr, int64_t 5) {"
+   ],
+   "round1.jsonl": [
+    "5",
+    "extern \"C\" __global__ void __launch_bounds__(64) matmul9_kernel(float* __restrict__ lv15_ptr, float* __restrict__ lv17_ptr, float* __restrict__ matmul_ptr, int64_t 5) {"
+   ],
+   "round2.jsonl": [
+    "5",
+    "extern \"C\" __global__ void __launch_bounds__(64) matmul9_kernel(float* __restrict__ lv15_ptr, float* __restrict__ lv17_ptr, float* __restrict__ matmul_ptr, int64_t 5) {"
+   ]
+  },
+  "4085": {
+   "results/alerts.jsonl": [
+    "6",
+    "extern \"C\" __global__ void __launch_bounds__(64) matmul8_kernel(float* __restrict__ matmul_ptr, float* __restrict__ t_5_ptr, float* __restrict__ t_6_ptr, int64_t 6, int64_t s41) {"
+   ],
+   "round1.jsonl": [
+    "6",
+    "extern \"C\" __global__ void __launch_bounds__(64) matmul8_kernel(float* __restrict__ matmul_ptr, float* __restrict__ t_5_ptr, float* __restrict__ t_6_ptr, int64_t 6, int64_t s41) {"
+   ],
+   "round2.jsonl": [
+    "6",
+    "extern \"C\" __global__ void __launch_bounds__(64) matmul8_kernel(float* __restrict__ matmul_ptr, float* __restrict__ t_5_ptr, float* __restrict__ t_6_ptr, int64_t 6, int64_t s41) {"
+   ]
+  },
+  "4520": {
+   "results/alerts.jsonl": [
+    "10",
+    "extern \"C\" __global__ void __launch_bounds__(1024) split1_kernel(float* __restrict__ T_split_ptr, float* __restrict__ t_0_ptr, int64_t 10, int64_t cse_v1) {"
+   ],
+   "round1.jsonl": [
+    "10",
+    "extern \"C\" __global__ void __launch_bounds__(1024) split1_kernel(float* __restrict__ T_split_ptr, float* __restrict__ t_0_ptr, int64_t 10, int64_t cse_v1) {"
+   ],
+   "round2.jsonl": [
+    "10",
+    "extern \"C\" __global__ void __launch_bounds__(1024) split1_kernel(float* __restrict__ T_split_ptr, float* __restrict__ t_0_ptr, int64_t 10, int64_t cse_v1) {"
+   ]
+  },
+  "4562": {
+   "results/alerts.jsonl": [
+    "23",
+    "extern \"C\" __global__ void __launch_bounds__(256) log_softmax_kernel(double* __restrict__ compute_ptr, double* __restrict__ t_0_ptr, int64_t 23, int64_t s50) {"
+   ],
+   "round1.jsonl": [
+    "23",
+    "extern \"C\" __global__ void __launch_bounds__(256) log_softmax_kernel(double* __restrict__ compute_ptr, double* __restrict__ t_0_ptr, int64_t 23, int64_t s50) {"
+   ],
+   "round2.jsonl": [
+    "23",
+    "extern \"C\" __global__ void __launch_bounds__(256) log_softmax_kernel(double* __restrict__ compute_ptr, double* __restrict__ t_0_ptr, int64_t 23, int64_t s50) {"
+   ]
+  },
+  "5109": {
+   "results/alerts.jsonl": [
+    "9",
+    "extern \"C\" __global__ void __launch_bounds__(1024) gather1_kernel(bool* __restrict__ T_gather_ptr, bool* __restrict__ lv2_ptr, int64_t* __restrict__ lv3_ptr, int64_t 9, int64_t cse_v1);"
+   ],
+   "round1.jsonl": [
+    "9",
+    "extern \"C\" __global__ void __launch_bounds__(1024) gather1_kernel(bool* __restrict__ T_gather_ptr, bool* __restrict__ lv2_ptr, int64_t* __restrict__ lv3_ptr, int64_t 9, int64_t cse_v1);"
+   ],
+   "round2.jsonl": [
+    "9",
+    "extern \"C\" __global__ void __launch_bounds__(1024) gather1_kernel(bool* __restrict__ T_gather_ptr, bool* __restrict__ lv2_ptr, int64_t* __restrict__ lv3_ptr, int64_t 9, int64_t cse_v1);"
+   ]
+  },
+  "5139": {
+   "results/alerts.jsonl": [
+    "17",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ t_2_ptr, int64_t 17, int64_t 27, int64_t cse_v1, int64_t s0) {"
+   ],
+   "round1.jsonl": [
+    "17",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ t_2_ptr, int64_t 17, int64_t 27, int64_t cse_v1, int64_t s0) {"
+   ],
+   "round2.jsonl": [
+    "17",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ t_2_ptr, int64_t 17, int64_t 27, int64_t cse_v1, int64_t s0) {"
+   ]
+  },
+  "5146": {
+   "results/alerts.jsonl": [
+    "126",
+    "extern \"C\" __global__ void __launch_bounds__(1024) transpose_kernel(float* __restrict__ T_transpose_ptr, float* __restrict__ t_3_ptr, int64_t 126, int64_t cse_v2, int64_t s69) {"
+   ],
+   "round1.jsonl": [
+    "126",
+    "extern \"C\" __global__ void __launch_bounds__(1024) transpose_kernel(float* __restrict__ T_transpose_ptr, float* __restrict__ t_3_ptr, int64_t 126, int64_t cse_v2, int64_t s69) {"
+   ],
+   "round2.jsonl": [
+    "126",
+    "extern \"C\" __global__ void __launch_bounds__(1024) transpose_kernel(float* __restrict__ T_transpose_ptr, float* __restrict__ t_3_ptr, int64_t 126, int64_t cse_v2, int64_t s69) {"
+   ]
+  },
+  "5147": {
+   "results/alerts.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul8_kernel(float* __restrict__ lv17_ptr, float* __restrict__ lv18_ptr, float* __restrict__ matmul_ptr, int64_t 2, int64_t s87) {"
+   ],
+   "round1.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul8_kernel(float* __restrict__ lv17_ptr, float* __restrict__ lv18_ptr, float* __restrict__ matmul_ptr, int64_t 2, int64_t s87) {"
+   ],
+   "round2.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul8_kernel(float* __restrict__ lv17_ptr, float* __restrict__ lv18_ptr, float* __restrict__ matmul_ptr, int64_t 2, int64_t s87) {"
+   ]
+  },
+  "5161": {
+   "results/alerts.jsonl": [
+    "15",
+    "extern \"C\" __global__ void __launch_bounds__(32) matmul4_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv12_ptr, float* __restrict__ matmul_ptr, int64_t 15) {"
+   ],
+   "round1.jsonl": [
+    "15",
+    "extern \"C\" __global__ void __launch_bounds__(32) matmul4_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv12_ptr, float* __restrict__ matmul_ptr, int64_t 15) {"
+   ],
+   "round2.jsonl": [
+    "15",
+    "extern \"C\" __global__ void __launch_bounds__(32) matmul4_kernel(float* __restrict__ lv11_ptr, float* __restrict__ lv12_ptr, float* __restrict__ matmul_ptr, int64_t 15) {"
+   ]
+  },
+  "5187": {
+   "results/alerts.jsonl": [
+    "8",
+    "extern \"C\" __global__ void __launch_bounds__(1024) expand_dims_kernel(double* __restrict__ expand_dims_ptr, double* __restrict__ t_0_ptr, int64_t 8) {"
+   ],
+   "round1.jsonl": [
+    "8",
+    "extern \"C\" __global__ void __launch_bounds__(1024) expand_dims_kernel(double* __restrict__ expand_dims_ptr, double* __restrict__ t_0_ptr, int64_t 8) {"
+   ],
+   "round2.jsonl": [
+    "8",
+    "extern \"C\" __global__ void __launch_bounds__(1024) expand_dims_kernel(double* __restrict__ expand_dims_ptr, double* __restrict__ t_0_ptr, int64_t 8) {"
+   ]
+  },
+  "5190": {
+   "results/alerts.jsonl": [
+    "14",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul7_kernel(float* __restrict__ lv15_ptr, float* __restrict__ lv16_ptr, float* __restrict__ matmul_ptr, int64_t 14, int64_t s49) {"
+   ],
+   "round1.jsonl": [
+    "14",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul7_kernel(float* __restrict__ lv15_ptr, float* __restrict__ lv16_ptr, float* __restrict__ matmul_ptr, int64_t 14, int64_t s49) {"
+   ],
+   "round2.jsonl": [
+    "14",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul7_kernel(float* __restrict__ lv15_ptr, float* __restrict__ lv16_ptr, float* __restrict__ matmul_ptr, int64_t 14, int64_t s49) {"
+   ]
+  },
+  "5217": {
+   "results/alerts.jsonl": [
+    "6",
+    "extern \"C\" __global__ void __launch_bounds__(256) softmax_kernel(float* __restrict__ T_softmax_norm_ptr, float* __restrict__ lv15_ptr, int64_t 6, int64_t s8) {"
+   ],
+   "round1.jsonl": [
+    "6",
+    "extern \"C\" __global__ void __launch_bounds__(256) softmax_kernel(float* __restrict__ T_softmax_norm_ptr, float* __restrict__ lv15_ptr, int64_t 6, int64_t s8) {"
+   ],
+   "round2.jsonl": [
+    "6",
+    "extern \"C\" __global__ void __launch_bounds__(256) softmax_kernel(float* __restrict__ T_softmax_norm_ptr, float* __restrict__ lv15_ptr, int64_t 6, int64_t s8) {"
+   ]
+  },
+  "5297": {
+   "results/alerts.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(1024) matmul9_kernel(float* __restrict__ lv25_ptr, float* __restrict__ matmul_ptr, float* __restrict__ t_6_ptr, int64_t 2, int64_t cse_v1) {"
+   ],
+   "round1.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(1024) matmul9_kernel(float* __restrict__ lv25_ptr, float* __restrict__ matmul_ptr, float* __restrict__ t_6_ptr, int64_t 2, int64_t cse_v1) {"
+   ],
+   "round2.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(1024) matmul9_kernel(float* __restrict__ lv25_ptr, float* __restrict__ matmul_ptr, float* __restrict__ t_6_ptr, int64_t 2, int64_t cse_v1) {"
+   ]
+  },
+  "5314": {
+   "results/alerts.jsonl": [
+    "5",
+    "extern \"C\" __global__ void __launch_bounds__(512) matmul2_kernel(double* __restrict__ lv6_ptr, float* __restrict__ matmul_ptr, double* __restrict__ t_1_ptr, int64_t 5) {"
+   ],
+   "round1.jsonl": [
+    "5",
+    "extern \"C\" __global__ void __launch_bounds__(512) matmul2_kernel(double* __restrict__ lv6_ptr, float* __restrict__ matmul_ptr, double* __restrict__ t_1_ptr, int64_t 5) {"
+   ],
+   "round2.jsonl": [
+    "5",
+    "extern \"C\" __global__ void __launch_bounds__(512) matmul2_kernel(double* __restrict__ lv6_ptr, float* __restrict__ matmul_ptr, double* __restrict__ t_1_ptr, int64_t 5) {"
+   ]
+  },
+  "5545": {
+   "results/alerts.jsonl": [
+    "4",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul3_kernel(double* __restrict__ lv5_ptr, double* __restrict__ lv6_ptr, float* __restrict__ matmul_ptr, int64_t 4, int64_t s0);"
+   ],
+   "round1.jsonl": [
+    "4",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul3_kernel(double* __restrict__ lv5_ptr, double* __restrict__ lv6_ptr, float* __restrict__ matmul_ptr, int64_t 4, int64_t s0);"
+   ],
+   "round2.jsonl": [
+    "4",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul3_kernel(double* __restrict__ lv5_ptr, double* __restrict__ lv6_ptr, float* __restrict__ matmul_ptr, int64_t 4, int64_t s0);"
+   ]
+  },
+  "5558": {
+   "results/alerts.jsonl": [
+    "5",
+    "extern \"C\" __global__ void __launch_bounds__(208) matmul4_kernel(float* __restrict__ lv8_ptr, float* __restrict__ lv9_ptr, float* __restrict__ matmul_ptr, int64_t 5) {"
+   ],
+   "round1.jsonl": [
+    "5",
+    "extern \"C\" __global__ void __launch_bounds__(208) matmul4_kernel(float* __restrict__ lv8_ptr, float* __restrict__ lv9_ptr, float* __restrict__ matmul_ptr, int64_t 5) {"
+   ],
+   "round2.jsonl": [
+    "5",
+    "extern \"C\" __global__ void __launch_bounds__(208) matmul4_kernel(float* __restrict__ lv8_ptr, float* __restrict__ lv9_ptr, float* __restrict__ matmul_ptr, int64_t 5) {"
+   ]
+  },
+  "5560": {
+   "results/alerts.jsonl": [
+    "16",
+    "extern \"C\" __global__ void __launch_bounds__(512) matmul1_kernel(float* __restrict__ lv3_ptr, float* __restrict__ matmul_ptr, float* __restrict__ t_3_ptr, int64_t 16) {"
+   ],
+   "round1.jsonl": [
+    "16",
+    "extern \"C\" __global__ void __launch_bounds__(512) matmul1_kernel(float* __restrict__ lv3_ptr, float* __restrict__ matmul_ptr, float* __restrict__ t_3_ptr, int64_t 16) {"
+   ],
+   "round2.jsonl": [
+    "16",
+    "extern \"C\" __global__ void __launch_bounds__(512) matmul1_kernel(float* __restrict__ lv3_ptr, float* __restrict__ matmul_ptr, float* __restrict__ t_3_ptr, int64_t 16) {"
+   ]
+  },
+  "5566": {
+   "results/alerts.jsonl": [
+    "7",
+    "extern \"C\" __global__ void __launch_bounds__(512) fused_matmul_cast_kernel(double* __restrict__ compute_intermediate_ptr, double* __restrict__ lv1_ptr, double* __restrict__ t_0_ptr, int64_t 7);"
+   ],
+   "round1.jsonl": [
+    "7",
+    "extern \"C\" __global__ void __launch_bounds__(512) fused_matmul_cast_kernel(double* __restrict__ compute_intermediate_ptr, double* __restrict__ lv1_ptr, double* __restrict__ t_0_ptr, int64_t 7);"
+   ],
+   "round2.jsonl": [
+    "7",
+    "extern \"C\" __global__ void __launch_bounds__(512) fused_matmul_cast_kernel(double* __restrict__ compute_intermediate_ptr, double* __restrict__ lv1_ptr, double* __restrict__ t_0_ptr, int64_t 7);"
+   ]
+  },
+  "5567": {
+   "results/alerts.jsonl": [
+    "5",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul3_kernel(float* __restrict__ lv4_ptr, float* __restrict__ lv5_ptr, float* __restrict__ matmul_ptr, int64_t 5, int64_t s0) {"
+   ],
+   "round1.jsonl": [
+    "5",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul3_kernel(float* __restrict__ lv4_ptr, float* __restrict__ lv5_ptr, float* __restrict__ matmul_ptr, int64_t 5, int64_t s0) {"
+   ],
+   "round2.jsonl": [
+    "5",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul3_kernel(float* __restrict__ lv4_ptr, float* __restrict__ lv5_ptr, float* __restrict__ matmul_ptr, int64_t 5, int64_t s0) {"
+   ]
+  },
+  "5628": {
+   "results/alerts.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul1_kernel(half* __restrict__ lv1_ptr, float* __restrict__ matmul_ptr, half* __restrict__ t_3_ptr, int64_t 2);"
+   ],
+   "round1.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul1_kernel(half* __restrict__ lv1_ptr, float* __restrict__ matmul_ptr, half* __restrict__ t_3_ptr, int64_t 2);"
+   ],
+   "round2.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul1_kernel(half* __restrict__ lv1_ptr, float* __restrict__ matmul_ptr, half* __restrict__ t_3_ptr, int64_t 2);"
+   ]
+  },
+  "5810": {
+   "results/alerts.jsonl": [
+    "29",
+    "extern \"C\" __global__ void __launch_bounds__(1024) gather_kernel(signed char* __restrict__ T_gather_ptr, signed char* __restrict__ lv_ptr, int64_t* __restrict__ lv1_ptr, int64_t 29, int64_t cse_v1) {"
+   ],
+   "round1.jsonl": [
+    "29",
+    "extern \"C\" __global__ void __launch_bounds__(1024) gather_kernel(signed char* __restrict__ T_gather_ptr, signed char* __restrict__ lv_ptr, int64_t* __restrict__ lv1_ptr, int64_t 29, int64_t cse_v1) {"
+   ],
+   "round2.jsonl": [
+    "29",
+    "extern \"C\" __global__ void __launch_bounds__(1024) gather_kernel(signed char* __restrict__ T_gather_ptr, signed char* __restrict__ lv_ptr, int64_t* __restrict__ lv1_ptr, int64_t 29, int64_t cse_v1) {"
+   ]
+  },
+  "5930": {
+   "results/alerts.jsonl": [
+    "10",
+    "extern \"C\" __global__ void __launch_bounds__(1024) split1_kernel_1(float* __restrict__ T_split_ptr, float* __restrict__ t_0_ptr, int64_t 10, int64_t cse_v1, int64_t cse_v8, int64_t s31) {"
+   ],
+   "round1.jsonl": [
+    "10",
+    "extern \"C\" __global__ void __launch_bounds__(1024) split1_kernel_1(float* __restrict__ T_split_ptr, float* __restrict__ t_0_ptr, int64_t 10, int64_t cse_v1, int64_t cse_v8, int64_t s31) {"
+   ],
+   "round2.jsonl": [
+    "10",
+    "extern \"C\" __global__ void __launch_bounds__(1024) split1_kernel_1(float* __restrict__ T_split_ptr, float* __restrict__ t_0_ptr, int64_t 10, int64_t cse_v1, int64_t cse_v8, int64_t s31) {"
+   ]
+  },
+  "6157": {
+   "results/alerts.jsonl": [
+    "3",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_split_kernel(short* __restrict__ T_split_intermediate_ptr, short* __restrict__ t_0_ptr, int64_t 3, int64_t cse_v2);"
+   ],
+   "round1.jsonl": [
+    "3",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_split_kernel(short* __restrict__ T_split_intermediate_ptr, short* __restrict__ t_0_ptr, int64_t 3, int64_t cse_v2);"
+   ],
+   "round2.jsonl": [
+    "3",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_split_kernel(short* __restrict__ T_split_intermediate_ptr, short* __restrict__ t_0_ptr, int64_t 3, int64_t cse_v2);"
+   ]
+  },
+  "6189": {
+   "results/alerts.jsonl": [
+    "16",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ t_0_ptr, int64_t 16);"
+   ],
+   "round1.jsonl": [
+    "16",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ t_0_ptr, int64_t 16);"
+   ],
+   "round2.jsonl": [
+    "16",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ t_0_ptr, int64_t 16);"
+   ]
+  },
+  "6200": {
+   "results/alerts.jsonl": [
+    "52",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(short* __restrict__ T_reshape_ptr, short* __restrict__ t_0_ptr, int64_t 52);"
+   ],
+   "round1.jsonl": [
+    "52",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(short* __restrict__ T_reshape_ptr, short* __restrict__ t_0_ptr, int64_t 52);"
+   ],
+   "round2.jsonl": [
+    "52",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(short* __restrict__ T_reshape_ptr, short* __restrict__ t_0_ptr, int64_t 52);"
+   ]
+  },
+  "6232": {
+   "results/alerts.jsonl": [
+    "22",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ t_0_ptr, int64_t 22);"
+   ],
+   "round1.jsonl": [
+    "22",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ t_0_ptr, int64_t 22);"
+   ],
+   "round2.jsonl": [
+    "22",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ t_0_ptr, int64_t 22);"
+   ]
+  },
+  "6571": {
+   "results/alerts.jsonl": [
+    "20",
+    "extern \"C\" __global__ void __launch_bounds__(1024) gather_kernel(bool* __restrict__ T_gather_ptr, bool* __restrict__ lv_ptr, int64_t* __restrict__ lv2_ptr, int64_t 20, int64_t 5, int64_t cse_v1) {"
+   ],
+   "round1.jsonl": [
+    "20",
+    "extern \"C\" __global__ void __launch_bounds__(1024) gather_kernel(bool* __restrict__ T_gather_ptr, bool* __restrict__ lv_ptr, int64_t* __restrict__ lv2_ptr, int64_t 20, int64_t 5, int64_t cse_v1) {"
+   ],
+   "round2.jsonl": [
+    "20",
+    "extern \"C\" __global__ void __launch_bounds__(1024) gather_kernel(bool* __restrict__ T_gather_ptr, bool* __restrict__ lv_ptr, int64_t* __restrict__ lv2_ptr, int64_t 20, int64_t 5, int64_t cse_v1) {"
+   ]
+  },
+  "7115": {
+   "results/alerts.jsonl": [
+    "9",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_sigmoid1_multiply_broadcast_to12_kernel(float* __restrict__ T_broadcast_to_intermediate_ptr, float* __restrict__ t_3_ptr, int64_t 9, int64_t cse_v1, int64_t s21) {"
+   ],
+   "round1.jsonl": [
+    "9",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_sigmoid1_multiply_broadcast_to12_kernel(float* __restrict__ T_broadcast_to_intermediate_ptr, float* __restrict__ t_3_ptr, int64_t 9, int64_t cse_v1, int64_t s21) {"
+   ],
+   "round2.jsonl": [
+    "9",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_sigmoid1_multiply_broadcast_to12_kernel(float* __restrict__ T_broadcast_to_intermediate_ptr, float* __restrict__ t_3_ptr, int64_t 9, int64_t cse_v1, int64_t s21) {"
+   ]
+  },
+  "7144": {
+   "results/alerts.jsonl": [
+    "3",
+    "extern \"C\" __global__ void __launch_bounds__(1024) floor_mod_kernel(int64_t* __restrict__ T_floor_mod_ptr, int64_t* __restrict__ lv2_ptr, int64_t 3) {"
+   ],
+   "round1.jsonl": [
+    "3",
+    "extern \"C\" __global__ void __launch_bounds__(1024) floor_mod_kernel(int64_t* __restrict__ T_floor_mod_ptr, int64_t* __restrict__ lv2_ptr, int64_t 3) {"
+   ],
+   "round2.jsonl": [
+    "3",
+    "extern \"C\" __global__ void __launch_bounds__(1024) floor_mod_kernel(int64_t* __restrict__ T_floor_mod_ptr, int64_t* __restrict__ lv2_ptr, int64_t 3) {"
+   ]
+  },
+  "7150": {
+   "results/alerts.jsonl": [
+    "5",
+    "extern \"C\" __global__ void __launch_bounds__(64) matmul8_kernel(float* __restrict__ lv17_ptr, float* __restrict__ lv20_ptr, float* __restrict__ matmul_ptr, int64_t 5) {"
+   ],
+   "round1.jsonl": [
+    "5",
+    "extern \"C\" __global__ void __launch_bounds__(64) matmul8_kernel(float* __restrict__ lv17_ptr, float* __restrict__ lv20_ptr, float* __restrict__ matmul_ptr, int64_t 5) {"
+   ],
+   "round2.jsonl": [
+    "5",
+    "extern \"C\" __global__ void __launch_bounds__(64) matmul8_kernel(float* __restrict__ lv17_ptr, float* __restrict__ lv20_ptr, float* __restrict__ matmul_ptr, int64_t 5) {"
+   ]
+  },
+  "7151": {
+   "results/alerts.jsonl": [
+    "4",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul2_kernel(float* __restrict__ matmul_ptr, float* __restrict__ t_0_ptr, float* __restrict__ t_1_ptr, int64_t 4, int64_t s50) {"
+   ],
+   "round1.jsonl": [
+    "4",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul2_kernel(float* __restrict__ matmul_ptr, float* __restrict__ t_0_ptr, float* __restrict__ t_1_ptr, int64_t 4, int64_t s50) {"
+   ],
+   "round2.jsonl": [
+    "4",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul2_kernel(float* __restrict__ matmul_ptr, float* __restrict__ t_0_ptr, float* __restrict__ t_1_ptr, int64_t 4, int64_t s50) {"
+   ]
+  },
+  "7263": {
+   "results/alerts.jsonl": [
+    "112",
+    "extern \"C\" __global__ void __launch_bounds__(1024) transpose_kernel(float* __restrict__ T_transpose_ptr, float* __restrict__ lv73_ptr, int64_t 112, int64_t cse_v2, int64_t s9) {"
+   ],
+   "round1.jsonl": [
+    "112",
+    "extern \"C\" __global__ void __launch_bounds__(1024) transpose_kernel(float* __restrict__ T_transpose_ptr, float* __restrict__ lv73_ptr, int64_t 112, int64_t cse_v2, int64_t s9) {"
+   ],
+   "round2.jsonl": [
+    "112",
+    "extern \"C\" __global__ void __launch_bounds__(1024) transpose_kernel(float* __restrict__ T_transpose_ptr, float* __restrict__ lv73_ptr, int64_t 112, int64_t cse_v2, int64_t s9) {"
+   ]
+  },
+  "7294": {
+   "results/alerts.jsonl": [
+    "7",
+    "extern \"C\" __global__ void __launch_bounds__(80) matmul7_kernel(float* __restrict__ lv10_ptr, float* __restrict__ lv16_ptr, float* __restrict__ matmul_ptr, int64_t 7) {"
+   ],
+   "round1.jsonl": [
+    "7",
+    "extern \"C\" __global__ void __launch_bounds__(80) matmul7_kernel(float* __restrict__ lv10_ptr, float* __restrict__ lv16_ptr, float* __restrict__ matmul_ptr, int64_t 7) {"
+   ],
+   "round2.jsonl": [
+    "7",
+    "extern \"C\" __global__ void __launch_bounds__(80) matmul7_kernel(float* __restrict__ lv10_ptr, float* __restrict__ lv16_ptr, float* __restrict__ matmul_ptr, int64_t 7) {"
+   ]
+  },
+  "7458": {
+   "results/alerts.jsonl": [
+    "20",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(signed char* __restrict__ T_reshape_ptr, signed char* __restrict__ t_0_ptr, int64_t 20);"
+   ],
+   "round1.jsonl": [
+    "20",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(signed char* __restrict__ T_reshape_ptr, signed char* __restrict__ t_0_ptr, int64_t 20);"
+   ],
+   "round2.jsonl": [
+    "20",
+    "extern \"C\" __global__ void __launch_bounds__(1024) reshape_kernel(signed char* __restrict__ T_reshape_ptr, signed char* __restrict__ t_0_ptr, int64_t 20);"
+   ]
+  },
+  "7497": {
+   "results/alerts.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(1024) cumprod_kernel_5(float* __restrict__ T_multiply_ptr, float* __restrict__ output_buf_ptr, float* __restrict__ t_0_ptr, int64_t 2, int64_t cse_v1, int64_t s50) {"
+   ],
+   "round1.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(1024) cumprod_kernel_5(float* __restrict__ T_multiply_ptr, float* __restrict__ output_buf_ptr, float* __restrict__ t_0_ptr, int64_t 2, int64_t cse_v1, int64_t s50) {"
+   ],
+   "round2.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(1024) cumprod_kernel_5(float* __restrict__ T_multiply_ptr, float* __restrict__ output_buf_ptr, float* __restrict__ t_0_ptr, int64_t 2, int64_t cse_v1, int64_t s50) {"
+   ]
+  },
+  "7580": {
+   "results/alerts.jsonl": [
+    "16",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul4_kernel(double* __restrict__ lv8_ptr, float* __restrict__ matmul_ptr, double* __restrict__ t_1_ptr, int64_t 16, int64_t s0) {"
+   ],
+   "round1.jsonl": [
+    "16",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul4_kernel(double* __restrict__ lv8_ptr, float* __restrict__ matmul_ptr, double* __restrict__ t_1_ptr, int64_t 16, int64_t s0) {"
+   ],
+   "round2.jsonl": [
+    "16",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul4_kernel(double* __restrict__ lv8_ptr, float* __restrict__ matmul_ptr, double* __restrict__ t_1_ptr, int64_t 16, int64_t s0) {"
+   ]
+  },
+  "7611": {
+   "results/alerts.jsonl": [
+    "8",
+    "extern \"C\" __global__ void __launch_bounds__(64) matmul1_kernel(double* __restrict__ lv3_ptr, float* __restrict__ matmul_ptr, double* __restrict__ t_0_ptr, int64_t 8) {"
+   ],
+   "round1.jsonl": [
+    "8",
+    "extern \"C\" __global__ void __launch_bounds__(64) matmul1_kernel(double* __restrict__ lv3_ptr, float* __restrict__ matmul_ptr, double* __restrict__ t_0_ptr, int64_t 8) {"
+   ],
+   "round2.jsonl": [
+    "8",
+    "extern \"C\" __global__ void __launch_bounds__(64) matmul1_kernel(double* __restrict__ lv3_ptr, float* __restrict__ matmul_ptr, double* __restrict__ t_0_ptr, int64_t 8) {"
+   ]
+  },
+  "7617": {
+   "results/alerts.jsonl": [
+    "6",
+    "extern \"C\" __global__ void __launch_bounds__(512) matmul2_kernel(float* __restrict__ lv6_ptr, float* __restrict__ matmul_ptr, float* __restrict__ t_1_ptr, int64_t 6) {"
+   ],
+   "round1.jsonl": [
+    "6",
+    "extern \"C\" __global__ void __launch_bounds__(512) matmul2_kernel(float* __restrict__ lv6_ptr, float* __restrict__ matmul_ptr, float* __restrict__ t_1_ptr, int64_t 6) {"
+   ],
+   "round2.jsonl": [
+    "6",
+    "extern \"C\" __global__ void __launch_bounds__(512) matmul2_kernel(float* __restrict__ lv6_ptr, float* __restrict__ matmul_ptr, float* __restrict__ t_1_ptr, int64_t 6) {"
+   ]
+  },
+  "7693": {
+   "results/alerts.jsonl": [
+    "7",
+    "extern \"C\" __global__ void __launch_bounds__(1024) split_kernel_2(float* __restrict__ T_split_ptr, float* __restrict__ t_0_ptr, int64_t 7, int64_t cse_v10, int64_t cse_v2, int64_t s31) {"
+   ],
+   "round1.jsonl": [
+    "7",
+    "extern \"C\" __global__ void __launch_bounds__(1024) split_kernel_2(float* __restrict__ T_split_ptr, float* __restrict__ t_0_ptr, int64_t 7, int64_t cse_v10, int64_t cse_v2, int64_t s31) {"
+   ],
+   "round2.jsonl": [
+    "7",
+    "extern \"C\" __global__ void __launch_bounds__(1024) split_kernel_2(float* __restrict__ T_split_ptr, float* __restrict__ t_0_ptr, int64_t 7, int64_t cse_v10, int64_t cse_v2, int64_t s31) {"
+   ]
+  },
+  "7811": {
+   "results/alerts.jsonl": [
+    "9",
+    "extern \"C\" __global__ void __launch_bounds__(256) group_norm_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv1_ptr, float* __restrict__ lv2_ptr, float* __restrict__ t_0_ptr, int64_t 9) {"
+   ],
+   "round1.jsonl": [
+    "9",
+    "extern \"C\" __global__ void __launch_bounds__(256) group_norm_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv1_ptr, float* __restrict__ lv2_ptr, float* __restrict__ t_0_ptr, int64_t 9) {"
+   ],
+   "round2.jsonl": [
+    "9",
+    "extern \"C\" __global__ void __launch_bounds__(256) group_norm_kernel(float* __restrict__ T_reshape_ptr, float* __restrict__ lv1_ptr, float* __restrict__ lv2_ptr, float* __restrict__ t_0_ptr, int64_t 9) {"
+   ]
+  },
+  "7812": {
+   "results/alerts.jsonl": [
+    "3",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_split_kernel(int64_t* __restrict__ T_split_intermediate_ptr, int64_t* __restrict__ t_0_ptr, int64_t 3, int64_t s67);"
+   ],
+   "round1.jsonl": [
+    "3",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_split_kernel(int64_t* __restrict__ T_split_intermediate_ptr, int64_t* __restrict__ t_0_ptr, int64_t 3, int64_t s67);"
+   ],
+   "round2.jsonl": [
+    "3",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_split_kernel(int64_t* __restrict__ T_split_intermediate_ptr, int64_t* __restrict__ t_0_ptr, int64_t 3, int64_t s67);"
+   ]
+  },
+  "7826": {
+   "results/alerts.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_split1_cast_multiply_kernel(float* __restrict__ T_multiply_intermediate_ptr, int64_t* __restrict__ lv2_ptr, float* __restrict__ t_1_ptr, int64_t 2, int64_t cse_v2, int64_t s31) {"
+   ],
+   "round1.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_split1_cast_multiply_kernel(float* __restrict__ T_multiply_intermediate_ptr, int64_t* __restrict__ lv2_ptr, float* __restrict__ t_1_ptr, int64_t 2, int64_t cse_v2, int64_t s31) {"
+   ],
+   "round2.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_split1_cast_multiply_kernel(float* __restrict__ T_multiply_intermediate_ptr, int64_t* __restrict__ lv2_ptr, float* __restrict__ t_1_ptr, int64_t 2, int64_t cse_v2, int64_t s31) {"
+   ]
+  },
+  "7936": {
+   "results/alerts.jsonl": [
+    "7",
+    "extern \"C\" __global__ void __launch_bounds__(1024) broadcast_to1_kernel(float* __restrict__ T_broadcast_to_ptr, float* __restrict__ t_0_ptr, int64_t 7);"
+   ],
+   "round1.jsonl": [
+    "7",
+    "extern \"C\" __global__ void __launch_bounds__(1024) broadcast_to1_kernel(float* __restrict__ T_broadcast_to_ptr, float* __restrict__ t_0_ptr, int64_t 7);"
+   ],
+   "round2.jsonl": [
+    "7",
+    "extern \"C\" __global__ void __launch_bounds__(1024) broadcast_to1_kernel(float* __restrict__ T_broadcast_to_ptr, float* __restrict__ t_0_ptr, int64_t 7);"
+   ]
+  },
+  "8559": {
+   "results/alerts.jsonl": [
+    "15",
+    "extern \"C\" __global__ void __launch_bounds__(64) matmul9_kernel(float* __restrict__ matmul_ptr, float* __restrict__ t_7_ptr, float* __restrict__ t_8_ptr, int64_t 15, int64_t s14) {"
+   ],
+   "round1.jsonl": [
+    "15",
+    "extern \"C\" __global__ void __launch_bounds__(64) matmul9_kernel(float* __restrict__ matmul_ptr, float* __restrict__ t_7_ptr, float* __restrict__ t_8_ptr, int64_t 15, int64_t s14) {"
+   ],
+   "round2.jsonl": [
+    "15",
+    "extern \"C\" __global__ void __launch_bounds__(64) matmul9_kernel(float* __restrict__ matmul_ptr, float* __restrict__ t_7_ptr, float* __restrict__ t_8_ptr, int64_t 15, int64_t s14) {"
+   ]
+  },
+  "8584": {
+   "results/alerts.jsonl": [
+    "14",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_clip_broadcast_to10_kernel(float* __restrict__ T_broadcast_to_intermediate_ptr, float* __restrict__ t_3_ptr, int64_t 14, int64_t cse_v1, int64_t s21) {"
+   ],
+   "round1.jsonl": [
+    "14",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_clip_broadcast_to10_kernel(float* __restrict__ T_broadcast_to_intermediate_ptr, float* __restrict__ t_3_ptr, int64_t 14, int64_t cse_v1, int64_t s21) {"
+   ],
+   "round2.jsonl": [
+    "14",
+    "extern \"C\" __global__ void __launch_bounds__(1024) fused_tir_clip_broadcast_to10_kernel(float* __restrict__ T_broadcast_to_intermediate_ptr, float* __restrict__ t_3_ptr, int64_t 14, int64_t cse_v1, int64_t s21) {"
+   ]
+  },
+  "8605": {
+   "results/alerts.jsonl": [
+    "14",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul5_kernel(float* __restrict__ lv4_ptr, float* __restrict__ lv8_ptr, float* __restrict__ matmul_ptr, int64_t 14) {"
+   ],
+   "round1.jsonl": [
+    "14",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul5_kernel(float* __restrict__ lv4_ptr, float* __restrict__ lv8_ptr, float* __restrict__ matmul_ptr, int64_t 14) {"
+   ],
+   "round2.jsonl": [
+    "14",
+    "extern \"C\" __global__ void __launch_bounds__(16) matmul5_kernel(float* __restrict__ lv4_ptr, float* __restrict__ lv8_ptr, float* __restrict__ matmul_ptr, int64_t 14) {"
+   ]
+  },
+  "8903": {
+   "results/alerts.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(1024) matmul7_kernel(float* __restrict__ matmul_ptr, half* __restrict__ t_3_ptr, half* __restrict__ t_4_ptr, int64_t 2) {"
+   ],
+   "round1.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(1024) matmul7_kernel(float* __restrict__ matmul_ptr, half* __restrict__ t_3_ptr, half* __restrict__ t_4_ptr, int64_t 2) {"
+   ],
+   "round2.jsonl": [
+    "2",
+    "extern \"C\" __global__ void __launch_bounds__(1024) matmul7_kernel(float* __restrict__ matmul_ptr, half* __restrict__ t_3_ptr, half* __restrict__ t_4_ptr, int64_t 2) {"
+   ]
+  }
+ }
+}

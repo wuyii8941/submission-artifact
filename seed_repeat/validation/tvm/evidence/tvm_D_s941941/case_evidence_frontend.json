@@ -1,0 +1,637 @@
+{
+ "reference": "/data1/tzh/new_experiments/tvm_port/rootcause/issues/review_20261210",
+ "mechanisms": {
+  "F13": "F13_gather_axis",
+  "F15": "F15_int_cast",
+  "F16": "F16_strides",
+  "F45": "F45_slice_scatter_dtype",
+  "T35": "T35_clamp_tensor_bounds"
+ },
+ "cases": {
+  "454": {
+   "case": "F16",
+   "root_id": "F16_strides",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "1765",
+     "_max_pool3d_with_indices",
+     "output = self._max_pool3d_impl(x, kernel_size, stride, padding, dilation, ceil_mode)"
+    ],
+    [
+     "base_fx_graph_translator.py",
+     "1696",
+     "_max_pool3d_impl",
+     "relax.op.nn.max_pool3d("
+    ]
+   ],
+   "error": "RuntimeError: strides must contain 3 values",
+   "seed": 941996,
+   "mode": "static",
+   "value_kind": "native",
+   "base_sha256": "704ce6641cbf7cd264bdd6c823f4e2296feb0773cb8c2c1c89d55e92758a6a76",
+   "source_sha256": "704ce6641cbf7cd264bdd6c823f4e2296feb0773cb8c2c1c89d55e92758a6a76",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "471": {
+   "case": "F16",
+   "root_id": "F16_strides",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "1765",
+     "_max_pool3d_with_indices",
+     "output = self._max_pool3d_impl(x, kernel_size, stride, padding, dilation, ceil_mode)"
+    ],
+    [
+     "base_fx_graph_translator.py",
+     "1696",
+     "_max_pool3d_impl",
+     "relax.op.nn.max_pool3d("
+    ]
+   ],
+   "error": "RuntimeError: strides must contain 3 values",
+   "seed": 941996,
+   "mode": "static",
+   "value_kind": "near_integer",
+   "base_sha256": "704ce6641cbf7cd264bdd6c823f4e2296feb0773cb8c2c1c89d55e92758a6a76",
+   "source_sha256": "c0aa234250c9f62f09346ace126b8375a990db02ac293430c572ffd662e0023e",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "661": {
+   "case": "F15",
+   "root_id": "F15_int_cast",
+   "frames": [
+    [
+     "exported_program_translator.py",
+     "208",
+     "_batch_norm_legit_no_training",
+     "return self._batch_norm(node, training=False, return_tuple=False)"
+    ],
+    [
+     "exported_program_translator.py",
+     "138",
+     "_batch_norm",
+     "channel = int(self.shape_of(x)[1])"
+    ]
+   ],
+   "error": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+   "seed": 941945,
+   "mode": "dynamic",
+   "value_kind": "near_integer",
+   "base_sha256": "79e321c9c2075ea674e674cb3ba42accf852b0c7c4f45da706e47a04ac93f36f",
+   "source_sha256": "4fee649eb7d52bdbe8c41692bac2c5e1877b4e4cdd34cce411fc9881ee66a9e2",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "775": {
+   "case": "F16",
+   "root_id": "F16_strides",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "1765",
+     "_max_pool3d_with_indices",
+     "output = self._max_pool3d_impl(x, kernel_size, stride, padding, dilation, ceil_mode)"
+    ],
+    [
+     "base_fx_graph_translator.py",
+     "1696",
+     "_max_pool3d_impl",
+     "relax.op.nn.max_pool3d("
+    ]
+   ],
+   "error": "RuntimeError: strides must contain 3 values",
+   "seed": 942359,
+   "mode": "dynamic",
+   "value_kind": "native",
+   "base_sha256": "99aeb7bdbda2bf474b058b7bffc63c969a75892f08d5a8549d861ae3deb08f5c",
+   "source_sha256": "99aeb7bdbda2bf474b058b7bffc63c969a75892f08d5a8549d861ae3deb08f5c",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "888": {
+   "case": "F16",
+   "root_id": "F16_strides",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "1765",
+     "_max_pool3d_with_indices",
+     "output = self._max_pool3d_impl(x, kernel_size, stride, padding, dilation, ceil_mode)"
+    ],
+    [
+     "base_fx_graph_translator.py",
+     "1696",
+     "_max_pool3d_impl",
+     "relax.op.nn.max_pool3d("
+    ]
+   ],
+   "error": "RuntimeError: strides must contain 3 values",
+   "seed": 942408,
+   "mode": "dynamic",
+   "value_kind": "native",
+   "base_sha256": "dce255924a3a4b1126451652301321c06865d51282382613f9d1c25f363c95fc",
+   "source_sha256": "dce255924a3a4b1126451652301321c06865d51282382613f9d1c25f363c95fc",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "992": {
+   "case": "F15",
+   "root_id": "F15_int_cast",
+   "frames": [
+    [
+     "exported_program_translator.py",
+     "208",
+     "_batch_norm_legit_no_training",
+     "return self._batch_norm(node, training=False, return_tuple=False)"
+    ],
+    [
+     "exported_program_translator.py",
+     "138",
+     "_batch_norm",
+     "channel = int(self.shape_of(x)[1])"
+    ]
+   ],
+   "error": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+   "seed": 1455224128,
+   "mode": "dynamic",
+   "value_kind": "native",
+   "base_sha256": "56bcf5405dcc05100b61430d43d7814f8d083164cbc44aae948114720bf25dc6",
+   "source_sha256": "56bcf5405dcc05100b61430d43d7814f8d083164cbc44aae948114720bf25dc6",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "1704": {
+   "case": "F16",
+   "root_id": "F16_strides",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "1765",
+     "_max_pool3d_with_indices",
+     "output = self._max_pool3d_impl(x, kernel_size, stride, padding, dilation, ceil_mode)"
+    ],
+    [
+     "base_fx_graph_translator.py",
+     "1696",
+     "_max_pool3d_impl",
+     "relax.op.nn.max_pool3d("
+    ]
+   ],
+   "error": "RuntimeError: strides must contain 3 values",
+   "seed": 942783,
+   "mode": "static",
+   "value_kind": "integer",
+   "base_sha256": "58206d87aabf064aed84b134edd623eb7fbfbb18be049f3efda57cc4aef03f7d",
+   "source_sha256": "5ddabfe89da9c51b254eed195e6c6283472adbd3e9967f5980fb1dfcc92ea808",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "1782": {
+   "case": "F16",
+   "root_id": "F16_strides",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "1765",
+     "_max_pool3d_with_indices",
+     "output = self._max_pool3d_impl(x, kernel_size, stride, padding, dilation, ceil_mode)"
+    ],
+    [
+     "base_fx_graph_translator.py",
+     "1696",
+     "_max_pool3d_impl",
+     "relax.op.nn.max_pool3d("
+    ]
+   ],
+   "error": "RuntimeError: strides must contain 3 values",
+   "seed": 942810,
+   "mode": "static",
+   "value_kind": "integer",
+   "base_sha256": "35c594335a30ea5c670fe6c99b042bcdfb78a111457cdd89e4b837f41b189847",
+   "source_sha256": "04a22aff74bda1f22a9d7f39dca478243f8623e3baee2327341f99eb55ebb2ca",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "2939": {
+   "case": "F16",
+   "root_id": "F16_strides",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "1765",
+     "_max_pool3d_with_indices",
+     "output = self._max_pool3d_impl(x, kernel_size, stride, padding, dilation, ceil_mode)"
+    ],
+    [
+     "base_fx_graph_translator.py",
+     "1696",
+     "_max_pool3d_impl",
+     "relax.op.nn.max_pool3d("
+    ]
+   ],
+   "error": "RuntimeError: strides must contain 3 values",
+   "seed": 943340,
+   "mode": "static",
+   "value_kind": "native",
+   "base_sha256": "ffa8594eb61529d1cba8e42ec7509eed9b255b4dac202a3d732bcd723304403a",
+   "source_sha256": "ffa8594eb61529d1cba8e42ec7509eed9b255b4dac202a3d732bcd723304403a",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "3165": {
+   "case": "F13",
+   "root_id": "F13_gather_axis",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "2598",
+     "_sort",
+     "values = self.block_builder.emit(relax.op.gather_elements(x, indices, axis=dim))"
+    ]
+   ],
+   "error": "ValueError: GatherElements requires axis to be within the input dimension range [0, -1]. However, the given axis is 0",
+   "seed": 943438,
+   "mode": "static",
+   "value_kind": "native",
+   "base_sha256": "63a8a552b905a62ca8149bda182317466b7ba6c00f578d0f4c38c1d59fdd8bc5",
+   "source_sha256": "63a8a552b905a62ca8149bda182317466b7ba6c00f578d0f4c38c1d59fdd8bc5",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "3329": {
+   "case": "T35",
+   "root_id": "T35_clamp_tensor_bounds",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "400",
+     "_clamp",
+     "a_max = self.block_builder.emit(relax.op.broadcast_to(a_max, self.shape_of(x)))"
+    ]
+   ],
+   "error": "ValueError: broadcast_to expects the input tensor shape is broadcastable to the target shape. The target shape at dim 1 is T.int64(1) while the input tensor shape at dim 0 is T.int64(2), which are not equal.",
+   "seed": 943523,
+   "mode": "static",
+   "value_kind": "integer",
+   "base_sha256": "46660b1ecadd9367dc3c737429ad27801d3b7b62aa5015af5aa8e88111b86b84",
+   "source_sha256": "9b7a9efc3c7abcec60a7e24f9d62713da0ea46239360d84d65511c28f11e6e02",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "3448": {
+   "case": "F16",
+   "root_id": "F16_strides",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "1765",
+     "_max_pool3d_with_indices",
+     "output = self._max_pool3d_impl(x, kernel_size, stride, padding, dilation, ceil_mode)"
+    ],
+    [
+     "base_fx_graph_translator.py",
+     "1696",
+     "_max_pool3d_impl",
+     "relax.op.nn.max_pool3d("
+    ]
+   ],
+   "error": "RuntimeError: strides must contain 3 values",
+   "seed": 943579,
+   "mode": "dynamic",
+   "value_kind": "native",
+   "base_sha256": "c54becd2cbbc29050486abe8bc49d6a678a8a8505831e88f57bd24be0e98705e",
+   "source_sha256": "c54becd2cbbc29050486abe8bc49d6a678a8a8505831e88f57bd24be0e98705e",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "3580": {
+   "case": "F13",
+   "root_id": "F13_gather_axis",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "2598",
+     "_sort",
+     "values = self.block_builder.emit(relax.op.gather_elements(x, indices, axis=dim))"
+    ]
+   ],
+   "error": "ValueError: GatherElements requires axis to be within the input dimension range [0, -1]. However, the given axis is 0",
+   "seed": 943640,
+   "mode": "static",
+   "value_kind": "integer",
+   "base_sha256": "d86f9eff4db1795df0391217f54815a72f19324a19a2c642b05c1537f084d21a",
+   "source_sha256": "cd3b74a43d60de4909f5c33365ebb99ee89ffa36fc35f41857aa48d963de1808",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "4621": {
+   "case": "F45",
+   "root_id": "F45_slice_scatter_dtype",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "2456",
+     "_slice_scatter",
+     "return self.block_builder.emit("
+    ]
+   ],
+   "error": "TypeError: SliceScatter op requires the input data to have the same type as src. However, the given types are data: T.float32, src: T.float16",
+   "seed": 944136,
+   "mode": "static",
+   "value_kind": "near_integer",
+   "base_sha256": "8283aa97192c850474ac33356cdfcf448627a4de4b28e512921ee0faea6543c5",
+   "source_sha256": "34e955e34daac54862d3cc54573c5dc524015bca9ce9ef66dd4ad14dbd224200",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "4648": {
+   "case": "F16",
+   "root_id": "F16_strides",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "1765",
+     "_max_pool3d_with_indices",
+     "output = self._max_pool3d_impl(x, kernel_size, stride, padding, dilation, ceil_mode)"
+    ],
+    [
+     "base_fx_graph_translator.py",
+     "1696",
+     "_max_pool3d_impl",
+     "relax.op.nn.max_pool3d("
+    ]
+   ],
+   "error": "RuntimeError: strides must contain 3 values",
+   "seed": 944152,
+   "mode": "dynamic",
+   "value_kind": "near_integer",
+   "base_sha256": "a58917e2eb017643cdd611c3dca8ae9855906ed57d950f173328b9d95bdfe1d9",
+   "source_sha256": "fd5d8bb3e2106c4017d6874bec54813b8ff4cef93289966c54b5f3065aeec738",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "5262": {
+   "case": "F13",
+   "root_id": "F13_gather_axis",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "2598",
+     "_sort",
+     "values = self.block_builder.emit(relax.op.gather_elements(x, indices, axis=dim))"
+    ]
+   ],
+   "error": "ValueError: GatherElements requires axis to be within the input dimension range [0, -1]. However, the given axis is 0",
+   "seed": 944439,
+   "mode": "static",
+   "value_kind": "native",
+   "base_sha256": "4873ae0a89dc538f233807772c4f9b9f6f5a2c4190573a71625e99d1f2e8aba0",
+   "source_sha256": "4873ae0a89dc538f233807772c4f9b9f6f5a2c4190573a71625e99d1f2e8aba0",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "5736": {
+   "case": "F13",
+   "root_id": "F13_gather_axis",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "2598",
+     "_sort",
+     "values = self.block_builder.emit(relax.op.gather_elements(x, indices, axis=dim))"
+    ]
+   ],
+   "error": "ValueError: GatherElements requires axis to be within the input dimension range [0, -1]. However, the given axis is -1",
+   "seed": 944677,
+   "mode": "dynamic",
+   "value_kind": "special",
+   "base_sha256": "95d30c9790cac18ed485865d6e2c261f1e7cd6cd7b1256c0fb99e87d5453a49e",
+   "source_sha256": "90ef019a086177e15ad17ba94e3a003652fcca66a56416e02efae2214b1e7ccb",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "6720": {
+   "case": "F16",
+   "root_id": "F16_strides",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "1765",
+     "_max_pool3d_with_indices",
+     "output = self._max_pool3d_impl(x, kernel_size, stride, padding, dilation, ceil_mode)"
+    ],
+    [
+     "base_fx_graph_translator.py",
+     "1696",
+     "_max_pool3d_impl",
+     "relax.op.nn.max_pool3d("
+    ]
+   ],
+   "error": "RuntimeError: strides must contain 3 values",
+   "seed": 945131,
+   "mode": "static",
+   "value_kind": "native",
+   "base_sha256": "08497214310a709febda4f80a42e47dfdfe82fa21a62b62c1f4f526634f0492e",
+   "source_sha256": "08497214310a709febda4f80a42e47dfdfe82fa21a62b62c1f4f526634f0492e",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "6898": {
+   "case": "F13",
+   "root_id": "F13_gather_axis",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "2598",
+     "_sort",
+     "values = self.block_builder.emit(relax.op.gather_elements(x, indices, axis=dim))"
+    ]
+   ],
+   "error": "ValueError: GatherElements requires axis to be within the input dimension range [0, -1]. However, the given axis is -1",
+   "seed": 945222,
+   "mode": "static",
+   "value_kind": "special",
+   "base_sha256": "9e3daf46a969fb041dc5d31283e793e60543b887a55afe56edf5a897233f0b67",
+   "source_sha256": "84868eb6de124e05bad6bc97bad39ac26e2283be7889c43f7d3d98bda535da15",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "6931": {
+   "case": "F16",
+   "root_id": "F16_strides",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "1765",
+     "_max_pool3d_with_indices",
+     "output = self._max_pool3d_impl(x, kernel_size, stride, padding, dilation, ceil_mode)"
+    ],
+    [
+     "base_fx_graph_translator.py",
+     "1696",
+     "_max_pool3d_impl",
+     "relax.op.nn.max_pool3d("
+    ]
+   ],
+   "error": "RuntimeError: strides must contain 3 values",
+   "seed": 945238,
+   "mode": "static",
+   "value_kind": "native",
+   "base_sha256": "f8c0619223d91e6d045fbf6ca2c914354910fa5a6eeb57797fadf54e5d1f1655",
+   "source_sha256": "f8c0619223d91e6d045fbf6ca2c914354910fa5a6eeb57797fadf54e5d1f1655",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "8946": {
+   "case": "F15",
+   "root_id": "F15_int_cast",
+   "frames": [
+    [
+     "exported_program_translator.py",
+     "208",
+     "_batch_norm_legit_no_training",
+     "return self._batch_norm(node, training=False, return_tuple=False)"
+    ],
+    [
+     "exported_program_translator.py",
+     "138",
+     "_batch_norm",
+     "channel = int(self.shape_of(x)[1])"
+    ]
+   ],
+   "error": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+   "seed": 941945,
+   "mode": "dynamic",
+   "value_kind": "integer",
+   "base_sha256": "58f6153200d268e9472c2e9bdcc1f66a1f701de1f2d0627bdd934edc26091800",
+   "source_sha256": "a54e671923d374a458e734b43f9a781650872b40635cc1e0eecb4c49cd0cc2f6",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "9165": {
+   "case": "F16",
+   "root_id": "F16_strides",
+   "frames": [
+    [
+     "base_fx_graph_translator.py",
+     "1765",
+     "_max_pool3d_with_indices",
+     "output = self._max_pool3d_impl(x, kernel_size, stride, padding, dilation, ceil_mode)"
+    ],
+    [
+     "base_fx_graph_translator.py",
+     "1696",
+     "_max_pool3d_impl",
+     "relax.op.nn.max_pool3d("
+    ]
+   ],
+   "error": "RuntimeError: strides must contain 3 values",
+   "seed": 943656,
+   "mode": "dynamic",
+   "value_kind": "integer",
+   "base_sha256": "237df9389541d4b9abf3660a311ca191c9ba7eed681a9069e415878e64122408",
+   "source_sha256": "a4f6158e07ef6801f96373ba195b452049a3c96ace569c153e482d1d4d64fb03",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  },
+  "9576": {
+   "case": "F15",
+   "root_id": "F15_int_cast",
+   "frames": [
+    [
+     "exported_program_translator.py",
+     "208",
+     "_batch_norm_legit_no_training",
+     "return self._batch_norm(node, training=False, return_tuple=False)"
+    ],
+    [
+     "exported_program_translator.py",
+     "138",
+     "_batch_norm",
+     "channel = int(self.shape_of(x)[1])"
+    ]
+   ],
+   "error": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Var'",
+   "seed": 941945,
+   "mode": "dynamic",
+   "value_kind": "near_integer",
+   "base_sha256": "b1f26d16a84cc1aedddb18b09626b0d28be2c83b8a503848d7307e0d28787621",
+   "source_sha256": "1c64b0a710f4da77940257da4840e3826f1eb8757e1bd78aa0f1cb67b3605ff3",
+   "exact_source": true,
+   "replay_rounds": [
+    1,
+    2
+   ]
+  }
+ }
+}
