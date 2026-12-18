@@ -401,18 +401,28 @@ not parse on `84657c01`):
   (`Variable <v> could not be found in any group`); a module with only `main`, with
   the helper marked `Primitive`, or with a helper that has no dataflow block
   passes. Evidence: `oa4_probe1.py`–`oa4_probe3.py`. No new draft filed.
-- `OA2` (37), `OA3` (17), `OA5` (9), `OA8` (1) — dissolved: no retained program,
-  and the recorded messages/sites have no counterpart on the current tree
-  (`Inconsistent tensors` and `ir.DataTypeImm do not have a default` exist in
-  neither the old nor the current tree; `RealizeVDevice` has no matching
-  `TypeBaseCheck` rejection; `gradient.cc` has no `Map<str, IntImm>` conversion).
-- `OA6` (4), `OA7` (3) — dissolved: the guards survive
-  (`exec_builder.cc:77` "already declared in a different kind";
-  `block_builder.cc:273/283` "Cannot emit dataflow var in non-dataflow block",
-  old form `src/relax/ir/block_builder.cc:256`, hit by `RewriteCUDAGraph`), but
-  each can only fire on a module that is already inconsistent (one symbol
-  registered under two kinds; a dataflow var bound outside a dataflow block), so
-  they are not valid-program bugs.
+- `OA2` (37), `OA3` (17), `OA5` (9), `OA8` (1) — counted from the well-formed
+  analysis (14 clusters / 267 programs across the eight OATest mechanisms;
+  RESULTS.md §6), but no minimal repro is retained (`candidates.json` keeps
+  `programs: 0`). The failure sites are present on `84657c01`; each was matched
+  against the campaign's own traceback: `Inconsistent tensors` at
+  `src/relax/transform/fuse_tir.cc:394` (FuseTIR inside `tvm.compile`; an earlier
+  attribution to AlterOpImpl/DCE was wrong); `TypeBaseCheck` at
+  `src/relax/script/ir_builder/ir.cc:274` (the script builder, hit before any
+  pass — matching the 17-program representative's empty pass log; not
+  `RealizeVDevice`); `Do not have a default for` at
+  `include/tvm/relax/expr_functor.h:199`, which prints the type key
+  `ir.DataTypeImm`; `Cannot convert from type` at
+  `3rdparty/tvm-tirx/3rdparty/tvm-ffi/include/tvm/ffi/any.h:473` (the FFI attr
+  cast; `gradient.cc` itself holds no conversion).
+- `OA6` (4), `OA7` (3) — counted from the same analysis. `OA6`'s guard is
+  `exec_builder.cc:76` ("already declared in a different kind"); `OA7`'s recorded
+  `Check failed: (var_binding)` is `gradient.cc:135`, where the `Gradient`
+  checkpoint collector assumes every binding is a `VarBinding`, hit by the
+  generated program's legal `R.match_cast` bindings (`gradient.cc` carries a TODO
+  for other binding kinds) — not `BindParams`, and not the `block_builder.cc:273/283`
+  guard. Caveat: `OA6` fires only when one symbol is registered under two kinds,
+  so its status as a valid-program bug is weaker than the other seven.
 
 Next: `T18`'s second failure site (`flatten_tensor.cc` `FoldIndices` vs `sort.py`
 `index % extent`) — add it to the dedup notes without touching the draft; then the

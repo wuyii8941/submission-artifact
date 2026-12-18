@@ -384,15 +384,16 @@
  },
  "OA2_inconsistent_tensors": {
   "class": "new",
-  "note": "OATest：LayoutTransform/DCE 中 buffer 与 block arg 类型不一致（37）"
+  "note": "OATest：FuseTIR（compile pipeline）中同一 relax var 映射到类型不一致的 tensor（buffer 与 block arg 不符，37）"
  },
  "OA3_type_base_check": {
   "class": "new",
-  "note": "OATest：RealizeVDevice 的 TypeBaseCheck 注解与表达式类型不符（17）"
+  "note": "OATest：Relax script IR builder（src/relax/script/ir_builder/ir.cc:274）的 TypeBaseCheck 注解与表达式类型不符（17）"
  },
  "OA4_mergecomposite_missing_var": {
-  "class": "new",
-  "note": "OATest：MergeCompositeFunctions 的分组里找不到变量（24）"
+  "class": "known",
+  "ref": "#20499",
+  "note": "OATest：MergeCompositeFunctions 的分组里找不到变量（24）；与 #20499 同一失效点（旧报告 #17210），已在 84657c01 上重新复现（fuse_ops.cc:1074）"
  },
  "OA5_map_str_intimm": {
   "class": "new",
@@ -404,7 +405,7 @@
  },
  "OA7_var_binding": {
   "class": "new",
-  "note": "OATest：BindParams 的 var_binding 断言失败（3）"
+  "note": "OATest：Gradient 的 checkpoint 收集器假定每个绑定都是 VarBinding，遇到合法的 match_cast 绑定断言失败（gradient.cc:135，3）"
  },
  "OA8_datatype_imm_default": {
   "class": "new",

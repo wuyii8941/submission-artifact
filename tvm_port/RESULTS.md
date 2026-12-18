@@ -323,26 +323,26 @@ D 的 11 个新机制里，只有 F45（SliceScatter dtype，10）、F46（Conv2
 ## 6. OATest
 
 - 10,007 个程序：pass 4,030、崩溃 3,006、gen_invalid 2,094、gen_exception 52、unsupported 514、skipped 311。
-- 崩溃按细簇 163 个。规则分类：**invalid（生成器/harness 造出的非法程序）1,580**（参数类型 788、未降级算子 565、二元 dtype 150、broadcast 44、conv channel 11、list/int 13 等）、**候选 bug 1,435**（89 个簇）。
+- 崩溃按细簇 163 个。规则分类：**invalid（生成器/harness 造出的非法程序）1,571**（参数类型 788、未降级算子 565、二元 dtype 150、broadcast 44、conv channel 11、list/int 13 等）、**候选 bug 1,435**（89 个簇）。
 - 89 个候选簇在 2 轮全新进程重放：**89/89 全部 2/2 复现**。
 - 对 89 个代表补做了与另两组同口径的 well-formed 判定（`oat_wf.py`：monkeypatch `Pass.__call__`，在每个 pass 的输入上跑 `relax.analysis.check_well_formed`）：
   - **75 簇 / 1,168 个程序**在第一个 pass（FuseTIR）的输入上就不满足 well-formed。主导形态是生成器改了被调函数的返回类型而没改调用点：`T.Call(Module.foo, ..., ty=T.Tuple(R.Tensor(2,3,int32), R.Tensor(2,3,int32)))` 而 `foo` 的签名是 `-> R.Tensor((2,4),float32)`（53 簇）；另有 `Var n is not defined`（16 簇）、`DataflowVar cannot be used as a dependent type expression` 等。按与 Ours/TorchFuzz 相同的规则记为**非法程序，不计根因**。注意这些模块仍能通过 `relax.build`（编译路径不校验类型标注），崩溃发生在后续 pass 内。
-  - **14 簇 / 267 个程序**从第一个 pass 到崩溃 pass 的输入全部 well-formed，计入根因；归并为 **8 个机制**：
+  - **14 簇 / 267 个程序**计入根因，归并为 **8 个机制**；其中 13 个代表在其崩溃 pass 的输入上通过 well-formed 检查，另 1 个代表（17 条权重，OA3）在脚本构建阶段就失败、没有 pass 输入可检查：
 
 | # | 机制 | 簇 | 程序 | 失效点 |
 |---|---|---|---|---|
 | 1 | Gradient 的目标不是标量浮点张量 | 1 | 172 | Gradient |
-| 2 | layout/DCE 中 `Inconsistent tensors`（buffer 与 block arg 类型不符） | 4 | 37 | AlterOpImpl / DeadCodeElimination |
-| 3 | `TypeBaseCheck` 注解与表达式类型不符 | 1 | 17 | RealizeVDevice |
+| 2 | FuseTIR 中 `Inconsistent tensors`（同一 relax var 映射到类型不符的 buffer） | 4 | 37 | FuseTIR（compile pipeline） |
+| 3 | `TypeBaseCheck` 注解与表达式类型不符 | 1 | 17 | script IR builder |
 | 4 | MergeComposite 的分组里找不到变量（gv / y / expr_1 / w1_t） | 4 | 24 | MergeCompositeFunctions |
 | 5 | `Map[K, ffi.Array]` 转 `Map<str, ir.IntImm>` 失败（Gradient 的 attrs） | 1 | 9 | Gradient |
-| 6 | `func_table` 中同名函数已声明为不同类型（foo） | 1 | 4 | ToMixedPrecision 之后 |
-| 7 | `var_binding` 断言失败 | 1 | 3 | BindParams |
-| 8 | `ir.DataTypeImm` 没有默认分支 | 1 | 1 | codegen / script |
+| 6 | `func_table` 中同名函数已声明为不同类型（foo） | 1 | 4 | VM ExecBuilder（DeclareFunction） |
+| 7 | `var_binding` 断言失败（match_cast 绑定） | 1 | 3 | Gradient（checkpoint 收集器） |
+| 8 | `ir.DataTypeImm` 没有默认分支 | 1 | 1 | FuseOps 的 GraphPartitioner |
 
 - 这 8 个机制里 6 个没有在 apache/tvm 找到相同报告（new）；OA1（Gradient 的目标类型检查）与 #20498 同族（related）；OA4 与 #20499 是同一失效点（known）。
 - OA4 在 `84657c01` 上重新复现并定位：`MergeCompositeFunctions` 只用 `main` 建立分组（`merge_composite_functions.cc:551-555`），但 `MakeGroupedFunctions` 的 `entry_function_names` 默认为空，`OperatorFusor::Transform` 于是遍历模块里每个 Relax 函数（`fuse_ops.cc:840-856`），`GetGroupFromVar` 在另一个函数的第一个绑定变量上断言失败（`fuse_ops.cc:1062-1075`）。最小触发：模块除 `main` 外还有一个带 dataflow 绑定的非 `Primitive`/非 `Codegen` Relax 函数；只有 `main`、辅助函数标了 `Primitive`、或辅助函数没有 dataflow 块时都能通过（`rootcause/issues/oa4_probe1.py`–`oa4_probe3.py`）。
-- 其余 6 个（OA2、OA3、OA5、OA6、OA7、OA8）无保留程序（`candidates.json` 中 `programs: 0`，`e3` 池内程序是 pre-`tvm-tirx` 方言、在 `84657c01` 上无法解析）：OA2/OA3/OA5/OA8 记录的报文在当前树上没有对应点，OA6/OA7 的断言仍在（`exec_builder.cc:77`、`block_builder.cc:273/283`）但只能由已经不自治的模块触发，不作为有效程序 bug 计入。
+- 其余 6 个（OA2、OA3、OA5、OA6、OA7、OA8）没有保留最小复现（`candidates.json` 中 `programs: 0`，`e3` 池内程序是 pre-`tvm-tirx` 方言、无法单独解析），但断言点都在 `84657c01` 上按崩溃栈核对过：OA2 `fuse_tir.cc:394`（FuseTIR）、OA3 `script/ir_builder/ir.cc:274`（脚本构建时就失败，尚无任何 pass，对应上表 17 条权重无 pass 检查记录）、OA5 `tvm-ffi/any.h:473`、OA6 `exec_builder.cc:76`、OA7 `gradient.cc:135`（Gradient 的 checkpoint 收集器遇到合法的 `match_cast` 绑定）、OA8 `expr_functor.h:199`（`ir.DataTypeImm`）。这 6 个与 OA1/OA4 一并计入根因。
 - OATest 的 K2 1,570（pass/numeric 1,312）；其数值口径不同，不与另四组并列。
 
 ## 7. 剩余工作
@@ -350,4 +350,4 @@ D 的 11 个新机制里，只有 F45（SliceScatter dtype，10）、F46（Conv2
 1. gcov：四组（Ours、TorchFuzz、Ours+LLM、LLM+TorchFuzz）全部完成，见 §2.3；B 组的 `.gcda` 已归档到 `scratch/gcov/archive/B`。
 2. 非 dtype 数值告警：6 类共 66 个程序已定性（§4.3），Ours 剩余约 154 个非 dtype 告警多为单例组合，尚未逐条定性——不影响崩溃根因计数。
 3. 其余：五组重放、机制归类、OATest 判定、前 5 个崩溃机制的最小复现（T13、T03、F03、F01、T27）均已完成，数据见 `scratch/tvm_pilot/mechs_*.json`、`oat_wf.jsonl` 与 `rootcause/repros/`。
-4. OATest 8 个机制的上游核对已完成（§6）：OA4 命中 #20499（同一失效点，已在 `84657c01` 上重新复现），OA1 与 #20498 同族，其余 6 个无保留程序、在当前树上不再可达或只能由已不自洽的模块触发；`rootcause/issues/INDEX.md` 已按此更新。
+4. OATest 8 个机制的上游核对已完成（§6）：OA4 命中 #20499（同一失效点，已在 `84657c01` 上重新复现），OA1 与 #20498 同族；其余 6 个的断言点都已按崩溃栈在 `84657c01` 上核对（`fuse_tir.cc:394`、`script/ir_builder/ir.cc:274`、`tvm-ffi/any.h:473`、`exec_builder.cc:76`、`gradient.cc:135`、`expr_functor.h:199`），但没有保留最小复现程序（`candidates.json` 中 `programs: 0`）。
