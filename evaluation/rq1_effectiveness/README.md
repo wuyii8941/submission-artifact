@@ -1,34 +1,28 @@
 # RQ1: Effectiveness
 
-RQ1 reports previously unknown bugs found by DeepOpFuzz's two primary
-campaigns (PyTorch/Inductor and TensorFlow/XLA) plus the IREE and TVM
-portability campaigns. There is no driver script here — the evidence is
-the catalog of minimized reproducers under
-`../../data/confirmed_bugs/{pytorch,tensorflow,iree,tvm}/`.
+The historical paper reports the original campaign inventory. The current
+public appendix counts upstream reports under a broader PR-inclusive status
+policy and a specified author/report scope.
 
-| Stack | Frozen paper | Added entries | Current catalog |
-|---|---:|---:|---:|
-| PyTorch/Inductor | 31 | 10 | 41 |
-| TensorFlow/XLA | 31 | 6 | 37 |
-| IREE | 7 | 0 | 7 |
-| TVM | 17 | 0 | 17 |
-| **Total** | **86** | **16** | **102** |
+| Stack | Frozen paper inventory | Current reports (2026-12-19 JST) |
+|---|---:|---:|
+| PyTorch/Inductor | 31 | 39 |
+| TensorFlow/XLA | 31 | 35 |
+| IREE | 7 | 7 |
+| TVM | 17 | 32 |
+| **Total** | **86** | **113** |
 
-The current inventory retains one known duplicate from paper86: 102 entries
-become 101 reports after excluding it. The new entries do not retroactively
-change the historical RQ1/RQ2 benchmark results or establish raw run attribution.
-Run `python3 tools/check_confirmed_bugs.py` from the repository root.
+The [current appendix](../../confirmed-bugs/README.md) records Fixed 106 / Open 7;
+Fixed includes ongoing and closed/unmerged code-repair PRs. Its 93.8% share
+describes that policy, not a landed-fix rate. Source directories, GitHub issue
+state and repair evidence are linked per report.
 
-The full mapping (Internal ID → root cause → upstream status) lives in
-`../../data/confirmed_bugs/BUG_MAPPING.md`.
-
-To re-verify a bug, install the corresponding stack version (listed in
-each reproducer's header comment) and run the script:
-
-```bash
-cd ../../data/confirmed_bugs/pytorch
-python bug_003_slice_scatter_backward/minimal_repro.py
-```
+The historical 102-directory reproducer corpus and previous snapshots remain
+in `../../data/confirmed_bugs/`. The current report reuses 93 of those sources
+and adds 20 source indexes, some without a packaged executable. Historical
+experiment measurements and campaign attribution are not expanded by adding
+upstream reports. Run `python3 tools/check_confirmed_bugs.py` from the root
+to validate both inventories.
 
 ## Table II — 4-hour baseline replay
 

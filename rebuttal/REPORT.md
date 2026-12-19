@@ -118,3 +118,10 @@ known duplicate leaves 101 reports. The 16 additions have 10 landed fixes and
 `data/confirmed_bugs/catalog.json`. The original 86-entry status snapshot is
 preserved in `bug_fix_status_20260924.json`. Historical measurements above are
 unchanged; this inventory update is not a fresh runtime or run-provenance audit.
+
+Current reporting appendix (2026-12-19, Japan time):
+[confirmed-bugs/README.md](../confirmed-bugs/README.md) contains 113 reports,
+Fixed 106 / Open 7 under the supplied PR-inclusive definition. The Fixed basis
+is 84 fix records, 15 ongoing PR groups and 7 closed/unmerged PR groups.
+The historical 102-directory inventory and the Dec 16 status snapshot remain
+available; current issue status does not replace historical measurements.

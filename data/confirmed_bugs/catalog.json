@@ -1506,5 +1506,7 @@
       "reproducer_sha256": "c1d3a53efbec104e6cb196513f9a45e171b382305d1e7af504b1a9570fab1066",
       "closure_reason": "stale; not evidence of a fix"
     }
-  ]
+  ],
+  "inventory_role": "historical_102_entry_reproducer_snapshot",
+  "current_report": "confirmed-bugs/status.json"
 }

@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Run every confirmed-bug reproducer via tools/run_repro.sh and emit a
+# Run the historical 102-directory reproducer corpus via tools/run_repro.sh.
+# The separate confirmed-bugs/ status appendix counts reports and source
+# indexes; it is not a list of executable reproducer scripts. Emit a
 # per-entry process-status summary CSV. Skips the _uncounted/ stub dirs.
 #
 # Usage:

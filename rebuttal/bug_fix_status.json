@@ -1,17 +1,31 @@
 {
-  "schema_version": 2,
-  "as_of": "2026-12-16",
-  "catalog_entries": 102,
-  "confirmed_nonduplicate_reports": 101,
-  "known_duplicate_reports": 1,
-  "historical_confirmed_at_submission": 86,
+  "schema_version": 3,
+  "as_of": "2026-12-19",
+  "timezone": "Asia/Tokyo",
+  "catalog_entries": 113,
+  "confirmed_nonduplicate_reports": 113,
+  "known_duplicate_reports": 0,
   "fixed": {
+    "PyTorch": 39,
+    "TF/XLA": 33,
+    "TVM": 32,
     "IREE": 2,
-    "PyTorch": 29,
-    "TF/XLA": 13,
-    "TVM": 16,
-    "total": 60
+    "total": 106
   },
+  "open": {
+    "PyTorch": 0,
+    "TF/XLA": 2,
+    "TVM": 0,
+    "IREE": 5,
+    "total": 7
+  },
+  "fix_basis_counts": {
+    "fix_record": 84,
+    "pr_in_progress": 15,
+    "closed_unmerged_pr": 7
+  },
+  "github_open": 33,
+  "fixed_rate_percent": 93.8,
   "fixed_at_submission": {
     "PyTorch": 20,
     "TF/XLA": 5,
@@ -19,824 +33,1254 @@
     "IREE": 2,
     "total": 43
   },
-  "verification_scope": "paper86 fixed flags retain the 2026-09-24 snapshot; 16 additions checked 2026-12-15/16. This is not a fresh status audit of all 102 entries.",
-  "policy": "New additions count as fixed only with a landed fix or explicit upstream fixed verification; proposed/approved unmerged PRs and stale closures remain acknowledged. The original submission definition and numbers are preserved only in bug_fix_status_20260924.json.",
+  "policy": "已有修复提交、合并记录或上游明确确认修复的报告，连同曾有对应代码修复 PR 的报告，均计为 Fixed。进行中的 PR 包括草稿；因清理积压、长期无活动等原因关闭且未合并的代码修复 PR 也计入。仅有文档改动、无关引用、明确否认的报告和重复项不单独计数。",
+  "verification_scope": "Live issue metadata for 106 reports; IREE carried forward. All 15 in-progress and 7 closed-unmerged report groups checked via PR metadata; historical fix-record classification also uses the supplied audit.",
+  "runtime_scope": "No complete runtime replay or independent-root audit in this update. Upstream reporting status does not establish paper-campaign attribution.",
+  "historical_inventory": "data/confirmed_bugs/catalog.json",
+  "current_report": "confirmed-bugs/status.json",
   "bugs": [
     {
-      "stack": "iree",
-      "bug": "bug_001_reduceprod_keepdims0",
+      "stack": "pytorch",
+      "bug": "bug_042_integer_fmod_negative_divisor",
+      "issue": "pytorch/pytorch#207883",
+      "source_path": "confirmed-bugs/sources/pytorch/bug_042_integer_fmod_negative_divisor",
       "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "iree",
-      "bug": "bug_002_sceloss_weight_mean",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "iree",
-      "bug": "bug_003_reverse_sequence",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "iree",
-      "bug": "bug_004_f64_demote_buffer_mismatch",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "iree",
-      "bug": "bug_005_pad_wrap_hang",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "iree",
-      "bug": "bug_006_unique_segfault",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "iree",
-      "bug": "bug_007_reduce_segfault",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
+      "status": "Fixed",
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
     },
     {
       "stack": "pytorch",
-      "bug": "bug_001_bf16_cast_elided",
+      "bug": "bug_043_constant_folding_symbolic_insertion",
+      "issue": "pytorch/pytorch#208559",
+      "source_path": "confirmed-bugs/sources/pytorch/bug_043_constant_folding_symbolic_insertion",
       "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
+      "status": "Fixed",
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
     },
     {
       "stack": "pytorch",
-      "bug": "bug_002_adaptive_avgpool_flatten_sum",
+      "bug": "bug_044_dynamic_var_backward_zero_division",
+      "issue": "pytorch/pytorch#208560",
+      "source_path": "confirmed-bugs/sources/pytorch/bug_044_dynamic_var_backward_zero_division",
       "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_003_slice_scatter_backward",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_004_cumsum_splitscan_crash",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_005_slice_scatter_backward",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_006_slice_scatter_backward_variant",
-      "fixed": false,
-      "status": "duplicate_report",
-      "status_as_of": "2026-12-15",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_007_associative_scan_dynamic",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_008_create_graph_requires_grad_dropped",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_009_inference_mode_batched_matmul",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_010_diagonal_scatter_backward",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_011_layer_norm_nestedtensor_guard_crash",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_012_while_loop_backward_stride",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_013_cumprod_splitdim_bwd_crash",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_014_frac_maxpool_random_compile",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_015_index_family_expanded_wrong_result",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_016_addcmul_addcdiv_inplace_bwd_crash",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_017_randperm_index_pattern_crash",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_018_expand_backward_aot_crash",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_019_flip_0d_inductor_crash",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_020_complex_scalar_backward_crash",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_021_complex_abs_transpose_backward",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_022_scheduler_prologue_fusion_typo",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_023_div_trunc_approximate_division",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_024_foreach_sub_alpha_ignored",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_025_deterministic_extern_kernel",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_026_float8_cast_arch_crash",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_027_cat_axis_sink_crash",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_028_hardtanh_bf16_boundary_grad",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_029_fft_backward_stride_crash",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_030_pad_mm_getitem_dead_code",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_031_vmap_hessian_crash",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_001_atan2_subnormal_nan",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_001_erf_shape_dependent_lowering",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_002_bessel_i1_gradient_zero",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_003_check_numerics_xla_silent",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_004_complex_pow_zero",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_005_complex_sign_eager",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_006_cumprod_gradient_zero",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_007_det_gradient_singular_crash",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_008_eigvalsh_complex_xla",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_009_eigvalsh_large_xla",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_010_erfinv_eager_precision",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_011_fake_quant_nudge_rounding",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_012_gpu_reciprocal_ftz",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_013_grappler_argmin_monotonic",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_014_grappler_monotonic_saturation",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_015_grappler_mul_zero_nan",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_016_grappler_reciprocal_involution",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_017_resize_bilinear_nan_xla",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_018_rsqrt_subnormal_inf",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_019_searchsorted_nan_xla",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_020_segment_min_max_nan_position",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_021_selu_elu_expm1",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
+      "status": "Fixed",
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
     },
     {
       "stack": "tensorflow",
       "bug": "bug_022_xla_argmax_nan_nonpow2",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
+      "issue": "tensorflow/tensorflow#118647",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_022_xla_argmax_nan_nonpow2",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
     },
     {
       "stack": "tensorflow",
-      "bug": "bug_023_xla_argmin_dead_code_crash",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_024_xla_cpu_nan_minmax",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_025_xla_cumsum_cumprod_complex_crash",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_026_xla_floordiv_floormod_identity",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_027_xla_fused_batchnorm_negative_variance",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_028_xla_reduce_max_grad_nan",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_029_xla_where_gradient_dead_branch",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_030_xlogy_xlog1py_gradient_zero",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tvm",
-      "bug": "bug_001_gemv_keyerror",
+      "bug": "bug_039_complex_sin_cos_overflow",
+      "issue": "tensorflow/tensorflow#116944",
+      "source_path": "confirmed-bugs/sources/tensorflow/bug_039_complex_sin_cos_overflow",
       "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tvm",
-      "bug": "bug_002_softmax_opset11",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tvm",
-      "bug": "bug_003_scatter_reduction",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tvm",
-      "bug": "bug_004_gather_negative_idx",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tvm",
-      "bug": "bug_005_cumsum_axis",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tvm",
-      "bug": "bug_006_scatter_elements_cuda",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tvm",
-      "bug": "bug_007_isnan_isinf_not_implemented",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tvm",
-      "bug": "bug_008_topk_crash",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tvm",
-      "bug": "bug_009_reorder_permute_concat_neg_axis",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tvm",
-      "bug": "bug_010_dataflow_inplace_liveness",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tvm",
-      "bug": "bug_011_nan_propagation",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tvm",
-      "bug": "bug_012_relu_sign_nan_propagation",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tvm",
-      "bug": "bug_013_batchnorm_legalize_training",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tvm",
-      "bug": "bug_014_cumsum_exclusive",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tvm",
-      "bug": "bug_015_gridsample_5d_crash",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tvm",
-      "bug": "bug_016_layernorm_bias_shape",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
-    },
-    {
-      "stack": "tvm",
-      "bug": "bug_017_attention_symbolic_batch",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-09-24",
-      "cohort": "paper86"
+      "status": "Fixed",
+      "fix_basis": "closed_unmerged_pr",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
     },
     {
       "stack": "pytorch",
-      "bug": "bug_032_aot_unfold_tangent_overlap",
+      "bug": "bug_023_div_trunc_approximate_division",
+      "issue": "pytorch/pytorch#184408",
+      "source_path": "data/confirmed_bugs/pytorch/bug_023_div_trunc_approximate_division",
       "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-12-16",
-      "cohort": "additions3"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_033_masked_select_broadcast_bound",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-12-16",
-      "cohort": "additions3"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_034_dynamic_linear_interpolation_float64",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-12-16",
-      "cohort": "additions3"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_035_sdpa_backward_alignment_crash",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-12-16",
-      "cohort": "additions13"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_036_map_cpp_wrapper_codegen",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-12-16",
-      "cohort": "additions13"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_037_addcdiv_graphbreak_stale_scalar",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-12-16",
-      "cohort": "additions13"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_038_multilabel_margin_padding",
-      "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-12-16",
-      "cohort": "additions13"
-    },
-    {
-      "stack": "pytorch",
-      "bug": "bug_039_threshold_bf16_scalar_comparison",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-12-16",
-      "cohort": "additions13"
+      "status": "Fixed",
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
     },
     {
       "stack": "pytorch",
       "bug": "bug_040_atan2_amin_backward_recompute",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-12-16",
-      "cohort": "additions13"
+      "issue": "pytorch/pytorch#186799",
+      "source_path": "data/confirmed_bugs/pytorch/bug_040_atan2_amin_backward_recompute",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
     },
     {
       "stack": "pytorch",
       "bug": "bug_041_empty_complex_tanhshrink",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-12-16",
-      "cohort": "additions13"
-    },
-    {
-      "stack": "tensorflow",
-      "bug": "bug_032_softmax_singleton_ulp",
+      "issue": "pytorch/pytorch#206385",
+      "source_path": "data/confirmed_bugs/pytorch/bug_041_empty_complex_tanhshrink",
       "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-12-16",
-      "cohort": "additions13"
+      "status": "Fixed",
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
     },
     {
-      "stack": "tensorflow",
-      "bug": "bug_033_moments_large_identical_variance",
+      "stack": "pytorch",
+      "bug": "bug_034_dynamic_linear_interpolation_float64",
+      "issue": "pytorch/pytorch#207887",
+      "source_path": "data/confirmed_bugs/pytorch/bug_034_dynamic_linear_interpolation_float64",
       "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-12-16",
-      "cohort": "additions13"
+      "status": "Fixed",
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
     },
     {
-      "stack": "tensorflow",
-      "bug": "bug_034_gpu_dynamic_size_16bit",
+      "stack": "pytorch",
+      "bug": "bug_029_fft_backward_stride_crash",
+      "issue": "pytorch/pytorch#182200",
+      "source_path": "data/confirmed_bugs/pytorch/bug_029_fft_backward_stride_crash",
       "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-12-16",
-      "cohort": "additions13"
+      "status": "Fixed",
+      "fix_basis": "closed_unmerged_pr",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
     },
     {
-      "stack": "tensorflow",
-      "bug": "bug_035_xla_inverse_pair_overflow",
+      "stack": "pytorch",
+      "bug": "bug_031_vmap_hessian_crash",
+      "issue": "pytorch/pytorch#183015",
+      "source_path": "data/confirmed_bugs/pytorch/bug_031_vmap_hessian_crash",
       "fixed": true,
-      "status": "fixed",
-      "status_as_of": "2026-12-16",
-      "cohort": "additions13"
+      "status": "Fixed",
+      "fix_basis": "closed_unmerged_pr",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_014_frac_maxpool_random_compile",
+      "issue": "pytorch/pytorch#183249",
+      "source_path": "data/confirmed_bugs/pytorch/bug_014_frac_maxpool_random_compile",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "closed_unmerged_pr",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_039_threshold_bf16_scalar_comparison",
+      "issue": "pytorch/pytorch#185470",
+      "source_path": "data/confirmed_bugs/pytorch/bug_039_threshold_bf16_scalar_comparison",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "closed_unmerged_pr",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
     },
     {
       "stack": "tensorflow",
-      "bug": "bug_036_complex_log_vectorized_overflow",
-      "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-12-16",
-      "cohort": "additions13"
+      "bug": "bug_001_atan2_subnormal_nan",
+      "issue": "tensorflow/tensorflow#118643",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_001_atan2_subnormal_nan",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_024_xla_cpu_nan_minmax",
+      "issue": "tensorflow/tensorflow#116992",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_024_xla_cpu_nan_minmax",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "closed_unmerged_pr",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_026_xla_floordiv_floormod_identity",
+      "issue": "tensorflow/tensorflow#118642",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_026_xla_floordiv_floormod_identity",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "closed_unmerged_pr",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_001_bf16_cast_elided",
+      "issue": "pytorch/pytorch#179561",
+      "source_path": "data/confirmed_bugs/pytorch/bug_001_bf16_cast_elided",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_002_adaptive_avgpool_flatten_sum",
+      "issue": "pytorch/pytorch#179931",
+      "source_path": "data/confirmed_bugs/pytorch/bug_002_adaptive_avgpool_flatten_sum",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_003_slice_scatter_backward",
+      "issue": "pytorch/pytorch#180164",
+      "source_path": "data/confirmed_bugs/pytorch/bug_003_slice_scatter_backward",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_004_cumsum_splitscan_crash",
+      "issue": "pytorch/pytorch#180221",
+      "source_path": "data/confirmed_bugs/pytorch/bug_004_cumsum_splitscan_crash",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_009_inference_mode_batched_matmul",
+      "issue": "pytorch/pytorch#181512",
+      "source_path": "data/confirmed_bugs/pytorch/bug_009_inference_mode_batched_matmul",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_008_create_graph_requires_grad_dropped",
+      "issue": "pytorch/pytorch#181581",
+      "source_path": "data/confirmed_bugs/pytorch/bug_008_create_graph_requires_grad_dropped",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_007_associative_scan_dynamic",
+      "issue": "pytorch/pytorch#181584",
+      "source_path": "data/confirmed_bugs/pytorch/bug_007_associative_scan_dynamic",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_010_diagonal_scatter_backward",
+      "issue": "pytorch/pytorch#182012",
+      "source_path": "data/confirmed_bugs/pytorch/bug_010_diagonal_scatter_backward",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_011_layer_norm_nestedtensor_guard_crash",
+      "issue": "pytorch/pytorch#182217",
+      "source_path": "data/confirmed_bugs/pytorch/bug_011_layer_norm_nestedtensor_guard_crash",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_035_sdpa_backward_alignment_crash",
+      "issue": "pytorch/pytorch#182766",
+      "source_path": "data/confirmed_bugs/pytorch/bug_035_sdpa_backward_alignment_crash",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_012_while_loop_backward_stride",
+      "issue": "pytorch/pytorch#183017",
+      "source_path": "data/confirmed_bugs/pytorch/bug_012_while_loop_backward_stride",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_036_map_cpp_wrapper_codegen",
+      "issue": "pytorch/pytorch#183018",
+      "source_path": "data/confirmed_bugs/pytorch/bug_036_map_cpp_wrapper_codegen",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_013_cumprod_splitdim_bwd_crash",
+      "issue": "pytorch/pytorch#183250",
+      "source_path": "data/confirmed_bugs/pytorch/bug_013_cumprod_splitdim_bwd_crash",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_015_index_family_expanded_wrong_result",
+      "issue": "pytorch/pytorch#183986",
+      "source_path": "data/confirmed_bugs/pytorch/bug_015_index_family_expanded_wrong_result",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_016_addcmul_addcdiv_inplace_bwd_crash",
+      "issue": "pytorch/pytorch#183987",
+      "source_path": "data/confirmed_bugs/pytorch/bug_016_addcmul_addcdiv_inplace_bwd_crash",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_026_float8_cast_arch_crash",
+      "issue": "pytorch/pytorch#184081",
+      "source_path": "data/confirmed_bugs/pytorch/bug_026_float8_cast_arch_crash",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_018_expand_backward_aot_crash",
+      "issue": "pytorch/pytorch#184088",
+      "source_path": "data/confirmed_bugs/pytorch/bug_018_expand_backward_aot_crash",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_019_flip_0d_inductor_crash",
+      "issue": "pytorch/pytorch#184089",
+      "source_path": "data/confirmed_bugs/pytorch/bug_019_flip_0d_inductor_crash",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_020_complex_scalar_backward_crash",
+      "issue": "pytorch/pytorch#184100",
+      "source_path": "data/confirmed_bugs/pytorch/bug_020_complex_scalar_backward_crash",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_022_scheduler_prologue_fusion_typo",
+      "issue": "pytorch/pytorch#184222",
+      "source_path": "data/confirmed_bugs/pytorch/bug_022_scheduler_prologue_fusion_typo",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_030_pad_mm_getitem_dead_code",
+      "issue": "pytorch/pytorch#184410",
+      "source_path": "data/confirmed_bugs/pytorch/bug_030_pad_mm_getitem_dead_code",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_024_foreach_sub_alpha_ignored",
+      "issue": "pytorch/pytorch#184415",
+      "source_path": "data/confirmed_bugs/pytorch/bug_024_foreach_sub_alpha_ignored",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_025_deterministic_extern_kernel",
+      "issue": "pytorch/pytorch#184416",
+      "source_path": "data/confirmed_bugs/pytorch/bug_025_deterministic_extern_kernel",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_037_addcdiv_graphbreak_stale_scalar",
+      "issue": "pytorch/pytorch#185382",
+      "source_path": "data/confirmed_bugs/pytorch/bug_037_addcdiv_graphbreak_stale_scalar",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_038_multilabel_margin_padding",
+      "issue": "pytorch/pytorch#185464",
+      "source_path": "data/confirmed_bugs/pytorch/bug_038_multilabel_margin_padding",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_028_hardtanh_bf16_boundary_grad",
+      "issue": "pytorch/pytorch#185472",
+      "source_path": "data/confirmed_bugs/pytorch/bug_028_hardtanh_bf16_boundary_grad",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_032_aot_unfold_tangent_overlap",
+      "issue": "pytorch/pytorch#207881",
+      "source_path": "data/confirmed_bugs/pytorch/bug_032_aot_unfold_tangent_overlap",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "pytorch",
+      "bug": "bug_033_masked_select_broadcast_bound",
+      "issue": "pytorch/pytorch#207888",
+      "source_path": "data/confirmed_bugs/pytorch/bug_033_masked_select_broadcast_bound",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
     },
     {
       "stack": "tensorflow",
       "bug": "bug_037_igamma_large_arguments_range",
+      "issue": "tensorflow/tensorflow#116934",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_037_igamma_large_arguments_range",
       "fixed": false,
-      "status": "acknowledged",
-      "status_as_of": "2026-12-16",
-      "cohort": "additions13"
+      "status": "Open",
+      "fix_basis": "none",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_023_xla_argmin_dead_code_crash",
+      "issue": "tensorflow/tensorflow#117547",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_023_xla_argmin_dead_code_crash",
+      "fixed": false,
+      "status": "Open",
+      "fix_basis": "none",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_001_erf_shape_dependent_lowering",
+      "issue": "openxla/xla#41122",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_001_erf_shape_dependent_lowering",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_035_xla_inverse_pair_overflow",
+      "issue": "openxla/xla#42732",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_035_xla_inverse_pair_overflow",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_013_grappler_argmin_monotonic",
+      "issue": "tensorflow/tensorflow#116436",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_013_grappler_argmin_monotonic",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_032_softmax_singleton_ulp",
+      "issue": "tensorflow/tensorflow#116933",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_032_softmax_singleton_ulp",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_021_selu_elu_expm1",
+      "issue": "tensorflow/tensorflow#116943",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_021_selu_elu_expm1",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_005_complex_sign_eager",
+      "issue": "tensorflow/tensorflow#116945",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_005_complex_sign_eager",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_033_moments_large_identical_variance",
+      "issue": "tensorflow/tensorflow#117286",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_033_moments_large_identical_variance",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_038_cpu_sort_nan_position",
+      "issue": "tensorflow/tensorflow#117287",
+      "source_path": "confirmed-bugs/sources/tensorflow/bug_038_cpu_sort_nan_position",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_025_xla_cumsum_cumprod_complex_crash",
+      "issue": "tensorflow/tensorflow#117546",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_025_xla_cumsum_cumprod_complex_crash",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_004_complex_pow_zero",
+      "issue": "tensorflow/tensorflow#117802",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_004_complex_pow_zero",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_017_resize_bilinear_nan_xla",
+      "issue": "tensorflow/tensorflow#117803",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_017_resize_bilinear_nan_xla",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_019_searchsorted_nan_xla",
+      "issue": "tensorflow/tensorflow#117804",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_019_searchsorted_nan_xla",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_009_eigvalsh_large_xla",
+      "issue": "tensorflow/tensorflow#117807",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_009_eigvalsh_large_xla",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_020_segment_min_max_nan_position",
+      "issue": "tensorflow/tensorflow#117862",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_020_segment_min_max_nan_position",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_008_eigvalsh_complex_xla",
+      "issue": "tensorflow/tensorflow#117864",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_008_eigvalsh_complex_xla",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_011_fake_quant_nudge_rounding",
+      "issue": "tensorflow/tensorflow#117962",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_011_fake_quant_nudge_rounding",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_036_complex_log_vectorized_overflow",
+      "issue": "tensorflow/tensorflow#118034",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_036_complex_log_vectorized_overflow",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_028_xla_reduce_max_grad_nan",
+      "issue": "tensorflow/tensorflow#118673",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_028_xla_reduce_max_grad_nan",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_029_xla_where_gradient_dead_branch",
+      "issue": "tensorflow/tensorflow#118674",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_029_xla_where_gradient_dead_branch",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_014_grappler_monotonic_saturation",
+      "issue": "tensorflow/tensorflow#118675",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_014_grappler_monotonic_saturation",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_027_xla_fused_batchnorm_negative_variance",
+      "issue": "tensorflow/tensorflow#118701",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_027_xla_fused_batchnorm_negative_variance",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_034_gpu_dynamic_size_16bit",
+      "issue": "tensorflow/tensorflow#119380",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_034_gpu_dynamic_size_16bit",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_016_grappler_reciprocal_involution",
+      "issue": "tensorflow/tensorflow#119429",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_016_grappler_reciprocal_involution",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_006_cumprod_gradient_zero",
+      "issue": "tensorflow/tensorflow#119430",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_006_cumprod_gradient_zero",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_030_xlogy_xlog1py_gradient_zero",
+      "issue": "tensorflow/tensorflow#119476",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_030_xlogy_xlog1py_gradient_zero",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_007_det_gradient_singular_crash",
+      "issue": "tensorflow/tensorflow#119477",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_007_det_gradient_singular_crash",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_002_bessel_i1_gradient_zero",
+      "issue": "tensorflow/tensorflow#120578",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_002_bessel_i1_gradient_zero",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tensorflow",
+      "bug": "bug_010_erfinv_eager_precision",
+      "issue": "tensorflow/tensorflow#121629",
+      "source_path": "data/confirmed_bugs/tensorflow/bug_010_erfinv_eager_precision",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_018_onnx_resize_noninteger_coordinates",
+      "issue": "apache/tvm#19570",
+      "source_path": "confirmed-bugs/sources/tvm/bug_018_onnx_resize_noninteger_coordinates",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_028_squeeze_dynamic_dimensions",
+      "issue": "apache/tvm#21227",
+      "source_path": "confirmed-bugs/sources/tvm/bug_028_squeeze_dynamic_dimensions",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_029_clamp_symbolic_scalar",
+      "issue": "apache/tvm#21230",
+      "source_path": "confirmed-bugs/sources/tvm/bug_029_clamp_symbolic_scalar",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_030_max_pool3d_default_stride",
+      "issue": "apache/tvm#21231",
+      "source_path": "confirmed-bugs/sources/tvm/bug_030_max_pool3d_default_stride",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_031_gemv_extra_broadcast_loop",
+      "issue": "apache/tvm#21232",
+      "source_path": "confirmed-bugs/sources/tvm/bug_031_gemv_extra_broadcast_loop",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_032_duplicate_scalar_shape_parameter",
+      "issue": "apache/tvm#21233",
+      "source_path": "confirmed-bugs/sources/tvm/bug_032_duplicate_scalar_shape_parameter",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_001_gemv_keyerror",
+      "issue": "apache/tvm#19419",
+      "source_path": "data/confirmed_bugs/tvm/bug_001_gemv_keyerror",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_002_softmax_opset11",
+      "issue": "apache/tvm#19420",
+      "source_path": "data/confirmed_bugs/tvm/bug_002_softmax_opset11",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_003_scatter_reduction",
+      "issue": "apache/tvm#19435",
+      "source_path": "data/confirmed_bugs/tvm/bug_003_scatter_reduction",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_004_gather_negative_idx",
+      "issue": "apache/tvm#19436",
+      "source_path": "data/confirmed_bugs/tvm/bug_004_gather_negative_idx",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_005_cumsum_axis",
+      "issue": "apache/tvm#19437",
+      "source_path": "data/confirmed_bugs/tvm/bug_005_cumsum_axis",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_006_scatter_elements_cuda",
+      "issue": "apache/tvm#19451",
+      "source_path": "data/confirmed_bugs/tvm/bug_006_scatter_elements_cuda",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_007_isnan_isinf_not_implemented",
+      "issue": "apache/tvm#19452",
+      "source_path": "data/confirmed_bugs/tvm/bug_007_isnan_isinf_not_implemented",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_019_dlight_nonlast_axis_reduction",
+      "issue": "apache/tvm#19517",
+      "source_path": "confirmed-bugs/sources/tvm/bug_019_dlight_nonlast_axis_reduction",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_020_conv_transpose_output_padding",
+      "issue": "apache/tvm#19524",
+      "source_path": "confirmed-bugs/sources/tvm/bug_020_conv_transpose_output_padding",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_008_topk_crash",
+      "issue": "apache/tvm#19571",
+      "source_path": "data/confirmed_bugs/tvm/bug_008_topk_crash",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_012_relu_sign_nan_propagation",
+      "issue": "apache/tvm#19572",
+      "source_path": "data/confirmed_bugs/tvm/bug_012_relu_sign_nan_propagation",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_013_batchnorm_legalize_training",
+      "issue": "apache/tvm#19574",
+      "source_path": "data/confirmed_bugs/tvm/bug_013_batchnorm_legalize_training",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_009_reorder_permute_concat_neg_axis",
+      "issue": "apache/tvm#19575",
+      "source_path": "data/confirmed_bugs/tvm/bug_009_reorder_permute_concat_neg_axis",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_021_adjust_matmul_order",
+      "issue": "apache/tvm#19576",
+      "source_path": "confirmed-bugs/sources/tvm/bug_021_adjust_matmul_order",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_010_dataflow_inplace_liveness",
+      "issue": "apache/tvm#19577",
+      "source_path": "data/confirmed_bugs/tvm/bug_010_dataflow_inplace_liveness",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_022_zero_length_matmul_reduction",
+      "issue": "apache/tvm#19578",
+      "source_path": "confirmed-bugs/sources/tvm/bug_022_zero_length_matmul_reduction",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_011_nan_propagation",
+      "issue": "apache/tvm#19579",
+      "source_path": "data/confirmed_bugs/tvm/bug_011_nan_propagation",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_015_gridsample_5d_crash",
+      "issue": "apache/tvm#19688",
+      "source_path": "data/confirmed_bugs/tvm/bug_015_gridsample_5d_crash",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_023_affine_grid_3d",
+      "issue": "apache/tvm#19689",
+      "source_path": "confirmed-bugs/sources/tvm/bug_023_affine_grid_3d",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_024_affine_grid_align_corners",
+      "issue": "apache/tvm#19690",
+      "source_path": "confirmed-bugs/sources/tvm/bug_024_affine_grid_align_corners",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_016_layernorm_bias_shape",
+      "issue": "apache/tvm#19691",
+      "source_path": "data/confirmed_bugs/tvm/bug_016_layernorm_bias_shape",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_014_cumsum_exclusive",
+      "issue": "apache/tvm#19692",
+      "source_path": "data/confirmed_bugs/tvm/bug_014_cumsum_exclusive",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_025_nms_single_element_input",
+      "issue": "apache/tvm#19693",
+      "source_path": "confirmed-bugs/sources/tvm/bug_025_nms_single_element_input",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_026_conv_transpose_dilation_layout",
+      "issue": "apache/tvm#19694",
+      "source_path": "confirmed-bugs/sources/tvm/bug_026_conv_transpose_dilation_layout",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_027_dropout_inference_codegen",
+      "issue": "apache/tvm#19695",
+      "source_path": "confirmed-bugs/sources/tvm/bug_027_dropout_inference_codegen",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "tvm",
+      "bug": "bug_017_attention_symbolic_batch",
+      "issue": "apache/tvm#19696",
+      "source_path": "data/confirmed_bugs/tvm/bug_017_attention_symbolic_batch",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "iree",
+      "bug": "bug_004_f64_demote_buffer_mismatch",
+      "issue": "iree-org/iree#24180",
+      "source_path": "data/confirmed_bugs/iree/bug_004_f64_demote_buffer_mismatch",
+      "fixed": false,
+      "status": "Open",
+      "fix_basis": "none",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "iree",
+      "bug": "bug_002_sceloss_weight_mean",
+      "issue": "iree-org/iree#24228",
+      "source_path": "data/confirmed_bugs/iree/bug_002_sceloss_weight_mean",
+      "fixed": false,
+      "status": "Open",
+      "fix_basis": "none",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "iree",
+      "bug": "bug_006_unique_segfault",
+      "issue": "iree-org/iree#24230",
+      "source_path": "data/confirmed_bugs/iree/bug_006_unique_segfault",
+      "fixed": false,
+      "status": "Open",
+      "fix_basis": "none",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "iree",
+      "bug": "bug_007_reduce_segfault",
+      "issue": "iree-org/iree#24265",
+      "source_path": "data/confirmed_bugs/iree/bug_007_reduce_segfault",
+      "fixed": false,
+      "status": "Open",
+      "fix_basis": "none",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "iree",
+      "bug": "bug_005_pad_wrap_hang",
+      "issue": "iree-org/iree#24585",
+      "source_path": "data/confirmed_bugs/iree/bug_005_pad_wrap_hang",
+      "fixed": false,
+      "status": "Open",
+      "fix_basis": "none",
+      "github_issue_state": "open",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "iree",
+      "bug": "bug_001_reduceprod_keepdims0",
+      "issue": "iree-org/iree#24181",
+      "source_path": "data/confirmed_bugs/iree/bug_001_reduceprod_keepdims0",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
+    },
+    {
+      "stack": "iree",
+      "bug": "bug_003_reverse_sequence",
+      "issue": "iree-org/iree#24229",
+      "source_path": "data/confirmed_bugs/iree/bug_003_reverse_sequence",
+      "fixed": true,
+      "status": "Fixed",
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "status_as_of": "2026-12-19"
     }
   ]
 }

@@ -1,0 +1,4060 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-19",
+  "timezone": "Asia/Tokyo",
+  "scope": "wuyii8941 reports in PyTorch, TensorFlow, OpenXLA and TVM; IREE seven-entry classification carried forward",
+  "fixed_definition": "已有修复提交、合并记录或上游明确确认修复的报告，连同曾有对应代码修复 PR 的报告，均计为 Fixed。进行中的 PR 包括草稿；因清理积压、长期无活动等原因关闭且未合并的代码修复 PR 也计入。仅有文档改动、无关引用、明确否认的报告和重复项不单独计数。",
+  "fix_basis_priority": [
+    "fix_record",
+    "pr_in_progress",
+    "closed_unmerged_pr"
+  ],
+  "counts": {
+    "pytorch": {
+      "total": 39,
+      "fixed": 39,
+      "open": 0,
+      "fix_record": 28,
+      "pr_in_progress": 7,
+      "closed_unmerged_pr": 4,
+      "github_open": 11
+    },
+    "tensorflow": {
+      "total": 35,
+      "fixed": 33,
+      "open": 2,
+      "fix_record": 28,
+      "pr_in_progress": 2,
+      "closed_unmerged_pr": 3,
+      "github_open": 7
+    },
+    "tvm": {
+      "total": 32,
+      "fixed": 32,
+      "open": 0,
+      "fix_record": 26,
+      "pr_in_progress": 6,
+      "closed_unmerged_pr": 0,
+      "github_open": 10
+    },
+    "iree": {
+      "total": 7,
+      "fixed": 2,
+      "open": 5,
+      "fix_record": 2,
+      "pr_in_progress": 0,
+      "closed_unmerged_pr": 0,
+      "github_open": 5
+    },
+    "three_stacks": {
+      "total": 106,
+      "fixed": 104,
+      "open": 2,
+      "fix_record": 82,
+      "pr_in_progress": 15,
+      "closed_unmerged_pr": 7,
+      "github_open": 28
+    },
+    "all": {
+      "total": 113,
+      "fixed": 106,
+      "open": 7,
+      "fix_record": 84,
+      "pr_in_progress": 15,
+      "closed_unmerged_pr": 7,
+      "github_open": 33
+    }
+  },
+  "fixed_rate_percent": 93.8,
+  "previous_user_audit": {
+    "total": 108,
+    "fixed": 90,
+    "open": 18,
+    "added": 5,
+    "reclassified_open_to_fixed": 11
+  },
+  "repository_baseline": {
+    "commit": "e4057d76ad10c1ef88d09ab0344eb9fcdab91120",
+    "historical_inventory_entries": 102,
+    "existing_sources_used": 93,
+    "new_source_records": 20
+  },
+  "verification_scope": "Live issue metadata for 106 reports; IREE carried forward. All 15 in-progress and 7 closed-unmerged report groups checked via PR metadata; historical fix-record classification also uses the supplied audit.",
+  "runtime_scope": "No complete runtime replay or independent-root audit in this update. Upstream reporting status does not establish paper-campaign attribution.",
+  "excluded_historical_sources": [
+    {
+      "stack": "pytorch",
+      "issue": 180771,
+      "path": "data/confirmed_bugs/pytorch/bug_005_slice_scatter_backward",
+      "reason": "not_selected_in_supplied_20261219_reporting_scope",
+      "known_duplicate": false
+    },
+    {
+      "stack": "pytorch",
+      "issue": 180772,
+      "path": "data/confirmed_bugs/pytorch/bug_006_slice_scatter_backward_variant",
+      "reason": "not_selected_in_supplied_20261219_reporting_scope",
+      "known_duplicate": true
+    },
+    {
+      "stack": "pytorch",
+      "issue": 183988,
+      "path": "data/confirmed_bugs/pytorch/bug_017_randperm_index_pattern_crash",
+      "reason": "not_selected_in_supplied_20261219_reporting_scope",
+      "known_duplicate": false
+    },
+    {
+      "stack": "pytorch",
+      "issue": 184101,
+      "path": "data/confirmed_bugs/pytorch/bug_021_complex_abs_transpose_backward",
+      "reason": "not_selected_in_supplied_20261219_reporting_scope",
+      "known_duplicate": false
+    },
+    {
+      "stack": "pytorch",
+      "issue": 184992,
+      "path": "data/confirmed_bugs/pytorch/bug_027_cat_axis_sink_crash",
+      "reason": "not_selected_in_supplied_20261219_reporting_scope",
+      "known_duplicate": false
+    },
+    {
+      "stack": "tensorflow",
+      "issue": 117319,
+      "path": "data/confirmed_bugs/tensorflow/bug_003_check_numerics_xla_silent",
+      "reason": "not_selected_in_supplied_20261219_reporting_scope",
+      "known_duplicate": false
+    },
+    {
+      "stack": "tensorflow",
+      "issue": 118645,
+      "path": "data/confirmed_bugs/tensorflow/bug_012_gpu_reciprocal_ftz",
+      "reason": "not_selected_in_supplied_20261219_reporting_scope",
+      "known_duplicate": false
+    },
+    {
+      "stack": "tensorflow",
+      "issue": 119428,
+      "path": "data/confirmed_bugs/tensorflow/bug_015_grappler_mul_zero_nan",
+      "reason": "not_selected_in_supplied_20261219_reporting_scope",
+      "known_duplicate": false
+    },
+    {
+      "stack": "tensorflow",
+      "issue": 118644,
+      "path": "data/confirmed_bugs/tensorflow/bug_018_rsqrt_subnormal_inf",
+      "reason": "not_selected_in_supplied_20261219_reporting_scope",
+      "known_duplicate": false
+    }
+  ],
+  "entries": [
+    {
+      "id": "pytorch/pytorch#207883",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 207883,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/207883",
+      "summary": "整数 fmod 在 cummax 后遇到负除数时符号错误",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 208477,
+          "url": "https://github.com/pytorch/pytorch/pull/208477",
+          "live_state": "open",
+          "live_merged": false,
+          "draft": false
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "confirmed-bugs/sources/pytorch/bug_042_integer_fmod_negative_divisor",
+      "source_label": "账号历史",
+      "source_kind": "upstream_source_record_only",
+      "reproducer": null,
+      "comparison_change": "added",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "CUDA Inductor returns −7 for integer fmod(3, −10) after a singleton cummax",
+      "related_reports": [
+        {
+          "role": "parent_not_counted_separately",
+          "repo": "pytorch/pytorch",
+          "issue": 208113,
+          "url": "https://github.com/pytorch/pytorch/issues/208113"
+        }
+      ]
+    },
+    {
+      "id": "pytorch/pytorch#208559",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 208559,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/208559",
+      "summary": "常量折叠把依赖符号形状的节点插入错误位置，产生前向引用或环",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 209175,
+          "url": "https://github.com/pytorch/pytorch/pull/209175",
+          "live_state": "open",
+          "live_merged": false,
+          "draft": false
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "confirmed-bugs/sources/pytorch/bug_043_constant_folding_symbolic_insertion",
+      "source_label": "账号历史",
+      "source_kind": "upstream_source_record_only",
+      "reproducer": null,
+      "comparison_change": "added",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "Inductor constant folding introduces a forward reference when repeating a boolean tensor to a symbolic length",
+      "related_reports": [
+        {
+          "role": "same_cause_not_counted_separately",
+          "repo": "pytorch/pytorch",
+          "issue": 208279,
+          "url": "https://github.com/pytorch/pytorch/issues/208279"
+        }
+      ]
+    },
+    {
+      "id": "pytorch/pytorch#208560",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 208560,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/208560",
+      "summary": "动态 var 反向计算的校正量等于归约长度时除零",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 208739,
+          "url": "https://github.com/pytorch/pytorch/pull/208739",
+          "live_state": "open",
+          "live_merged": false,
+          "draft": false
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "confirmed-bugs/sources/pytorch/bug_044_dynamic_var_backward_zero_division",
+      "source_label": "账号历史",
+      "source_kind": "upstream_source_record_only",
+      "reproducer": null,
+      "comparison_change": "added",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "Dynamic compilation of torch.var raises ZeroDivisionError when correction equals the reduction length and the input requires grad"
+    },
+    {
+      "id": "tensorflow/tensorflow#118647",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 118647,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/118647",
+      "summary": "非 2 的幂长度下，含 NaN 的 XLA argmin、argmax 下标错误",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 130753,
+          "url": "https://github.com/tensorflow/tensorflow/pull/130753",
+          "live_state": "closed",
+          "live_merged": false,
+          "draft": false
+        },
+        {
+          "repo": "openxla/xla",
+          "number": 49250,
+          "url": "https://github.com/openxla/xla/pull/49250",
+          "live_state": "open",
+          "live_merged": false,
+          "draft": false
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_022_xla_argmax_nan_nonpow2",
+      "source_label": "原表 · 022",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_022_xla_argmax_nan_nonpow2/repro.py",
+      "comparison_change": "added",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "XLA `argmax`/`argmin` returns wrong index when NaN is present for non-power-of-2 sizes",
+      "reproducer_sha256": "08859a0687f0b47bf9066f4be3a64fb63f34eaa0db7f2d015cc0135594c8e496",
+      "note": "TF PR 130753 已关闭；XLA PR 49250 覆盖三元素及全 NaN 用例，按进行中归类。"
+    },
+    {
+      "id": "tensorflow/tensorflow#116944",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 116944,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/116944",
+      "summary": "XLA 对大虚部复数的 sin、cos 错误溢出",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "closed_unmerged_pr",
+      "github_issue_state": "closed",
+      "github_closed_automatically": true,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 124480,
+          "url": "https://github.com/tensorflow/tensorflow/pull/124480",
+          "live_state": "closed",
+          "live_merged": false,
+          "draft": false
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "confirmed-bugs/sources/tensorflow/bug_039_complex_sin_cos_overflow",
+      "source_label": "仓库候选",
+      "source_kind": "copied_existing_reproducer",
+      "reproducer": "confirmed-bugs/sources/tensorflow/bug_039_complex_sin_cos_overflow/repro.py",
+      "comparison_change": "added",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "XLA `tf.math.sin` / `tf.math.cos` returns inf/nan for complex inputs with large imaginary part, even when the correct result is representable",
+      "reproducer_sha256": "e7e17c8155ac37355d258eef73481943fe5b34ed37c8e18f87c3206e4b214a0e"
+    },
+    {
+      "id": "pytorch/pytorch#184408",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 184408,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/184408",
+      "summary": "CUDA 截断除法偶发相差 1",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 198028,
+          "url": "https://github.com/pytorch/pytorch/pull/198028",
+          "live_state": "open",
+          "live_merged": false,
+          "draft": true
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_023_div_trunc_approximate_division",
+      "source_label": "原表 · 023",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_023_div_trunc_approximate_division/repro.py",
+      "comparison_change": "reclassified",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`torch.div(rounding_mode='trunc')` produces off-by-one results under `torch.compile` on CUDA",
+      "reproducer_sha256": "60766210461910a5ce55482cbd7490032041ef9fd1caad5e92318e581d9d358f"
+    },
+    {
+      "id": "pytorch/pytorch#186799",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 186799,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/186799",
+      "summary": "atan2 接 amin 时反向重算导致梯度错误",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 186953,
+          "url": "https://github.com/pytorch/pytorch/pull/186953",
+          "live_state": "open",
+          "live_merged": false,
+          "draft": false
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_040_atan2_amin_backward_recompute",
+      "source_label": "增补 13 · 040",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_040_atan2_amin_backward_recompute/repro.py",
+      "comparison_change": "reclassified",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`torch.compile` silently produces wrong gradient for `atan2(x, y).amin(dim)` on float32",
+      "reproducer_sha256": "162c95a986a86474b1e3c9909e61f68fd707d96102cdd9939e41510c4fcf8b71"
+    },
+    {
+      "id": "pytorch/pytorch#206385",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 206385,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/206385",
+      "summary": "需梯度的空复数张量执行 tanhshrink 失败",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 206888,
+          "url": "https://github.com/pytorch/pytorch/pull/206888",
+          "live_state": "open",
+          "live_merged": false,
+          "draft": false
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [
+        {
+          "label": "维护者接手",
+          "url": "https://github.com/pytorch/pytorch/issues/206385#issuecomment-7216383629"
+        }
+      ],
+      "source_path": "data/confirmed_bugs/pytorch/bug_041_empty_complex_tanhshrink",
+      "source_label": "增补 13 · 041",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_041_empty_complex_tanhshrink/repro.py",
+      "comparison_change": "reclassified",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[inductor] tanhshrink on an empty complex tensor with requires_grad fails: \"self.stride(0) must be divisible by 2 to view Float as ComplexFloat\"",
+      "reproducer_sha256": "37a59e29c1abacc51202e8eacb6c40a1dccc1a6c7ad65654d26e8c597b1e62bf"
+    },
+    {
+      "id": "pytorch/pytorch#207887",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 207887,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/207887",
+      "summary": "动态形状下线性插值损失 float64 精度",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 209638,
+          "url": "https://github.com/pytorch/pytorch/pull/209638",
+          "live_state": "open",
+          "live_merged": false,
+          "draft": false
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_034_dynamic_linear_interpolation_float64",
+      "source_label": "增补 3 · 034",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_034_dynamic_linear_interpolation_float64/repro.py",
+      "comparison_change": "reclassified",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "CUDA Inductor loses float64 precision in dynamic linear interpolation of a length-101 tensor to length 67",
+      "reproducer_sha256": "d2240392027dcdde5c1c61345a19576208cea2590108efc06b1722429ced3c4a"
+    },
+    {
+      "id": "pytorch/pytorch#182200",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 182200,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/182200",
+      "summary": "FFT、STFT 与转置复数运算反向计算的步长不匹配",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "closed_unmerged_pr",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 184632,
+          "url": "https://github.com/pytorch/pytorch/pull/184632",
+          "live_state": "closed",
+          "live_merged": false,
+          "draft": false
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_029_fft_backward_stride_crash",
+      "source_label": "原表 · 029",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_029_fft_backward_stride_crash/repro.py",
+      "comparison_change": "reclassified",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`torch.compile` crashes on `stft`/`fftn`/`rfftn`/`ifftn` backward — meta kernel stride mismatch",
+      "reproducer_sha256": "9316bc19aded4e72ac98b2d78bcea468fdd70d96b1b3827b617f91cf78f90a41"
+    },
+    {
+      "id": "pytorch/pytorch#183015",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 183015,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/183015",
+      "summary": "vmap 与 Hessian 嵌套时编译失败",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "closed_unmerged_pr",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 184595,
+          "url": "https://github.com/pytorch/pytorch/pull/184595",
+          "live_state": "closed",
+          "live_merged": false,
+          "draft": false
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_031_vmap_hessian_crash",
+      "source_label": "原表 · 031",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_031_vmap_hessian_crash/repro.py",
+      "comparison_change": "reclassified",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`torch.compile(torch.vmap(torch.func.hessian(f)))` crashes with TorchRuntimeError",
+      "reproducer_sha256": "92b796f4212deeacac1f29bb5b9309c23a77561a3b15e01a3278e716630afce3"
+    },
+    {
+      "id": "pytorch/pytorch#183249",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 183249,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/183249",
+      "summary": "fractional_max_pool2d 随机采样结果不一致",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "closed_unmerged_pr",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 183628,
+          "url": "https://github.com/pytorch/pytorch/pull/183628",
+          "live_state": "closed",
+          "live_merged": false,
+          "draft": false
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_014_frac_maxpool_random_compile",
+      "source_label": "原表 · 014",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_014_frac_maxpool_random_compile/minimal_repro.py",
+      "comparison_change": "reclassified",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`torch.compile` produces wrong results for `fractional_max_pool2d` when `_random_samples` is not provided",
+      "reproducer_sha256": "4673e8566b89bc9f2698fc9807409b9bd7c35b559ed5465493c792399094779f"
+    },
+    {
+      "id": "pytorch/pytorch#185470",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 185470,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/185470",
+      "summary": "bf16 的 threshold 标量比较精度错误",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "closed_unmerged_pr",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 185846,
+          "url": "https://github.com/pytorch/pytorch/pull/185846",
+          "live_state": "closed",
+          "live_merged": false,
+          "draft": false
+        },
+        {
+          "repo": "pytorch/pytorch",
+          "number": 187609,
+          "url": "https://github.com/pytorch/pytorch/pull/187609",
+          "live_state": "closed",
+          "live_merged": false,
+          "draft": false
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_039_threshold_bf16_scalar_comparison",
+      "source_label": "增补 13 · 039",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_039_threshold_bf16_scalar_comparison/repro.py",
+      "comparison_change": "reclassified",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Inductor] `F.threshold` bf16 miscompilation: scalar threshold not cast to tensor dtype",
+      "reproducer_sha256": "bc9c18d1b9e8e342fc7105c0c750c4f55312efd344a310a81b485c9798dbb7a1"
+    },
+    {
+      "id": "tensorflow/tensorflow#118643",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 118643,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/118643",
+      "summary": "CPU atan2 对次正规 float32 输入返回 NaN",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 131443,
+          "url": "https://github.com/tensorflow/tensorflow/pull/131443",
+          "live_state": "open",
+          "live_merged": false,
+          "draft": false
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_001_atan2_subnormal_nan",
+      "source_label": "原表 · 001",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_001_atan2_subnormal_nan/repro.py",
+      "comparison_change": "reclassified",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`tf.math.atan2` returns NaN on CPU for subnormal float32 inputs",
+      "reproducer_sha256": "df38e93ddb9a8de0644239bdcd3ff46917d2ecd45657cc5ae349251f40e914a3"
+    },
+    {
+      "id": "tensorflow/tensorflow#116992",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 116992,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/116992",
+      "summary": "CPU XLA 的最小值、最大值操作丢弃 NaN",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "closed_unmerged_pr",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 117046,
+          "url": "https://github.com/tensorflow/tensorflow/pull/117046",
+          "live_state": "closed",
+          "live_merged": false,
+          "draft": false
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_024_xla_cpu_nan_minmax",
+      "source_label": "原表 · 024",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_024_xla_cpu_nan_minmax/minimal_repro.py",
+      "comparison_change": "reclassified",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "CPU XLA silently drops NaN in `reduce_max` / `reduce_min` / `maximum` / `minimum`",
+      "reproducer_sha256": "e4b49b42ab1e059cc4900a728d0a1b21a7020e671467ce4de38df3289a2703e1"
+    },
+    {
+      "id": "tensorflow/tensorflow#118642",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 118642,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/118642",
+      "summary": "XLA 的 floordiv 与 floormod 结果违反除法恒等式",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "closed_unmerged_pr",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 130063,
+          "url": "https://github.com/tensorflow/tensorflow/pull/130063",
+          "live_state": "closed",
+          "live_merged": false,
+          "draft": false
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_026_xla_floordiv_floormod_identity",
+      "source_label": "原表 · 026",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_026_xla_floordiv_floormod_identity/repro.py",
+      "comparison_change": "reclassified",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "XLA `floordiv(x, y) * y + floormod(x, y)` violates division identity for float32",
+      "reproducer_sha256": "40b13eb9fc24031cc9d231a7b58517c16d061f121d1b560773702f94174e8b7e"
+    },
+    {
+      "id": "pytorch/pytorch#179561",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 179561,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/179561",
+      "summary": "融合时省略 bf16 转换，丢失应有舍入",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 180575,
+          "url": "https://github.com/pytorch/pytorch/pull/180575"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/pytorch/pytorch/commit/24c273c4"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_001_bf16_cast_elided",
+      "source_label": "原表 · 001",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_001_bf16_cast_elided/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[inductor] `x.to(torch.bfloat16).float()` precision cast silently elided during fusion",
+      "reproducer_sha256": "17988a167254b2bbd0d09713b5f6e17526befa31f7f04b4a221d3d38babcc916"
+    },
+    {
+      "id": "pytorch/pytorch#179931",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 179931,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/179931",
+      "summary": "自适应均值池化接展平、求和，融合后步长错误",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 180197,
+          "url": "https://github.com/pytorch/pytorch/pull/180197"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/pytorch/pytorch/commit/eb06bf6c"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_002_adaptive_avgpool_flatten_sum",
+      "source_label": "原表 · 002",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_002_adaptive_avgpool_flatten_sum/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "# `torch.compile` silently produces wrong output for `adaptive_avg_pool2d + flatten + sum` — all batches except batch 0 are wrong",
+      "reproducer_sha256": "f12f8ac77116c2f105b51276964a20d2188a7b10d53ab12532604bc3160b1394"
+    },
+    {
+      "id": "pytorch/pytorch#180164",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 180164,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/180164",
+      "summary": "slice_scatter 反向传播产生错误梯度",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 180166,
+          "url": "https://github.com/pytorch/pytorch/pull/180166"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/pytorch/pytorch/commit/af24caa7"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_003_slice_scatter_backward",
+      "source_label": "原表 · 003",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_003_slice_scatter_backward/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "torch.compile` silently zeroes `x.grad` for the pattern `slice_scatter(x, y, dim=K).sum(dim=K)` — backward is wrong, forward is correct",
+      "reproducer_sha256": "b9c73c9ab85239006c6cbc2f2ae55be6145f4f0755fac249020167f5cb1fffc1"
+    },
+    {
+      "id": "pytorch/pytorch#180221",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 180221,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/180221",
+      "summary": "长维度 cumsum 与广播相加后编译失败",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 180369,
+          "url": "https://github.com/pytorch/pytorch/pull/180369"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/pytorch/pytorch/commit/bdec947c"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_004_cumsum_splitscan_crash",
+      "source_label": "原表 · 004",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_004_cumsum_splitscan_crash/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`torch.compile` crashes on `cumsum(x + broadcast_bias)` when scan dim >= 129",
+      "reproducer_sha256": "157dae378ddfb0f45ac760f01e7914781b8d445ef8a04bd45083b0ac6e7fb2f4"
+    },
+    {
+      "id": "pytorch/pytorch#181512",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 181512,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/181512",
+      "summary": "inference_mode 下批量矩阵乘编译失败",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 181913,
+          "url": "https://github.com/pytorch/pytorch/pull/181913"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/pytorch/pytorch/commit/6cc67177"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_009_inference_mode_batched_matmul",
+      "source_label": "原表 · 009",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_009_inference_mode_batched_matmul/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`torch.compile` crashes on batched matmul inside `torch.inference_mode()`",
+      "reproducer_sha256": "4d9f751ed652cde3cfbe23be75f24d2a7348e482ff9d74db7dba0dafb3473558"
+    },
+    {
+      "id": "pytorch/pytorch#181581",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 181581,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/181581",
+      "summary": "create_graph 丢失高阶梯度信息",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 181606,
+          "url": "https://github.com/pytorch/pytorch/pull/181606"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_008_create_graph_requires_grad_dropped",
+      "source_label": "原表 · 008",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_008_create_graph_requires_grad_dropped/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`torch.compile` silently drops higher-order grad graph metadata from `autograd.grad(create_graph=True)` outputs",
+      "reproducer_sha256": "54e0efa3eac643d1c03e52acb7dbd016ef2f48a2a3c0a9ff0a90f7abfdffc4f0"
+    },
+    {
+      "id": "pytorch/pytorch#181584",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 181584,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/181584",
+      "summary": "动态形状下多维 associative_scan 编译失败",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 183706,
+          "url": "https://github.com/pytorch/pytorch/pull/183706"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/pytorch/pytorch/commit/e4dd9bde"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_007_associative_scan_dynamic",
+      "source_label": "原表 · 007",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_007_associative_scan_dynamic/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[inductor] `associative_scan` crashes with `dynamic=True` for ndim >= 2",
+      "reproducer_sha256": "7590ace8b1a960176614a10288293158c1d0d641f40d9322d230e8d2b9c8ff30"
+    },
+    {
+      "id": "pytorch/pytorch#182012",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 182012,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/182012",
+      "summary": "diagonal_scatter 反向传播返回全零梯度",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 182292,
+          "url": "https://github.com/pytorch/pytorch/pull/182292"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/pytorch/pytorch/commit/c004e2dc"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_010_diagonal_scatter_backward",
+      "source_label": "原表 · 010",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_010_diagonal_scatter_backward/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`torch.compile` silently produces all-zero `x.grad` for `diagonal_scatter(...).sum().backward()`",
+      "reproducer_sha256": "a6a1afc523b558214c3dc97397cb6027fa49d0febb5ba472f0870e6c057d81af"
+    },
+    {
+      "id": "pytorch/pytorch#182217",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 182217,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/182217",
+      "summary": "嵌套张量的 layer_norm 在编译时失败",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 184628,
+          "url": "https://github.com/pytorch/pytorch/pull/184628"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/pytorch/pytorch/commit/462c7e03"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_011_layer_norm_nestedtensor_guard_crash",
+      "source_label": "原表 · 011",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_011_layer_norm_nestedtensor_guard_crash/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`torch.compile` crashes on `F.layer_norm(NestedTensor)` — `InternalTorchDynamoError` in guard building",
+      "reproducer_sha256": "f10dc57893fa2e9cc8e4fca070d4b24a675381feca233a0638745c0defce525f"
+    },
+    {
+      "id": "pytorch/pytorch#182766",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 182766,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/182766",
+      "summary": "部分头维度触发 SDPA 反向计算失败",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 183662,
+          "url": "https://github.com/pytorch/pytorch/pull/183662"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/pytorch/pytorch/commit/1521e057"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_035_sdpa_backward_alignment_crash",
+      "source_label": "增补 13 · 035",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_035_sdpa_backward_alignment_crash/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`torch.compile` crashes on SDPA backward when head_dim is not a multiple of 16",
+      "reproducer_sha256": "7e09bfd6d528522706fa43aca01dddd58e7c3c0ecb425f1f5858c7336bb014a8"
+    },
+    {
+      "id": "pytorch/pytorch#183017",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 183017,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/183017",
+      "summary": "while_loop 反向计算步长不匹配",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 183658,
+          "url": "https://github.com/pytorch/pytorch/pull/183658"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/pytorch/pytorch/commit/c7bf8ab9"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_012_while_loop_backward_stride",
+      "source_label": "原表 · 012",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_012_while_loop_backward_stride/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`torch.compile` + `torch.while_loop`: stride mismatch crash during backward pass",
+      "reproducer_sha256": "df2e204fd52c2cb506ab61ab424f26e8a02b68a6259221019ee97a045fc8caef"
+    },
+    {
+      "id": "pytorch/pytorch#183018",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 183018,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/183018",
+      "summary": "高阶 map 生成无效 C++ 包装代码",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 183657,
+          "url": "https://github.com/pytorch/pytorch/pull/183657"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/pytorch/pytorch/commit/d4a7c4cb"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_036_map_cpp_wrapper_codegen",
+      "source_label": "增补 13 · 036",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_036_map_cpp_wrapper_codegen/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`torch.compile` + `torch._higher_order_ops.map`: Inductor generates invalid C++ wrapper code (CppCompileError)",
+      "reproducer_sha256": "6fd37ecaf7eccfbed69418bace5ee064cc9bbdbf4d7a935881c5270c604a6e5d"
+    },
+    {
+      "id": "pytorch/pytorch#183250",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 183250,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/183250",
+      "summary": "长维度 cumprod 反向计算崩溃",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 183653,
+          "url": "https://github.com/pytorch/pytorch/pull/183653"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/pytorch/pytorch/commit/d1d96569"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_013_cumprod_splitdim_bwd_crash",
+      "source_label": "原表 · 013",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_013_cumprod_splitdim_bwd_crash/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`torch.compile` crashes on `cumprod` backward when scan dimension >= 8193",
+      "reproducer_sha256": "42811a69cd75287407a82fa19bd805fa53d279f6b94e0af1fb2ebffec2a5b767"
+    },
+    {
+      "id": "pytorch/pytorch#183986",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 183986,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/183986",
+      "summary": "index_add 等操作对扩展张量给出错误结果",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 184488,
+          "url": "https://github.com/pytorch/pytorch/pull/184488"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/pytorch/pytorch/commit/bf8ea888"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_015_index_family_expanded_wrong_result",
+      "source_label": "原表 · 015",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_015_index_family_expanded_wrong_result/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`torch.compile` silently produces wrong results for `index_add`/`index_copy`/`index_fill`/`index_put` on expanded (stride-0) tensors",
+      "reproducer_sha256": "151f40a2072d082c54184f92f4154145d0f368060c31bfc13c0f4bbfe16c0548"
+    },
+    {
+      "id": "pytorch/pytorch#183987",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 183987,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/183987",
+      "summary": "原地 addcmul、addcdiv 的反向计算失败",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 184629,
+          "url": "https://github.com/pytorch/pytorch/pull/184629"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/pytorch/pytorch/commit/186212ea"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_016_addcmul_addcdiv_inplace_bwd_crash",
+      "source_label": "原表 · 016",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_016_addcmul_addcdiv_inplace_bwd_crash/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`torch.compile` crashes on `addcmul_`/`addcdiv_` backward — missing autograd formula for `prims.fma`",
+      "reproducer_sha256": "ff6f8a844ba6ef4462283109d4ceebb4460214d71b52f616926aba0a2a0f511d"
+    },
+    {
+      "id": "pytorch/pytorch#184081",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 184081,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/184081",
+      "summary": "特定 GPU 架构上的 float8 转换编译失败",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 184521,
+          "url": "https://github.com/pytorch/pytorch/pull/184521"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/pytorch/pytorch/commit/e8fdac84"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_026_float8_cast_arch_crash",
+      "source_label": "原表 · 026",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_026_float8_cast_arch_crash/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`torch.compile` crashes with `CompilationError` when casting to `float8_e4m3fn` on GPUs without native FP8 support",
+      "reproducer_sha256": "68c747dbb78f74c62895da15d16c7861a7221d7a22e7f7122707ace674f09aaf"
+    },
+    {
+      "id": "pytorch/pytorch#184088",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 184088,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/184088",
+      "summary": "函数返回 expand 视图时反向计算失败",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 184519,
+          "url": "https://github.com/pytorch/pytorch/pull/184519"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/pytorch/pytorch/commit/33403281"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_018_expand_backward_aot_crash",
+      "source_label": "原表 · 018",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_018_expand_backward_aot_crash/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`torch.compile` backward crashes when compiled function output is an expanded tensor",
+      "reproducer_sha256": "b4b6137148bec0a09c21be9bbf587d4e5cec37b10c3b8dcb2cf2bf0f0d6000da"
+    },
+    {
+      "id": "pytorch/pytorch#184089",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 184089,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/184089",
+      "summary": "对零维张量执行 flip 时编译失败",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 184104,
+          "url": "https://github.com/pytorch/pytorch/pull/184104"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/pytorch/pytorch/commit/6f3a71dc"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_019_flip_0d_inductor_crash",
+      "source_label": "原表 · 019",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_019_flip_0d_inductor_crash/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`torch.compile` crashes on `flip()` applied to 0-dimensional tensors",
+      "reproducer_sha256": "03601211fdc14c0560322e58c2ad5b043af9391593539c1e966ce72fb845d340"
+    },
+    {
+      "id": "pytorch/pytorch#184100",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 184100,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/184100",
+      "summary": "复数张量乘标量时反向计算失败",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 184516,
+          "url": "https://github.com/pytorch/pytorch/pull/184516"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/pytorch/pytorch/commit/be61313f"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_020_complex_scalar_backward_crash",
+      "source_label": "原表 · 020",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_020_complex_scalar_backward_crash/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`torch.compile` backward crashes when complex tensor is multiplied by Python complex literal",
+      "reproducer_sha256": "9ddc6376c9117330adbec404ea3504350da58364bd19c1cd9f8d808d12e18761"
+    },
+    {
+      "id": "pytorch/pytorch#184222",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 184222,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/184222",
+      "summary": "调度器融合条件重复检查同一节点",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 184239,
+          "url": "https://github.com/pytorch/pytorch/pull/184239"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/pytorch/pytorch/commit/3ba0ebb8"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_022_scheduler_prologue_fusion_typo",
+      "source_label": "原表 · 022",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_022_scheduler_prologue_fusion_typo/reproduce.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Inductor] Copy-paste typo in scheduler prologue fusion guard: `node1` checked twice instead of `node1` and `node2`",
+      "reproducer_sha256": "565873a359768ddbdbfbb86a289fbbb9722a5274fb9cb97ce3fc233489617f48"
+    },
+    {
+      "id": "pytorch/pytorch#184410",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 184410,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/184410",
+      "summary": "pad_mm 无法追溯 getitem 的源节点",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 184495,
+          "url": "https://github.com/pytorch/pytorch/pull/184495"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/pytorch/pytorch/commit/6bd86471"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_030_pad_mm_getitem_dead_code",
+      "source_label": "原表 · 030",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_030_pad_mm_getitem_dead_code/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Inductor] `get_non_view_def` in `pad_mm.py` never traverses through `getitem` nodes — dead code due to `node.op` vs `node.target` confusion",
+      "reproducer_sha256": "2ac28c5b0644746b0fb2ad80f208e37b06f0147345668df4a43eee749d64c3de"
+    },
+    {
+      "id": "pytorch/pytorch#184415",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 184415,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/184415",
+      "summary": "foreach_sub 忽略 alpha 参数",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 184421,
+          "url": "https://github.com/pytorch/pytorch/pull/184421"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/pytorch/pytorch/commit/8fdef8bb"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_024_foreach_sub_alpha_ignored",
+      "source_label": "原表 · 024",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_024_foreach_sub_alpha_ignored/reproduce.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Inductor] `torch._foreach_sub` silently ignores `alpha` under `torch.compile`",
+      "reproducer_sha256": "01284a7b02aa1b5f7d4a6812dc80d059cbe3d73bc0b8815415596f87f64a317a"
+    },
+    {
+      "id": "pytorch/pytorch#184416",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 184416,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/184416",
+      "summary": "确定性模式选错外部内核类型",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 184493,
+          "url": "https://github.com/pytorch/pytorch/pull/184493"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/pytorch/pytorch/commit/1f6b4453"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_025_deterministic_extern_kernel",
+      "source_label": "原表 · 025",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_025_deterministic_extern_kernel/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Inductor] `pick_deterministic_choice` checks `ExternKernelChoice` instead of `ExternKernelCaller` — deterministic mode doesn't prefer extern kernels",
+      "reproducer_sha256": "deed3b4c4ce5a7561f10e14325495e671b7e7f30ae72744b72feecb4d757ecbc"
+    },
+    {
+      "id": "pytorch/pytorch#185382",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 185382,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/185382",
+      "summary": "图中断后 addcdiv 复用旧标量",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 195040,
+          "url": "https://github.com/pytorch/pytorch/pull/195040"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [
+        {
+          "label": "维护者确认修复",
+          "url": "https://github.com/pytorch/pytorch/issues/185382#issuecomment-5547516923"
+        }
+      ],
+      "source_path": "data/confirmed_bugs/pytorch/bug_037_addcdiv_graphbreak_stale_scalar",
+      "source_label": "增补 13 · 037",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_037_addcdiv_graphbreak_stale_scalar/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`torch.compile`: Inductor silently produces wrong results for `addcdiv_`/`addcmul_` when `.item()` graph break occurs in a loop",
+      "reproducer_sha256": "7a6add36d976f04c66c48f792f6560bb491d3cdf6f05832596a114924fd7944e"
+    },
+    {
+      "id": "pytorch/pytorch#185464",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 185464,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/185464",
+      "summary": "多标签间隔损失错误处理 -1 填充",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 189552,
+          "url": "https://github.com/pytorch/pytorch/pull/189552"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/pytorch/pytorch/commit/86d94a23"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_038_multilabel_margin_padding",
+      "source_label": "增补 13 · 038",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_038_multilabel_margin_padding/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "torch.compile produces wrong results for F.multilabel_margin_loss when target contains -1",
+      "reproducer_sha256": "7b82f1f974df64e7520c35b72bf599818a3e752be7fc38562a5ade706824dd17"
+    },
+    {
+      "id": "pytorch/pytorch#185472",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 185472,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/185472",
+      "summary": "bf16 下 hardtanh 边界梯度丢失",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 185840,
+          "url": "https://github.com/pytorch/pytorch/pull/185840"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/pytorch/pytorch/commit/78b98dad"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_028_hardtanh_bf16_boundary_grad",
+      "source_label": "原表 · 028",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_028_hardtanh_bf16_boundary_grad/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Inductor] `F.hardtanh` compiled backward silently drops gradient at bf16 boundary values",
+      "reproducer_sha256": "0f23da5dae021871c1ed021a0b119f1f4fbe3715349df01e84bfa7526dbee190"
+    },
+    {
+      "id": "pytorch/pytorch#207881",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 207881,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/207881",
+      "summary": "返回重叠 unfold 视图时梯度错误",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 208664,
+          "url": "https://github.com/pytorch/pytorch/pull/208664"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/pytorch/pytorch/commit/6421330e"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_032_aot_unfold_tangent_overlap",
+      "source_label": "增补 3 · 032",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_032_aot_unfold_tangent_overlap/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "AOTAutograd gives the wrong gradient for a returned overlapping unfold of an intermediate tensor",
+      "reproducer_sha256": "e88f2726aa79313d9da1758efb68bafb4eed0a3d4e801242db846f96c035e118"
+    },
+    {
+      "id": "pytorch/pytorch#207888",
+      "stack": "pytorch",
+      "repository": "pytorch/pytorch",
+      "issue_number": 207888,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/207888",
+      "summary": "广播后 masked_select 输出大小上界错误",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "pytorch/pytorch",
+          "number": 208134,
+          "url": "https://github.com/pytorch/pytorch/pull/208134"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/pytorch/pytorch/commit/cb17fd29"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/pytorch/bug_033_masked_select_broadcast_bound",
+      "source_label": "增补 3 · 033",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/pytorch/bug_033_masked_select_broadcast_bound/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "torch.compile rejects a valid masked_select when broadcasting makes the result larger than the input",
+      "reproducer_sha256": "9e49dd348bb76158164ecf47b84c4a6d5445447b2521aafc813155b20a51a32e"
+    },
+    {
+      "id": "tensorflow/tensorflow#116934",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 116934,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/116934",
+      "summary": "大参数下 igamma、igammac 结果超出 [0,1]",
+      "status": "Open",
+      "fixed": false,
+      "fix_basis": "none",
+      "github_issue_state": "closed",
+      "github_closed_automatically": true,
+      "fix_prs": [],
+      "fix_commit_urls": [],
+      "supporting_evidence": [
+        {
+          "label": "上游复现",
+          "url": "https://github.com/tensorflow/tensorflow/issues/116934#issuecomment-5814163407"
+        }
+      ],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_037_igamma_large_arguments_range",
+      "source_label": "增补 13 · 037",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_037_igamma_large_arguments_range/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`tf.math.igamma` and `tf.math.igammac` return values outside [0, 1] for large arguments",
+      "reproducer_sha256": "c1d3a53efbec104e6cb196513f9a45e171b382305d1e7af504b1a9570fab1066",
+      "note": "自动关单不构成修复证据；尚无对应修复 PR 或确切修复记录，仍列 Open。"
+    },
+    {
+      "id": "tensorflow/tensorflow#117547",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 117547,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/117547",
+      "summary": "未使用的空维度 argmin、argmax 导致 XLA 编译失败",
+      "status": "Open",
+      "fixed": false,
+      "fix_basis": "none",
+      "github_issue_state": "closed",
+      "github_closed_automatically": true,
+      "fix_prs": [],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_023_xla_argmin_dead_code_crash",
+      "source_label": "原表 · 023",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_023_xla_argmin_dead_code_crash/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`jit_compile=True` crashes on dead code involving `tf.argmin`/`tf.argmax` on empty-dimension tensors",
+      "reproducer_sha256": "52d2d6c627bc0ed5a3d1c7bce8b2f8389bd13c5e71fdd9f109a06d6659c5f246",
+      "note": "自动关单不构成修复证据；尚无对应修复 PR 或确切修复记录，仍列 Open。"
+    },
+    {
+      "id": "openxla/xla#41122",
+      "stack": "tensorflow",
+      "repository": "openxla/xla",
+      "issue_number": 41122,
+      "issue_url": "https://github.com/openxla/xla/issues/41122",
+      "summary": "erf 的 float32 结果随形状改变",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "openxla/xla",
+          "number": 41167,
+          "url": "https://github.com/openxla/xla/pull/41167"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/openxla/xla/commit/9b21f50d"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_001_erf_shape_dependent_lowering",
+      "source_label": "原表 · 001",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_001_erf_shape_dependent_lowering/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`erf` produces different fp32 result for the same input based on tensor shape",
+      "reproducer_sha256": "731165233db33d1ee4cc0fa765464b94967ab31d7d1b7653ae6dd13272571621"
+    },
+    {
+      "id": "openxla/xla#42732",
+      "stack": "tensorflow",
+      "repository": "openxla/xla",
+      "issue_number": 42732,
+      "issue_url": "https://github.com/openxla/xla/issues/42732",
+      "summary": "XLA 消去互逆函数对时忽略浮点特殊情况",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "openxla/xla",
+          "number": 45560,
+          "url": "https://github.com/openxla/xla/pull/45560"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/openxla/xla/commit/6a6c5cb3"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_035_xla_inverse_pair_overflow",
+      "source_label": "增补 13 · 035",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_035_xla_inverse_pair_overflow/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "XLA algebraic simplifier folds inverse function pairs, ignoring IEEE 754 intermediate overflow/underflow",
+      "reproducer_sha256": "1172866a4d539733b573a05cdded8342e0241454e2ed63cf86d00dc6acf3e2d1"
+    },
+    {
+      "id": "tensorflow/tensorflow#116436",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 116436,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/116436",
+      "summary": "Grappler 错误移除非严格单调变换，改变极值下标",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": true,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 122826,
+          "url": "https://github.com/tensorflow/tensorflow/pull/122826"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [
+        {
+          "label": "上游复测",
+          "url": "https://github.com/tensorflow/tensorflow/issues/116436#issuecomment-5514489761"
+        }
+      ],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_013_grappler_argmin_monotonic",
+      "source_label": "原表 · 013",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_013_grappler_argmin_monotonic/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "Grappler ArithmeticOptimizer incorrectly strips non-strictly-monotonic ops from ArgMin/ArgMax",
+      "reproducer_sha256": "00d9f37adf4b5eb1f2a3c3c495fc03731f12f0849b20dff4bdd7692b4930f623"
+    },
+    {
+      "id": "tensorflow/tensorflow#116933",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 116933,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/116933",
+      "summary": "长度为 1 的 softmax 偏离 1 一个 ULP",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 127963,
+          "url": "https://github.com/tensorflow/tensorflow/pull/127963"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/tensorflow/tensorflow/commit/53369cfc"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_032_softmax_singleton_ulp",
+      "source_label": "增补 13 · 032",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_032_softmax_singleton_ulp/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`tf.nn.softmax` over size-1 axis returns `1.0 - 1 ULP` when batch ≥ 8",
+      "reproducer_sha256": "d6ca497e9d9b0aab9b7ffc5c2a0ff17b3c938965ef19b33855c16b295df93698"
+    },
+    {
+      "id": "tensorflow/tensorflow#116943",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 116943,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/116943",
+      "summary": "小负数的 SELU、ELU 发生精度损失",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 116947,
+          "url": "https://github.com/tensorflow/tensorflow/pull/116947"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/tensorflow/tensorflow/commit/7400d13d"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_021_selu_elu_expm1",
+      "source_label": "原表 · 021",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_021_selu_elu_expm1/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`tf.nn.selu` and `tf.nn.elu` return 0 for small negative inputs (catastrophic cancellation in `exp(x) - 1`)",
+      "reproducer_sha256": "47cef971575857b6ab349af31f40c8db2041b56dd0a11bbbfab0abc87be2b8ae"
+    },
+    {
+      "id": "tensorflow/tensorflow#116945",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 116945,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/116945",
+      "summary": "微小非零复数的 sign 被算成零",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 116986,
+          "url": "https://github.com/tensorflow/tensorflow/pull/116986"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/tensorflow/tensorflow/commit/cfa54990"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_005_complex_sign_eager",
+      "source_label": "原表 · 005",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_005_complex_sign_eager/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`tf.math.sign` returns 0 for small nonzero complex numbers (eager mode)",
+      "reproducer_sha256": "c6033c153ce7f96789295a2de64a6c74a96bc74cc4fa9371d8dbdf4cf8a1b48c"
+    },
+    {
+      "id": "tensorflow/tensorflow#117286",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 117286,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/117286",
+      "summary": "大幅值相同元素的 moments 方差错误",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 129621,
+          "url": "https://github.com/tensorflow/tensorflow/pull/129621"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_033_moments_large_identical_variance",
+      "source_label": "增补 13 · 033",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_033_moments_large_identical_variance/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`tf.nn.moments` returns wrong variance under `jit_compile=True` for large-magnitude inputs",
+      "reproducer_sha256": "3e21c3a85450f29d39a9f297da92f0fe598afa12441c337698035543e8945515"
+    },
+    {
+      "id": "tensorflow/tensorflow#117287",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 117287,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/117287",
+      "summary": "CPU 的 top_k、sort、argsort 结果受 NaN 位置影响",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [],
+      "fix_commit_urls": [
+        "https://github.com/tensorflow/tensorflow/commit/e2c7deec"
+      ],
+      "supporting_evidence": [],
+      "source_path": "confirmed-bugs/sources/tensorflow/bug_038_cpu_sort_nan_position",
+      "source_label": "仓库候选",
+      "source_kind": "copied_existing_reproducer",
+      "reproducer": "confirmed-bugs/sources/tensorflow/bug_038_cpu_sort_nan_position/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`tf.math.top_k` NaN handling is position-dependent in eager, differs from XLA",
+      "reproducer_sha256": "42f10696cac850b3567a77ee9061e944aa6d927580b19ccdd33f51b5716a7a69"
+    },
+    {
+      "id": "tensorflow/tensorflow#117546",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 117546,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/117546",
+      "summary": "复数 cumsum、cumprod 在 XLA 下编译失败",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": true,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 125286,
+          "url": "https://github.com/tensorflow/tensorflow/pull/125286"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [
+        {
+          "label": "上游确认已合入",
+          "url": "https://github.com/tensorflow/tensorflow/pull/125286#issuecomment-5393964291"
+        }
+      ],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_025_xla_cumsum_cumprod_complex_crash",
+      "source_label": "原表 · 025",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_025_xla_cumsum_cumprod_complex_crash/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`tf.math.cumsum` / `tf.math.cumprod` crash with `jit_compile=True` on complex dtypes",
+      "reproducer_sha256": "0bdc9aa207a6de862bf2917968b67191fda701fbe5e5693360cd6ef7eda4eccd"
+    },
+    {
+      "id": "tensorflow/tensorflow#117802",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 117802,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/117802",
+      "summary": "复数零的零次幂在 eager 下返回 NaN",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 126876,
+          "url": "https://github.com/tensorflow/tensorflow/pull/126876"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_004_complex_pow_zero",
+      "source_label": "原表 · 004",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_004_complex_pow_zero/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`tf.pow` for complex64: `pow(0+0j, 0+0j)` returns `NaN+NaNj` in eager mode",
+      "reproducer_sha256": "a47ccc151e3aa3209b1358731b25c16563acdc4a366435c82c41312eaf38eddd"
+    },
+    {
+      "id": "tensorflow/tensorflow#117803",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 117803,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/117803",
+      "summary": "双线性缩放在 XLA 下过度传播 NaN",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 125562,
+          "url": "https://github.com/tensorflow/tensorflow/pull/125562"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_017_resize_bilinear_nan_xla",
+      "source_label": "原表 · 017",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_017_resize_bilinear_nan_xla/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`tf.image.resize` bilinear: XLA bridge over-propagates NaN to entire channel",
+      "reproducer_sha256": "2def5c85655fc06f4e63e62c108204405cc047ffdb20c230c8a6263a54ac8b5f"
+    },
+    {
+      "id": "tensorflow/tensorflow#117804",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 117804,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/117804",
+      "summary": "XLA 的右侧 searchsorted 对 NaN 返回错误位置",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 117850,
+          "url": "https://github.com/tensorflow/tensorflow/pull/117850"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_019_searchsorted_nan_xla",
+      "source_label": "原表 · 019",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_019_searchsorted_nan_xla/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`tf.searchsorted(side='right')` returns wrong position for NaN under XLA",
+      "reproducer_sha256": "e915ffa617bc2efaba6c4f3aa219acc4bdbd62dafc9bd32c5f437f5f1fa64630"
+    },
+    {
+      "id": "tensorflow/tensorflow#117807",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 117807,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/117807",
+      "summary": "XLA 的 eigvalsh 处理大幅值矩阵时返回错误特征值",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "openxla/xla",
+          "number": 48092,
+          "url": "https://github.com/openxla/xla/pull/48092"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [
+        {
+          "label": "上游复测",
+          "url": "https://github.com/tensorflow/tensorflow/issues/117807#issuecomment-7692107804"
+        }
+      ],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_009_eigvalsh_large_xla",
+      "source_label": "原表 · 009",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_009_eigvalsh_large_xla/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`tf.linalg.eigvalsh` returns wrong eigenvalues under XLA for large-magnitude matrices",
+      "reproducer_sha256": "eecfc8d486ad9c482839ba241398312bea9eff5e83b2f7093579809c02962fa1"
+    },
+    {
+      "id": "tensorflow/tensorflow#117862",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 117862,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/117862",
+      "summary": "分段最小值和最大值的结果受 NaN 位置影响",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": true,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 121273,
+          "url": "https://github.com/tensorflow/tensorflow/pull/121273"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_020_segment_min_max_nan_position",
+      "source_label": "原表 · 020",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_020_segment_min_max_nan_position/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`segment_min`/`segment_max` produces wrong results when segment contains NaN",
+      "reproducer_sha256": "e65516db85159d75c3d3dade77469868036e65e212c0e6e832ab001f6673074b"
+    },
+    {
+      "id": "tensorflow/tensorflow#117864",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 117864,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/117864",
+      "summary": "XLA 对复数矩阵求特征值时结果错误",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 130003,
+          "url": "https://github.com/tensorflow/tensorflow/pull/130003"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_008_eigvalsh_complex_xla",
+      "source_label": "原表 · 008",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_008_eigvalsh_complex_xla/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`tf.linalg.eigvalsh` / `eigh` returns wrong results for complex input under XLA",
+      "reproducer_sha256": "fdef14edc5dd51532262884b83f12fb0a36534828e17b8ef8b19e620336b8395"
+    },
+    {
+      "id": "tensorflow/tensorflow#117962",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 117962,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/117962",
+      "summary": "fake_quant 在 XLA 与 eager 下的舍入区间不一致",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 117965,
+          "url": "https://github.com/tensorflow/tensorflow/pull/117965"
+        },
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 124718,
+          "url": "https://github.com/tensorflow/tensorflow/pull/124718"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/tensorflow/tensorflow/commit/62a368aa"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_011_fake_quant_nudge_rounding",
+      "source_label": "原表 · 011",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_011_fake_quant_nudge_rounding/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "XLA `fake_quant_with_min_max_vars` computes different nudged range than eager",
+      "reproducer_sha256": "e8e8cf021be2e5016c102b16f80a779a1a3939595e950fe968c2434d536ae448"
+    },
+    {
+      "id": "tensorflow/tensorflow#118034",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 118034,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/118034",
+      "summary": "向量化复数 log 对大幅值输入返回 NaN",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 130062,
+          "url": "https://github.com/tensorflow/tensorflow/pull/130062"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [
+        {
+          "label": "Eigen 修复已引入 master",
+          "url": "https://github.com/tensorflow/tensorflow/pull/130062#issuecomment-7844243800"
+        }
+      ],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_036_complex_log_vectorized_overflow",
+      "source_label": "增补 13 · 036",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_036_complex_log_vectorized_overflow/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`tf.math.log` returns NaN for complex inputs with `|z| > sqrt(FLT_MAX)` in vectorized tensors",
+      "reproducer_sha256": "6f24e1e380bc536888524af46e9eb04d0bf1835c93d22dc609bbbaf860bc478c"
+    },
+    {
+      "id": "tensorflow/tensorflow#118673",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 118673,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/118673",
+      "summary": "含 NaN 的极值归约梯度错误地返回零",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 130066,
+          "url": "https://github.com/tensorflow/tensorflow/pull/130066"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_028_xla_reduce_max_grad_nan",
+      "source_label": "原表 · 028",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_028_xla_reduce_max_grad_nan/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "XLA gradient of `reduce_max`/`reduce_min` silently returns 0 instead of NaN when input contains NaN",
+      "reproducer_sha256": "f0ff8c810bafca75a18f3525fafc55df770ba85784011a0862952c63d746eca6"
+    },
+    {
+      "id": "tensorflow/tensorflow#118674",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 118674,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/118674",
+      "summary": "where 的未选中分支向梯度传播 NaN 或无穷值",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 129705,
+          "url": "https://github.com/tensorflow/tensorflow/pull/129705"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/tensorflow/tensorflow/commit/d86e9721"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_029_xla_where_gradient_dead_branch",
+      "source_label": "原表 · 029",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_029_xla_where_gradient_dead_branch/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "XLA gradient of `tf.where` evaluates dead branch, leaking NaN/inf",
+      "reproducer_sha256": "653ef31792b034ac307135ed0a189e2ad13fd62a8b549ec0393d929843ef8a91"
+    },
+    {
+      "id": "tensorflow/tensorflow#118675",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 118675,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/118675",
+      "summary": "tanh 等在 float32 下饱和，优化后极值下标改变",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 122826,
+          "url": "https://github.com/tensorflow/tensorflow/pull/122826"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_014_grappler_monotonic_saturation",
+      "source_label": "原表 · 014",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_014_grappler_monotonic_saturation/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "Grappler `ArgMax`/`ArgMin` monotonic stripping is wrong for strictly-monotonic ops with float32 saturation/overflow",
+      "reproducer_sha256": "524054637d16e9519f389b17e251a9f9c6160690b05c714f164c8a85074691bf"
+    },
+    {
+      "id": "tensorflow/tensorflow#118701",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 118701,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/118701",
+      "summary": "融合批归一化产生负方差与 NaN",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 125679,
+          "url": "https://github.com/tensorflow/tensorflow/pull/125679"
+        },
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 126117,
+          "url": "https://github.com/tensorflow/tensorflow/pull/126117"
+        },
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 126263,
+          "url": "https://github.com/tensorflow/tensorflow/pull/126263"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/tensorflow/tensorflow/commit/2df58eec"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_027_xla_fused_batchnorm_negative_variance",
+      "source_label": "原表 · 027",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_027_xla_fused_batchnorm_negative_variance/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "XLA FusedBatchNormV3 produces negative variance and NaN output",
+      "reproducer_sha256": "418d64355a867b0bf2e08d0b2eeb6e21ea8608ca855f388be0bbc4763bb04c94"
+    },
+    {
+      "id": "tensorflow/tensorflow#119380",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 119380,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/119380",
+      "summary": "GPU 动态输出大小错误，影响 unique、boolean_mask 等",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 125660,
+          "url": "https://github.com/tensorflow/tensorflow/pull/125660"
+        },
+        {
+          "repo": "openxla/xla",
+          "number": 47509,
+          "url": "https://github.com/openxla/xla/pull/47509"
+        }
+      ],
+      "fix_commit_urls": [
+        "https://github.com/tensorflow/tensorflow/commit/e54cb5e4"
+      ],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_034_gpu_dynamic_size_16bit",
+      "source_label": "增补 13 · 034",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_034_gpu_dynamic_size_16bit/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`tf.unique` (and `boolean_mask`, `dynamic_partition`) silently produces corrupt output for 16-bit dtypes on GPU XLA",
+      "reproducer_sha256": "0e4a06576f449a8d5ea27b99eeee58c33d09b6a60ef21767aa16fa35dfea2ae1"
+    },
+    {
+      "id": "tensorflow/tensorflow#119429",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 119429,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/119429",
+      "summary": "Grappler 错误消去连续两次倒数",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 123195,
+          "url": "https://github.com/tensorflow/tensorflow/pull/123195"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_016_grappler_reciprocal_involution",
+      "source_label": "原表 · 016",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_016_grappler_reciprocal_involution/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "Grappler ArithmeticOptimizer incorrectly eliminates `reciprocal(reciprocal(x))` as involution",
+      "reproducer_sha256": "69b29c7fd24716400f472f01700e2b22f5a723601740176f945e1cf13b19ed65"
+    },
+    {
+      "id": "tensorflow/tensorflow#119430",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 119430,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/119430",
+      "summary": "含零的 cumprod 梯度错误",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 120282,
+          "url": "https://github.com/tensorflow/tensorflow/pull/120282"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_006_cumprod_gradient_zero",
+      "source_label": "原表 · 006",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_006_cumprod_gradient_zero/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`tf.math.cumprod` gradient is incorrect when input contains zeros",
+      "reproducer_sha256": "1aee6cdc2c97b24ba6c844b9a43ea86e62058a79d94b870b3cb1143fb2476ae7"
+    },
+    {
+      "id": "tensorflow/tensorflow#119476",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 119476,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/119476",
+      "summary": "xlogy、xlog1py 在零点的梯度错误",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 119869,
+          "url": "https://github.com/tensorflow/tensorflow/pull/119869"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_030_xlogy_xlog1py_gradient_zero",
+      "source_label": "原表 · 030",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_030_xlogy_xlog1py_gradient_zero/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`tf.math.xlogy` and `tf.math.xlog1py` gradient w.r.t. x is incorrectly zero when x=0",
+      "reproducer_sha256": "d0cd54ee9fb120ae020884e693812a48241894fa1478c0662ba1426125bb5ee8"
+    },
+    {
+      "id": "tensorflow/tensorflow#119477",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 119477,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/119477",
+      "summary": "奇异矩阵的行列式梯度计算失败",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": true,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 122823,
+          "url": "https://github.com/tensorflow/tensorflow/pull/122823"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [
+        {
+          "label": "上游确认已合入",
+          "url": "https://github.com/tensorflow/tensorflow/pull/122823#issuecomment-5045211744"
+        }
+      ],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_007_det_gradient_singular_crash",
+      "source_label": "原表 · 007",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_007_det_gradient_singular_crash/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`tf.linalg.det` gradient crashes on singular matrices",
+      "reproducer_sha256": "542ef6ee05d70cd229b3021b76e2234f599a84238d7b38acda9144868f30ec79"
+    },
+    {
+      "id": "tensorflow/tensorflow#120578",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 120578,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/120578",
+      "summary": "bessel_i1 在零点的梯度错误",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 120944,
+          "url": "https://github.com/tensorflow/tensorflow/pull/120944"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_002_bessel_i1_gradient_zero",
+      "source_label": "原表 · 002",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_002_bessel_i1_gradient_zero/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`tf.math.bessel_i1` gradient returns 1.0 at x=0, correct value is 0.5",
+      "reproducer_sha256": "87600463a619517145cc0734424e8fac107015ce4c2f80ef6aa7975f73203168"
+    },
+    {
+      "id": "tensorflow/tensorflow#121629",
+      "stack": "tensorflow",
+      "repository": "tensorflow/tensorflow",
+      "issue_number": 121629,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/121629",
+      "summary": "erfinv 在接近 ±1 时损失精度",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "tensorflow/tensorflow",
+          "number": 121644,
+          "url": "https://github.com/tensorflow/tensorflow/pull/121644"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tensorflow/bug_010_erfinv_eager_precision",
+      "source_label": "原表 · 010",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tensorflow/bug_010_erfinv_eager_precision/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "`tf.math.erfinv` eager fp32 loses ~4 digits of precision near `x = ±1` while XLA `jit_compile=True` is accurate",
+      "reproducer_sha256": "96c1ebcc2228a3e7e6a514c8d4e96a99a455ec33a69e0e0c888af444180d5459"
+    },
+    {
+      "id": "apache/tvm#19570",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 19570,
+      "issue_url": "https://github.com/apache/tvm/issues/19570",
+      "summary": "ONNX Resize 非整数缩放比例的坐标错误",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 19698,
+          "url": "https://github.com/apache/tvm/pull/19698",
+          "live_state": "open",
+          "live_merged": false,
+          "draft": false
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "confirmed-bugs/sources/tvm/bug_018_onnx_resize_noninteger_coordinates",
+      "source_label": "历史补录",
+      "source_kind": "upstream_source_record_only",
+      "reproducer": null,
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug] [Relax][ONNX] Resize produces wrong results with half_pixel/pytorch_half_pixel coordinate transformation and non-integer scales"
+    },
+    {
+      "id": "apache/tvm#21227",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 21227,
+      "issue_url": "https://github.com/apache/tvm/issues/21227",
+      "summary": "squeeze 将两个动态维度误删，矩阵变标量",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 21228,
+          "url": "https://github.com/apache/tvm/pull/21228",
+          "live_state": "open",
+          "live_merged": false,
+          "draft": false
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "confirmed-bugs/sources/tvm/bug_028_squeeze_dynamic_dimensions",
+      "source_label": "12 月新增",
+      "source_kind": "upstream_source_record_only",
+      "reproducer": null,
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug][Relax][Torch frontend] Squeeze imports a tensor with two non-unit dynamic dimensions as a scalar"
+    },
+    {
+      "id": "apache/tvm#21230",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 21230,
+      "issue_url": "https://github.com/apache/tvm/issues/21230",
+      "summary": "clamp 的符号化标量边界导致导入失败",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 21236,
+          "url": "https://github.com/apache/tvm/pull/21236",
+          "live_state": "open",
+          "live_merged": false,
+          "draft": false
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "confirmed-bugs/sources/tvm/bug_029_clamp_symbolic_scalar",
+      "source_label": "12 月新增",
+      "source_kind": "upstream_source_record_only",
+      "reproducer": null,
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug] [Relax][PyTorch frontend] torch.clamp with a symbolic (SymInt-derived) bound fails in broadcast_to: the given one is ir.PrimType"
+    },
+    {
+      "id": "apache/tvm#21231",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 21231,
+      "issue_url": "https://github.com/apache/tvm/issues/21231",
+      "summary": "max_pool3d 省略 stride 时导入失败",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 21235,
+          "url": "https://github.com/apache/tvm/pull/21235",
+          "live_state": "open",
+          "live_merged": false,
+          "draft": false
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "confirmed-bugs/sources/tvm/bug_030_max_pool3d_default_stride",
+      "source_label": "12 月新增",
+      "source_kind": "upstream_source_record_only",
+      "reproducer": null,
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug] [Relax][PyTorch frontend] F.max_pool3d(..., stride=None) fails: RuntimeError: strides must contain 3 values"
+    },
+    {
+      "id": "apache/tvm#21232",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 21232,
+      "issue_url": "https://github.com/apache/tvm/issues/21232",
+      "summary": "额外广播循环触发 DLight GEMV 调度崩溃",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 21237,
+          "url": "https://github.com/apache/tvm/pull/21237",
+          "live_state": "open",
+          "live_merged": false,
+          "draft": false
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "confirmed-bugs/sources/tvm/bug_031_gemv_extra_broadcast_loop",
+      "source_label": "12 月新增",
+      "source_kind": "upstream_source_record_only",
+      "reproducer": null,
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug] [dlight] GEMV inner-reduction schedule crashes on block structures its applicability check does not exclude"
+    },
+    {
+      "id": "apache/tvm#21233",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 21233,
+      "issue_url": "https://github.com/apache/tvm/issues/21233",
+      "summary": "移除未用参数时把保留的标量再次提升为形状参数",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "pr_in_progress",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 21234,
+          "url": "https://github.com/apache/tvm/pull/21234",
+          "live_state": "open",
+          "live_merged": false,
+          "draft": false
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "confirmed-bugs/sources/tvm/bug_032_duplicate_scalar_shape_parameter",
+      "source_label": "12 月新增",
+      "source_kind": "upstream_source_record_only",
+      "reproducer": null,
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug] [Relax][FuseTIR] RemoveUnusedParameters promotes a scalar parameter again as a shape parameter, so the fused TIR function defines the same symbolic var twice"
+    },
+    {
+      "id": "apache/tvm#19419",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 19419,
+      "issue_url": "https://github.com/apache/tvm/issues/19419",
+      "summary": "DLight GEMV 调度读取缺失属性而崩溃",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 19453,
+          "url": "https://github.com/apache/tvm/pull/19453"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tvm/bug_001_gemv_keyerror",
+      "source_label": "原表 · 001",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tvm/bug_001_gemv_keyerror/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug] DLight GEMV schedule rule crashes with KeyError on auto-detected CUDA target",
+      "reproducer_sha256": "5338ec35a7e3ebb88a21be513ce77266fb9316d2b62114e60053eb4326410dab"
+    },
+    {
+      "id": "apache/tvm#19420",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 19420,
+      "issue_url": "https://github.com/apache/tvm/issues/19420",
+      "summary": "ONNX Softmax 等忽略旧版 opset 的轴语义",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 19428,
+          "url": "https://github.com/apache/tvm/pull/19428"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tvm/bug_002_softmax_opset11",
+      "source_label": "原表 · 002",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tvm/bug_002_softmax_opset11/bug_004_softmax_opset11.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug] ONNX Softmax/LogSoftmax/Hardmax frontend ignores opset <13 semantics",
+      "reproducer_sha256": "9fb03fe5a065051c32f1f5886a77e67bdfae8f41bb76691934727ddabf054521"
+    },
+    {
+      "id": "apache/tvm#19435",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 19435,
+      "issue_url": "https://github.com/apache/tvm/issues/19435",
+      "summary": "ONNX ScatterElements 忽略 reduction 属性",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 19527,
+          "url": "https://github.com/apache/tvm/pull/19527"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tvm/bug_003_scatter_reduction",
+      "source_label": "原表 · 003",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tvm/bug_003_scatter_reduction/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug] [Relax][ONNX] ScatterElements ignores `reduction` attribute, silently produces wrong results",
+      "reproducer_sha256": "5c20417e35af29c33a7c92c0932e09c14255eb2ad34d664c652e5340c4220ea0"
+    },
+    {
+      "id": "apache/tvm#19436",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 19436,
+      "issue_url": "https://github.com/apache/tvm/issues/19436",
+      "summary": "ONNX Gather 负索引处理错误",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 19525,
+          "url": "https://github.com/apache/tvm/pull/19525"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tvm/bug_004_gather_negative_idx",
+      "source_label": "原表 · 004",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tvm/bug_004_gather_negative_idx/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug] [Relax][ONNX] Gather with negative indices reads out-of-bounds memory",
+      "reproducer_sha256": "584ed96f01eeecb0220478357bc5a81085616ff6b34b6ad5f11f496dd37b1e95"
+    },
+    {
+      "id": "apache/tvm#19437",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 19437,
+      "issue_url": "https://github.com/apache/tvm/issues/19437",
+      "summary": "ONNX CumSum 忽略 axis 参数",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 19467,
+          "url": "https://github.com/apache/tvm/pull/19467"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tvm/bug_005_cumsum_axis",
+      "source_label": "原表 · 005",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tvm/bug_005_cumsum_axis/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug] [Relax][ONNX] CumSum ignores axis parameter, always reduces along axis 0",
+      "reproducer_sha256": "a2c5d26f5a6b75ec1b00e1eb98a9359d27c7543afdea3c4aafb1b26d9f04593e"
+    },
+    {
+      "id": "apache/tvm#19451",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 19451,
+      "issue_url": "https://github.com/apache/tvm/issues/19451",
+      "summary": "scatter_elements、scatter_nd 在 CUDA 下编译失败",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 19497,
+          "url": "https://github.com/apache/tvm/pull/19497"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tvm/bug_006_scatter_elements_cuda",
+      "source_label": "原表 · 006",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tvm/bug_006_scatter_elements_cuda/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug]`scatter_elements` and `scatter_nd` fail to compile for CUDA target",
+      "reproducer_sha256": "b894bfc30906e321b8f4640be134f11cf7d7ce54ba0ebf587cd8353c55a3690b"
+    },
+    {
+      "id": "apache/tvm#19452",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 19452,
+      "issue_url": "https://github.com/apache/tvm/issues/19452",
+      "summary": "isnan、isinf、isfinite 在 VM 代码生成时失败",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 19492,
+          "url": "https://github.com/apache/tvm/pull/19492"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tvm/bug_007_isnan_isinf_not_implemented",
+      "source_label": "原表 · 007",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tvm/bug_007_isnan_isinf_not_implemented/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug] `R.isnan`, `R.isinf`, `R.isfinite` crash at build time — CodeGenVM intrinsic not implemented",
+      "reproducer_sha256": "88080462bda3ce0c707ae9c5ded788e6a0fff3e002755122034bbccbf6b7af96"
+    },
+    {
+      "id": "apache/tvm#19517",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 19517,
+      "issue_url": "https://github.com/apache/tvm/issues/19517",
+      "summary": "DLight 四维张量非末轴归约调度失败",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 20057,
+          "url": "https://github.com/apache/tvm/pull/20057"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "confirmed-bugs/sources/tvm/bug_019_dlight_nonlast_axis_reduction",
+      "source_label": "历史补录",
+      "source_kind": "upstream_source_record_only",
+      "reproducer": null,
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug][S-TIR][DLight] Reduction schedule rule crashes with ScheduleError on 4D tensor non-last-axis reduction"
+    },
+    {
+      "id": "apache/tvm#19524",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 19524,
+      "issue_url": "https://github.com/apache/tvm/issues/19524",
+      "summary": "CUDA 转置卷积带输出填充时结果错误",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 20169,
+          "url": "https://github.com/apache/tvm/pull/20169"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "confirmed-bugs/sources/tvm/bug_020_conv_transpose_output_padding",
+      "source_label": "历史补录",
+      "source_kind": "upstream_source_record_only",
+      "reproducer": null,
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug][Relax] `conv2d_transpose` produces wrong results on CUDA when `output_padding > 0`"
+    },
+    {
+      "id": "apache/tvm#19571",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 19571,
+      "issue_url": "https://github.com/apache/tvm/issues/19571",
+      "summary": "ONNX TopK 标量 K 解析失败",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 19573,
+          "url": "https://github.com/apache/tvm/pull/19573"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tvm/bug_008_topk_crash",
+      "source_label": "原表 · 008",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tvm/bug_008_topk_crash/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug] [Relax][ONNX] TopK operator crashes during from_onnx() conversion",
+      "reproducer_sha256": "5cdaa6ebd3d6d7406ac71d5bb130e10c00fcfa09e5138bd32985b057bc59f32a"
+    },
+    {
+      "id": "apache/tvm#19572",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 19572,
+      "issue_url": "https://github.com/apache/tvm/issues/19572",
+      "summary": "ONNX Relu、Sign、ReduceMax、ReduceMin 对 NaN 处理不一致",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 19750,
+          "url": "https://github.com/apache/tvm/pull/19750"
+        },
+        {
+          "repo": "apache/tvm",
+          "number": 19674,
+          "url": "https://github.com/apache/tvm/pull/19674"
+        },
+        {
+          "repo": "apache/tvm",
+          "number": 19755,
+          "url": "https://github.com/apache/tvm/pull/19755"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tvm/bug_012_relu_sign_nan_propagation",
+      "source_label": "原表 · 012",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tvm/bug_012_relu_sign_nan_propagation/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug] [Relax][ONNX] NaN handling inconsistency in Relu, Sign, ReduceMax, ReduceMin vs ONNX Runtime",
+      "reproducer_sha256": "c6f59e9936c592d8a558032e9749b9aa8937047b670f70ecbe40a0dfec659dad"
+    },
+    {
+      "id": "apache/tvm#19574",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 19574,
+      "issue_url": "https://github.com/apache/tvm/issues/19574",
+      "summary": "ONNX BatchNormalization 默认推理模式导入错误",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 19818,
+          "url": "https://github.com/apache/tvm/pull/19818"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tvm/bug_013_batchnorm_legalize_training",
+      "source_label": "原表 · 013",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tvm/bug_013_batchnorm_legalize_training/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug] LegalizeOps batch_norm uses training-mode computation, ignoring provided running stats",
+      "reproducer_sha256": "7ef285f7aa952bf3a3f548f238ebbad674df429bf078cc71d8d3ed78aca7cf38"
+    },
+    {
+      "id": "apache/tvm#19575",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 19575,
+      "issue_url": "https://github.com/apache/tvm/issues/19575",
+      "summary": "拼接后维度重排不支持负轴",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 19588,
+          "url": "https://github.com/apache/tvm/pull/19588"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tvm/bug_009_reorder_permute_concat_neg_axis",
+      "source_label": "原表 · 009",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tvm/bug_009_reorder_permute_concat_neg_axis/reproducer.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug] ReorderPermuteDimsAfterConcat crashes with negative concat axis",
+      "reproducer_sha256": "f56172a66bd4983bde01014f6b34c2b3bc92d432bfd9f15a4a8c41944e542962"
+    },
+    {
+      "id": "apache/tvm#19576",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 19576,
+      "issue_url": "https://github.com/apache/tvm/issues/19576",
+      "summary": "AdjustMatmulOrder 处理多维批量矩阵乘链时崩溃",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 19650,
+          "url": "https://github.com/apache/tvm/pull/19650"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "confirmed-bugs/sources/tvm/bug_021_adjust_matmul_order",
+      "source_label": "历史补录",
+      "source_kind": "upstream_source_record_only",
+      "reproducer": null,
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug] AdjustMatmulOrder crashes on batched matmul chains (3D @ 2D)"
+    },
+    {
+      "id": "apache/tvm#19577",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 19577,
+      "issue_url": "https://github.com/apache/tvm/issues/19577",
+      "summary": "原地计算错误复用仍然有效的输入缓冲区",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 19644,
+          "url": "https://github.com/apache/tvm/pull/19644"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tvm/bug_010_dataflow_inplace_liveness",
+      "source_label": "原表 · 010",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tvm/bug_010_dataflow_inplace_liveness/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug] DataflowUseInplaceCalls corrupts concat input via in-place buffer reuse",
+      "reproducer_sha256": "30bd669ec43ca3c81a0582892d1862b2dd8ece6a12a18f3700a8c599875ef8a3"
+    },
+    {
+      "id": "apache/tvm#19578",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 19578,
+      "issue_url": "https://github.com/apache/tvm/issues/19578",
+      "summary": "零长度维度的矩阵乘和归约返回未初始化结果",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 19680,
+          "url": "https://github.com/apache/tvm/pull/19680"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "confirmed-bugs/sources/tvm/bug_022_zero_length_matmul_reduction",
+      "source_label": "历史补录",
+      "source_kind": "upstream_source_record_only",
+      "reproducer": null,
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug] Matmul and reductions with zero-size dimension return uninitialized memory"
+    },
+    {
+      "id": "apache/tvm#19579",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 19579,
+      "issue_url": "https://github.com/apache/tvm/issues/19579",
+      "summary": "浮点 min、max 及派生运算的 NaN 传播错误",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm-tirx",
+          "number": 31,
+          "url": "https://github.com/apache/tvm-tirx/pull/31"
+        },
+        {
+          "repo": "apache/tvm-tirx",
+          "number": 23,
+          "url": "https://github.com/apache/tvm-tirx/pull/23"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tvm/bug_011_nan_propagation",
+      "source_label": "原表 · 011",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tvm/bug_011_nan_propagation/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug] maximum/minimum/relu/clip do not propagate NaN (IEEE 754 violation)",
+      "reproducer_sha256": "ec968ec033b7e87e10f30906584a2aaa731ffa13f96358bc049c74fba52e357c"
+    },
+    {
+      "id": "apache/tvm#19688",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 19688,
+      "issue_url": "https://github.com/apache/tvm/issues/19688",
+      "summary": "ONNX GridSample 五维输入导入失败",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 19816,
+          "url": "https://github.com/apache/tvm/pull/19816"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tvm/bug_015_gridsample_5d_crash",
+      "source_label": "原表 · 015",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tvm/bug_015_gridsample_5d_crash/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug][Relax][ONNX] GridSample 5D (volumetric) input crashes the frontend",
+      "reproducer_sha256": "4253c637c3f0f60ac6b362fc6eadd80d3a1efa76d4a72178e75e4488e17dd734"
+    },
+    {
+      "id": "apache/tvm#19689",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 19689,
+      "issue_url": "https://github.com/apache/tvm/issues/19689",
+      "summary": "ONNX AffineGrid 无法导入三维网格",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 19863,
+          "url": "https://github.com/apache/tvm/pull/19863"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "confirmed-bugs/sources/tvm/bug_023_affine_grid_3d",
+      "source_label": "历史补录",
+      "source_kind": "upstream_source_record_only",
+      "reproducer": null,
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug][Relax][ONNX] AffineGrid 3D output (`size=[N,C,D,H,W]`) is rejected with `ValueError`"
+    },
+    {
+      "id": "apache/tvm#19690",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 19690,
+      "issue_url": "https://github.com/apache/tvm/issues/19690",
+      "summary": "AffineGrid 无法处理 align_corners=0",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 19864,
+          "url": "https://github.com/apache/tvm/pull/19864"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "confirmed-bugs/sources/tvm/bug_024_affine_grid_align_corners",
+      "source_label": "历史补录",
+      "source_kind": "upstream_source_record_only",
+      "reproducer": null,
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug][Relax][ONNX] AffineGrid with `align_corners=0` (the ONNX default!) is unsupported"
+    },
+    {
+      "id": "apache/tvm#19691",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 19691,
+      "issue_url": "https://github.com/apache/tvm/issues/19691",
+      "summary": "LayerNormalization 缺省偏置的形状和类型错误",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 19772,
+          "url": "https://github.com/apache/tvm/pull/19772"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tvm/bug_016_layernorm_bias_shape",
+      "source_label": "原表 · 016",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tvm/bug_016_layernorm_bias_shape/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug][Relax][ONNX] LayerNormalization without bias synthesizes a wrong-shape zero tensor and fails",
+      "reproducer_sha256": "ce8dc9f2008f01554d0453aaf913d552020ddb97b55342101b5222b1ec7fe2b9"
+    },
+    {
+      "id": "apache/tvm#19692",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 19692,
+      "issue_url": "https://github.com/apache/tvm/issues/19692",
+      "summary": "ONNX CumSum exclusive 模式触发断言",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 19773,
+          "url": "https://github.com/apache/tvm/pull/19773"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tvm/bug_014_cumsum_exclusive",
+      "source_label": "原表 · 014",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tvm/bug_014_cumsum_exclusive/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug][Relax][ONNX] CumSum with `exclusive=1` hits a bare `AssertionError`",
+      "reproducer_sha256": "4152995ed38d34038cadf39a90dbf01eda29164a1738e51583608295dc82f3c2"
+    },
+    {
+      "id": "apache/tvm#19693",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 19693,
+      "issue_url": "https://github.com/apache/tvm/issues/19693",
+      "summary": "ONNX NonMaxSuppression 无法处理一维单元素输入",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 19843,
+          "url": "https://github.com/apache/tvm/pull/19843"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "confirmed-bugs/sources/tvm/bug_025_nms_single_element_input",
+      "source_label": "历史补录",
+      "source_kind": "upstream_source_record_only",
+      "reproducer": null,
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug][Relax][ONNX] NonMaxSuppression crashes on 1-D single-element scalar inputs (NumPy 2.x)"
+    },
+    {
+      "id": "apache/tvm#19694",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 19694,
+      "issue_url": "https://github.com/apache/tvm/issues/19694",
+      "summary": "转置卷积的膨胀率和布局在 lowering 时处理不完整",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 19842,
+          "url": "https://github.com/apache/tvm/pull/19842"
+        },
+        {
+          "repo": "apache/tvm",
+          "number": 19899,
+          "url": "https://github.com/apache/tvm/pull/19899"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "confirmed-bugs/sources/tvm/bug_026_conv_transpose_dilation_layout",
+      "source_label": "历史补录",
+      "source_kind": "upstream_source_record_only",
+      "reproducer": null,
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug][Relax] `nn.conv{1,2,3}d_transpose` legalize silently bails for unsupported `dilation` / `data_layout`, causing opaque VM-codegen crash"
+    },
+    {
+      "id": "apache/tvm#19695",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 19695,
+      "issue_url": "https://github.com/apache/tvm/issues/19695",
+      "summary": "nn.dropout 在推理模式触发 VM 代码生成失败",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 19841,
+          "url": "https://github.com/apache/tvm/pull/19841"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "confirmed-bugs/sources/tvm/bug_027_dropout_inference_codegen",
+      "source_label": "历史补录",
+      "source_kind": "upstream_source_record_only",
+      "reproducer": null,
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug][Relax] `nn.dropout` legalize is a no-op, causing opaque VM codegen crash even at `rate=0`"
+    },
+    {
+      "id": "apache/tvm#19696",
+      "stack": "tvm",
+      "repository": "apache/tvm",
+      "issue_number": 19696,
+      "issue_url": "https://github.com/apache/tvm/issues/19696",
+      "summary": "attention 无法处理符号化批次维度",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "apache/tvm",
+          "number": 19779,
+          "url": "https://github.com/apache/tvm/pull/19779"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/tvm/bug_017_attention_symbolic_batch",
+      "source_label": "原表 · 017",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/tvm/bug_017_attention_symbolic_batch/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": true,
+      "experiment_run_attribution": "not_reaudited",
+      "upstream_title": "[Bug][Relax] `nn.attention` fails to legalize when batch dim is a symbolic `tirx.Var`",
+      "reproducer_sha256": "e1a8acc9e62ba37a6dc04d9d30836fb308f8d44b34e1989b16097bde7371bc4e"
+    },
+    {
+      "id": "iree-org/iree#24180",
+      "stack": "iree",
+      "repository": "iree-org/iree",
+      "issue_number": 24180,
+      "issue_url": "https://github.com/iree-org/iree/issues/24180",
+      "summary": "float64 运算的缓冲区大小与输出不匹配",
+      "status": "Open",
+      "fixed": false,
+      "fix_basis": "none",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/iree/bug_004_f64_demote_buffer_mismatch",
+      "source_label": "原表 · 004",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/iree/bug_004_f64_demote_buffer_mismatch/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": false,
+      "experiment_run_attribution": "not_reaudited",
+      "reproducer_sha256": "1b81366a6d13c2a9e31f2946600f925bad9066ef1727d8cc6361a805e8af9d6a"
+    },
+    {
+      "id": "iree-org/iree#24228",
+      "stack": "iree",
+      "repository": "iree-org/iree",
+      "issue_number": 24228,
+      "issue_url": "https://github.com/iree-org/iree/issues/24228",
+      "summary": "加权 SoftmaxCrossEntropyLoss 均值归约错误",
+      "status": "Open",
+      "fixed": false,
+      "fix_basis": "none",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/iree/bug_002_sceloss_weight_mean",
+      "source_label": "原表 · 002",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/iree/bug_002_sceloss_weight_mean/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": false,
+      "experiment_run_attribution": "not_reaudited",
+      "reproducer_sha256": "bafebbbc3f27ce0450b59c26d983c78e6f7c81375ed6a43a501dc063fe2103f2"
+    },
+    {
+      "id": "iree-org/iree#24230",
+      "stack": "iree",
+      "repository": "iree-org/iree",
+      "issue_number": 24230,
+      "issue_url": "https://github.com/iree-org/iree/issues/24230",
+      "summary": "ONNX Unique 导致编译器崩溃",
+      "status": "Open",
+      "fixed": false,
+      "fix_basis": "none",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/iree/bug_006_unique_segfault",
+      "source_label": "原表 · 006",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/iree/bug_006_unique_segfault/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": false,
+      "experiment_run_attribution": "not_reaudited",
+      "reproducer_sha256": "5f79009723b54a6619abd1d0387b60bcbb5cfbe4b26b9be688d30190d191aafa"
+    },
+    {
+      "id": "iree-org/iree#24265",
+      "stack": "iree",
+      "repository": "iree-org/iree",
+      "issue_number": 24265,
+      "issue_url": "https://github.com/iree-org/iree/issues/24265",
+      "summary": "多轴和负索引 ReduceMax、ReduceMin 导致编译器崩溃",
+      "status": "Open",
+      "fixed": false,
+      "fix_basis": "none",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/iree/bug_007_reduce_segfault",
+      "source_label": "原表 · 007",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/iree/bug_007_reduce_segfault/minimal_repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": false,
+      "experiment_run_attribution": "not_reaudited",
+      "reproducer_sha256": "c906f3abcad41689aebdfd49a81302669e85667dc46b544cfb65b3b68ce34a1a"
+    },
+    {
+      "id": "iree-org/iree#24585",
+      "stack": "iree",
+      "repository": "iree-org/iree",
+      "issue_number": 24585,
+      "issue_url": "https://github.com/iree-org/iree/issues/24585",
+      "summary": "Pad wrap 模式导致编译挂起",
+      "status": "Open",
+      "fixed": false,
+      "fix_basis": "none",
+      "github_issue_state": "open",
+      "github_closed_automatically": false,
+      "fix_prs": [],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/iree/bug_005_pad_wrap_hang",
+      "source_label": "原表 · 005",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/iree/bug_005_pad_wrap_hang/repro.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": false,
+      "experiment_run_attribution": "not_reaudited",
+      "reproducer_sha256": "3225003bf06fedb268a74fd3eff193b9a69e0ce8b93682f3c091f391fc98ea72"
+    },
+    {
+      "id": "iree-org/iree#24181",
+      "stack": "iree",
+      "repository": "iree-org/iree",
+      "issue_number": 24181,
+      "issue_url": "https://github.com/iree-org/iree/issues/24181",
+      "summary": "ReduceProd keepdims=0 形状 lowering 失败",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "llvm/torch-mlir",
+          "number": 4540,
+          "url": "https://github.com/llvm/torch-mlir/pull/4540"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/iree/bug_001_reduceprod_keepdims0",
+      "source_label": "原表 · 001",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/iree/bug_001_reduceprod_keepdims0/iree_bug_002_reduceprod_keepdims0.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": false,
+      "experiment_run_attribution": "not_reaudited",
+      "reproducer_sha256": "7e40663ef21b452932cf29294450e2900f445f597ae488407e8ae7c2610a3114"
+    },
+    {
+      "id": "iree-org/iree#24229",
+      "stack": "iree",
+      "repository": "iree-org/iree",
+      "issue_number": 24229,
+      "issue_url": "https://github.com/iree-org/iree/issues/24229",
+      "summary": "ReverseSequence 特定 batch_axis 与 time_axis 下结果错误",
+      "status": "Fixed",
+      "fixed": true,
+      "fix_basis": "fix_record",
+      "github_issue_state": "closed",
+      "github_closed_automatically": false,
+      "fix_prs": [
+        {
+          "repo": "llvm/llvm-project",
+          "number": 195359,
+          "url": "https://github.com/llvm/llvm-project/pull/195359"
+        }
+      ],
+      "fix_commit_urls": [],
+      "supporting_evidence": [],
+      "source_path": "data/confirmed_bugs/iree/bug_003_reverse_sequence",
+      "source_label": "原表 · 003",
+      "source_kind": "historical_bundled_reproducer",
+      "reproducer": "data/confirmed_bugs/iree/bug_003_reverse_sequence/iree_bug_005_reverse_sequence.py",
+      "comparison_change": "retained",
+      "status_as_of": "2026-12-19",
+      "timezone": "Asia/Tokyo",
+      "live_issue_metadata_checked": false,
+      "experiment_run_attribution": "not_reaudited",
+      "reproducer_sha256": "3547882508c79ebbe02ed2fc28f71ce629d18de41739abc14235ef0902f19894"
+    }
+  ]
+}

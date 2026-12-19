@@ -1,0 +1,114 @@
+# stack|issue|summary|basis|github_state|source|prs|change
+pytorch|207883|整数 fmod 在 cummax 后遇到负除数时符号错误|pr_in_progress|open|account|208477|added
+pytorch|208559|常量折叠把依赖符号形状的节点插入错误位置，产生前向引用或环|pr_in_progress|open|account|209175|added
+pytorch|208560|动态 var 反向计算的校正量等于归约长度时除零|pr_in_progress|open|account|208739|added
+tensorflow|118647|非 2 的幂长度下，含 NaN 的 XLA argmin、argmax 下标错误|pr_in_progress|open|022|130753,xla:49250|added
+tensorflow|116944|XLA 对大虚部复数的 sin、cos 错误溢出|closed_unmerged_pr|closed|candidate|124480|added
+pytorch|184408|CUDA 截断除法偶发相差 1|pr_in_progress|open|023|198028|reclassified
+pytorch|186799|atan2 接 amin 时反向重算导致梯度错误|pr_in_progress|open|040|186953|reclassified
+pytorch|206385|需梯度的空复数张量执行 tanhshrink 失败|pr_in_progress|open|041|206888|reclassified
+pytorch|207887|动态形状下线性插值损失 float64 精度|pr_in_progress|open|034|209638|reclassified
+pytorch|182200|FFT、STFT 与转置复数运算反向计算的步长不匹配|closed_unmerged_pr|open|029|184632|reclassified
+pytorch|183015|vmap 与 Hessian 嵌套时编译失败|closed_unmerged_pr|open|031|184595|reclassified
+pytorch|183249|fractional_max_pool2d 随机采样结果不一致|closed_unmerged_pr|open|014|183628|reclassified
+pytorch|185470|bf16 的 threshold 标量比较精度错误|closed_unmerged_pr|open|039|185846,187609|reclassified
+tensorflow|118643|CPU atan2 对次正规 float32 输入返回 NaN|pr_in_progress|open|001_atan2|131443|reclassified
+tensorflow|116992|CPU XLA 的最小值、最大值操作丢弃 NaN|closed_unmerged_pr|open|024|117046|reclassified
+tensorflow|118642|XLA 的 floordiv 与 floormod 结果违反除法恒等式|closed_unmerged_pr|open|026|130063|reclassified
+pytorch|179561|融合时省略 bf16 转换，丢失应有舍入|fix_record|closed|001|180575|retained
+pytorch|179931|自适应均值池化接展平、求和，融合后步长错误|fix_record|closed|002|180197|retained
+pytorch|180164|slice_scatter 反向传播产生错误梯度|fix_record|closed|003|180166|retained
+pytorch|180221|长维度 cumsum 与广播相加后编译失败|fix_record|closed|004|180369|retained
+pytorch|181512|inference_mode 下批量矩阵乘编译失败|fix_record|closed|009|181913|retained
+pytorch|181581|create_graph 丢失高阶梯度信息|fix_record|closed|008|181606|retained
+pytorch|181584|动态形状下多维 associative_scan 编译失败|fix_record|closed|007|183706|retained
+pytorch|182012|diagonal_scatter 反向传播返回全零梯度|fix_record|closed|010|182292|retained
+pytorch|182217|嵌套张量的 layer_norm 在编译时失败|fix_record|closed|011|184628|retained
+pytorch|182766|部分头维度触发 SDPA 反向计算失败|fix_record|closed|035|183662|retained
+pytorch|183017|while_loop 反向计算步长不匹配|fix_record|closed|012|183658|retained
+pytorch|183018|高阶 map 生成无效 C++ 包装代码|fix_record|closed|036|183657|retained
+pytorch|183250|长维度 cumprod 反向计算崩溃|fix_record|closed|013|183653|retained
+pytorch|183986|index_add 等操作对扩展张量给出错误结果|fix_record|closed|015|184488|retained
+pytorch|183987|原地 addcmul、addcdiv 的反向计算失败|fix_record|closed|016|184629|retained
+pytorch|184081|特定 GPU 架构上的 float8 转换编译失败|fix_record|closed|026|184521|retained
+pytorch|184088|函数返回 expand 视图时反向计算失败|fix_record|closed|018|184519|retained
+pytorch|184089|对零维张量执行 flip 时编译失败|fix_record|closed|019|184104|retained
+pytorch|184100|复数张量乘标量时反向计算失败|fix_record|closed|020|184516|retained
+pytorch|184222|调度器融合条件重复检查同一节点|fix_record|closed|022|184239|retained
+pytorch|184410|pad_mm 无法追溯 getitem 的源节点|fix_record|closed|030|184495|retained
+pytorch|184415|foreach_sub 忽略 alpha 参数|fix_record|closed|024|184421|retained
+pytorch|184416|确定性模式选错外部内核类型|fix_record|closed|025|184493|retained
+pytorch|185382|图中断后 addcdiv 复用旧标量|fix_record|closed|037|195040|retained
+pytorch|185464|多标签间隔损失错误处理 -1 填充|fix_record|closed|038|189552|retained
+pytorch|185472|bf16 下 hardtanh 边界梯度丢失|fix_record|closed|028|185840|retained
+pytorch|207881|返回重叠 unfold 视图时梯度错误|fix_record|closed|032|208664|retained
+pytorch|207888|广播后 masked_select 输出大小上界错误|fix_record|closed|033|208134|retained
+tensorflow|116934|大参数下 igamma、igammac 结果超出 [0,1]|none|closed|037|-|retained
+tensorflow|117547|未使用的空维度 argmin、argmax 导致 XLA 编译失败|none|closed|023|-|retained
+xla|41122|erf 的 float32 结果随形状改变|fix_record|closed|001_erf|41167|retained
+xla|42732|XLA 消去互逆函数对时忽略浮点特殊情况|fix_record|closed|035|45560|retained
+tensorflow|116436|Grappler 错误移除非严格单调变换，改变极值下标|fix_record|closed|013|122826|retained
+tensorflow|116933|长度为 1 的 softmax 偏离 1 一个 ULP|fix_record|closed|032|127963|retained
+tensorflow|116943|小负数的 SELU、ELU 发生精度损失|fix_record|closed|021|116947|retained
+tensorflow|116945|微小非零复数的 sign 被算成零|fix_record|closed|005|116986|retained
+tensorflow|117286|大幅值相同元素的 moments 方差错误|fix_record|closed|033|129621|retained
+tensorflow|117287|CPU 的 top_k、sort、argsort 结果受 NaN 位置影响|fix_record|open|candidate|commit:e2c7deec|retained
+tensorflow|117546|复数 cumsum、cumprod 在 XLA 下编译失败|fix_record|closed|025|125286|retained
+tensorflow|117802|复数零的零次幂在 eager 下返回 NaN|fix_record|closed|004|126876|retained
+tensorflow|117803|双线性缩放在 XLA 下过度传播 NaN|fix_record|closed|017|125562|retained
+tensorflow|117804|XLA 的右侧 searchsorted 对 NaN 返回错误位置|fix_record|closed|019|117850|retained
+tensorflow|117807|XLA 的 eigvalsh 处理大幅值矩阵时返回错误特征值|fix_record|open|009|xla:48092|retained
+tensorflow|117862|分段最小值和最大值的结果受 NaN 位置影响|fix_record|closed|020|121273|retained
+tensorflow|117864|XLA 对复数矩阵求特征值时结果错误|fix_record|closed|008|130003|retained
+tensorflow|117962|fake_quant 在 XLA 与 eager 下的舍入区间不一致|fix_record|closed|011|117965,124718|retained
+tensorflow|118034|向量化复数 log 对大幅值输入返回 NaN|fix_record|open|036|130062|retained
+tensorflow|118673|含 NaN 的极值归约梯度错误地返回零|fix_record|closed|028|130066|retained
+tensorflow|118674|where 的未选中分支向梯度传播 NaN 或无穷值|fix_record|closed|029|129705|retained
+tensorflow|118675|tanh 等在 float32 下饱和，优化后极值下标改变|fix_record|closed|014|122826|retained
+tensorflow|118701|融合批归一化产生负方差与 NaN|fix_record|closed|027|125679,126117,126263|retained
+tensorflow|119380|GPU 动态输出大小错误，影响 unique、boolean_mask 等|fix_record|closed|034|125660,xla:47509|retained
+tensorflow|119429|Grappler 错误消去连续两次倒数|fix_record|closed|016|123195|retained
+tensorflow|119430|含零的 cumprod 梯度错误|fix_record|closed|006|120282|retained
+tensorflow|119476|xlogy、xlog1py 在零点的梯度错误|fix_record|closed|030|119869|retained
+tensorflow|119477|奇异矩阵的行列式梯度计算失败|fix_record|closed|007|122823|retained
+tensorflow|120578|bessel_i1 在零点的梯度错误|fix_record|closed|002|120944|retained
+tensorflow|121629|erfinv 在接近 ±1 时损失精度|fix_record|closed|010|121644|retained
+tvm|19570|ONNX Resize 非整数缩放比例的坐标错误|pr_in_progress|open|history|19698|retained
+tvm|21227|squeeze 将两个动态维度误删，矩阵变标量|pr_in_progress|open|december|21228|retained
+tvm|21230|clamp 的符号化标量边界导致导入失败|pr_in_progress|open|december|21236|retained
+tvm|21231|max_pool3d 省略 stride 时导入失败|pr_in_progress|open|december|21235|retained
+tvm|21232|额外广播循环触发 DLight GEMV 调度崩溃|pr_in_progress|open|december|21237|retained
+tvm|21233|移除未用参数时把保留的标量再次提升为形状参数|pr_in_progress|open|december|21234|retained
+tvm|19419|DLight GEMV 调度读取缺失属性而崩溃|fix_record|closed|001|19453|retained
+tvm|19420|ONNX Softmax 等忽略旧版 opset 的轴语义|fix_record|closed|002|19428|retained
+tvm|19435|ONNX ScatterElements 忽略 reduction 属性|fix_record|closed|003|19527|retained
+tvm|19436|ONNX Gather 负索引处理错误|fix_record|closed|004|19525|retained
+tvm|19437|ONNX CumSum 忽略 axis 参数|fix_record|closed|005|19467|retained
+tvm|19451|scatter_elements、scatter_nd 在 CUDA 下编译失败|fix_record|closed|006|19497|retained
+tvm|19452|isnan、isinf、isfinite 在 VM 代码生成时失败|fix_record|closed|007|19492|retained
+tvm|19517|DLight 四维张量非末轴归约调度失败|fix_record|closed|history|20057|retained
+tvm|19524|CUDA 转置卷积带输出填充时结果错误|fix_record|closed|history|20169|retained
+tvm|19571|ONNX TopK 标量 K 解析失败|fix_record|closed|008|19573|retained
+tvm|19572|ONNX Relu、Sign、ReduceMax、ReduceMin 对 NaN 处理不一致|fix_record|closed|012|19750,19674,19755|retained
+tvm|19574|ONNX BatchNormalization 默认推理模式导入错误|fix_record|closed|013|19818|retained
+tvm|19575|拼接后维度重排不支持负轴|fix_record|closed|009|19588|retained
+tvm|19576|AdjustMatmulOrder 处理多维批量矩阵乘链时崩溃|fix_record|open|history|19650|retained
+tvm|19577|原地计算错误复用仍然有效的输入缓冲区|fix_record|closed|010|19644|retained
+tvm|19578|零长度维度的矩阵乘和归约返回未初始化结果|fix_record|open|history|19680|retained
+tvm|19579|浮点 min、max 及派生运算的 NaN 传播错误|fix_record|open|011|tirx:31,tirx:23|retained
+tvm|19688|ONNX GridSample 五维输入导入失败|fix_record|closed|015|19816|retained
+tvm|19689|ONNX AffineGrid 无法导入三维网格|fix_record|closed|history|19863|retained
+tvm|19690|AffineGrid 无法处理 align_corners=0|fix_record|closed|history|19864|retained
+tvm|19691|LayerNormalization 缺省偏置的形状和类型错误|fix_record|closed|016|19772|retained
+tvm|19692|ONNX CumSum exclusive 模式触发断言|fix_record|closed|014|19773|retained
+tvm|19693|ONNX NonMaxSuppression 无法处理一维单元素输入|fix_record|closed|history|19843|retained
+tvm|19694|转置卷积的膨胀率和布局在 lowering 时处理不完整|fix_record|open|history|19842,19899|retained
+tvm|19695|nn.dropout 在推理模式触发 VM 代码生成失败|fix_record|closed|history|19841|retained
+tvm|19696|attention 无法处理符号化批次维度|fix_record|closed|017|19779|retained
+iree|24180|float64 运算的缓冲区大小与输出不匹配|none|open|004|-|retained
+iree|24228|加权 SoftmaxCrossEntropyLoss 均值归约错误|none|open|002|-|retained
+iree|24230|ONNX Unique 导致编译器崩溃|none|open|006|-|retained
+iree|24265|多轴和负索引 ReduceMax、ReduceMin 导致编译器崩溃|none|open|007|-|retained
+iree|24585|Pad wrap 模式导致编译挂起|none|open|005|-|retained
+iree|24181|ReduceProd keepdims=0 形状 lowering 失败|fix_record|closed|001|torchmlir:4540|retained
+iree|24229|ReverseSequence 特定 batch_axis 与 time_axis 下结果错误|fix_record|closed|003|llvm:195359|retained
